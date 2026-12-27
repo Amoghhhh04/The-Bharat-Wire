@@ -1,19 +1,10 @@
 #!/usr/bin/env python3
-"""6-hour Free-Tier updater for The Bharat Wire.
-
-1. Fetches fresh Indian tech/invention headlines from Google News RSS (free, no key).
-2. Sends them to Gemini API (gemini-3.5-flash-lite) to rank magnitude
-   (Tier 1-5 / score 50-99), summarize, and output clean JSON.
-3. Deduplicates and saves to data.json (thumbnails are generated automatically
-   by index.html from each story's sector genre).
-
-Stdlib only — zero pip installs required.
 """
-
-from __future__ import annotations
-
+The Bharat Wire — Free-tier RSS + Scraped Image + Gemini Press Curator
+Zero external pip packages required (Python stdlib only).
+"""
 import datetime as dt
-import email.utils
+import hashlib
 import html
 import json
 import os
@@ -25,216 +16,340 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data.json"
-MAX_STORIES = 28
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+DATA_PATH = Path("data.json")
+MAX_STORIES = 16
+MAX_IMAGE_FETCHES = 28
 
-FEEDS = [
-    ("Aerospace",   "India space startup OR Skyroot OR Agnikul OR Pixxel OR ISRO OR Dhruva Space"),
-    ("AI & Cloud",  "Indian AI startup OR Sarvam AI OR Neysa OR IndiaAI OR foundation model India"),
-    ("Semiconduct", "India semiconductor OR Semicon India OR Micron OR Tata Electronics chip"),
-    ("Quantum",     "India quantum computing OR QpiAI OR National Quantum Mission"),
-    ("Robotics",    "India robotics startup OR CynLr OR physical AI India OR drone defense India"),
-    ("Biotech",     "India biotech breakthrough OR ImmunoACT OR CAR-T India OR medtech India"),
-    ("Energy",      "India green hydrogen OR green ammonia SECI OR EV battery breakthrough India"),
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/130.0.0.0 Safari/537.36"
+)
+
+# Direct publisher RSS feeds give real URLs and media tags for reliable thumbnails
+DIRECT_FEEDS = [
+    ("The Hindu", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"),
+    ("The Hindu Science", "https://www.thehindu.com/sci-tech/science/feeder/default.rss"),
+    ("Livemint Tech", "https://www.livemint.com/rss/technology"),
+    ("Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"),
+    ("Indian Express Tech", "https://indianexpress.com/section/technology/feed/"),
+    ("Inc42", "https://inc42.com/feed/"),
+    ("YourStory", "https://yourstory.com/feed"),
 ]
 
-VALID_SECTORS = {s for s, _ in FEEDS}
+# Google News RSS fills niche deep-tech sectors
+GNEWS_QUERIES = [
+    "ISRO OR Skyroot OR Agnikul OR Pixxel space India",
+    "India semiconductor chip fab Semicon",
+    "India AI startup Sarvam OR Krutrim OR Neysa",
+    "India quantum computing OR robotics OR biotech breakthrough",
+    "India green hydrogen OR solar GW clean energy",
+]
+
+VALID_SECTORS = [
+    "Aerospace",
+    "AI & Cloud",
+    "Semiconduct",
+    "Quantum",
+    "Robotics",
+    "Biotech",
+    "Energy",
+]
+
+JUNK_IMG_PATTERNS = (
+    "logo", "favicon", "sprite", "icon", "placeholder",
+    "1x1", "pixel", "avatar", "banner-default", "google.com",
+    "gstatic.com", "googleusercontent.com", ".svg",
+)
 
 
-def slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")[:64] or "story"
-
-
-def clean_html(raw: str) -> str:
-    no_tags = re.sub(r"<[^>]+>", " ", raw or "")
-    return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
-
-
-def fetch_all_rss() -> list[dict]:
-    items: list[dict] = []
-    seen: set[str] = set()
-    for sector, query in FEEDS:
-        encoded = urllib.parse.quote(query)
-        url = f"https://news.google.com/rss/search?q={encoded}+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "TheBharatWireBot/1.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-        except Exception as exc:
-            print(f"[warn] RSS failed for {sector}: {exc}")
-            continue
-
-        for entry in root.findall("./channel/item")[:4]:
-            title_raw = (entry.findtext("title") or "").strip()
-            link = (entry.findtext("link") or "").strip()
-            source = (entry.findtext("source") or "News Wire").strip()
-            pub_raw = (entry.findtext("pubDate") or "").strip()
-            desc = clean_html(entry.findtext("description") or "")
-            title = re.sub(r"\s+-\s+[^-]+$", "", title_raw).strip() or title_raw
-            if not title or not link:
-                continue
-            key = slugify(title)
-            if key in seen:
-                continue
-            seen.add(key)
-            try:
-                pub_dt = email.utils.parsedate_to_datetime(pub_raw)
-            except Exception:
-                pub_dt = dt.datetime.now(dt.timezone.utc)
-            items.append({
-                "sector": sector,
-                "headline": title,
-                "sourceTitle": source,
-                "sourceUrl": link,
-                "summary": desc[:260],
-                "date": pub_dt.strftime("%Y-%m-%d"),
-                "displayDate": pub_dt.strftime("%b %d, %Y").replace(" 0", " "),
-            })
-    return items
-
-
-def call_gemini(raw_items: list[dict]) -> list[dict]:
-    prompt = (
-        "You are the editor of The Bharat Wire (a newspaper covering Indian tech, "
-        "inventions, and companies making global headlines).\n\n"
-        "From the raw headlines below, pick the 8 to 12 most important Indian tech/"
-        "science/company stories. Do NOT invent URLs, facts, or numbers — only use "
-        "what appears in each input item.\n\n"
-        "Return ONLY a valid JSON array (no markdown fences) where each object has:\n"
-        '- "headline": exact cleaned headline\n'
-        '- "subhead": concise 1-sentence summary\n'
-        '- "company": company, startup, or agency name (or source if unclear)\n'
-        '- "location": Indian city if mentioned, else "India"\n'
-        '- "sector": exact sector from input (keep "Semiconduct" exact)\n'
-        '- "kicker": 2-4 word kicker\n'
-        '- "date": YYYY-MM-DD from input\n'
-        '- "displayDate": from input\n'
-        '- "tier": integer 1-5 (5=biggest global shockwave, 4=major breakthrough, 3=big dispatch, 2=brief, 1=flash)\n'
-        '- "impactScore": integer 50-99 matching tier (93-99=T5, 86-92=T4, 78-85=T3, 68-77=T2, 50-67=T1)\n'
-        '- "stats": array of 1-2 objects {"label":"...","value":"..."} from input text\n'
-        '- "whyGlobal": 1 sentence on why it matters globally\n'
-        '- "body": array of 1-2 short factual sentences\n'
-        '- "sourceTitle": from input\n'
-        '- "sourceUrl": EXACT sourceUrl from input\n'
-        '- "tags": array of 2 short tags\n\n'
-        f"RAW HEADLINES:\n{json.dumps(raw_items, ensure_ascii=False)}"
-    )
-
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2},
-    }
+def fetch_url(url: str, timeout: int = 8) -> str:
     req = urllib.request.Request(
         url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-IN,en;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read(350_000)
+        return raw.decode("utf-8", errors="ignore")
+
+
+def is_good_image(url: str) -> bool:
+    if not url:
+        return False
+    u = url.strip()
+    if not u.startswith("https://"):
+        return False
+    low = u.lower()
+    if any(p in low for p in JUNK_IMG_PATTERNS):
+        return False
+    return True
+
+
+def extract_rss_image(item: ET.Element, description: str) -> str:
+    # 1. media:content / media:thumbnail
+    for el in item.iter():
+        tag = el.tag.lower().split("}")[-1]
+        if tag in ("content", "thumbnail"):
+            url = el.attrib.get("url", "").strip()
+            if is_good_image(url):
+                return url
+        if tag == "enclosure":
+            mtype = el.attrib.get("type", "").lower()
+            url = el.attrib.get("url", "").strip()
+            if ("image" in mtype or not mtype) and is_good_image(url):
+                return url
+
+    # 2. <img> inside description HTML
+    if description:
+        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', description, re.I)
+        if m and is_good_image(html.unescape(m.group(1))):
+            return html.unescape(m.group(1))
+    return ""
+
+
+def scrape_og_image(article_url: str) -> str:
+    # Skip Google News opaque redirect URLs (blocked/return Google logo)
+    if not article_url or "news.google.com" in article_url:
+        return ""
+    try:
+        page = fetch_url(article_url, timeout=6)
+    except Exception:
+        return ""
+
+    patterns = [
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
+    ]
+    for pat in patterns:
+        m = re.search(pat, page, re.I)
+        if m:
+            candidate = html.unescape(m.group(1)).strip()
+            if candidate.startswith("//"):
+                candidate = "https:" + candidate
+            if is_good_image(candidate):
+                return candidate
+    return ""
+
+
+def strip_html(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
+
+
+def parse_feed(source_label: str, feed_url: str, limit: int = 10) -> list[dict]:
+    items_out = []
+    try:
+        xml_text = fetch_url(feed_url, timeout=10)
+        root = ET.fromstring(xml_text)
+    except Exception as exc:
+        print(f"Feed skipped ({source_label}): {exc}")
+        return items_out
+
+    for item in root.findall(".//item")[:limit]:
+        title = strip_html(item.findtext("title", ""))
+        link = (item.findtext("link", "") or "").strip()
+        desc_raw = item.findtext("description", "") or ""
+        pub_date = (item.findtext("pubDate", "") or "").strip()
+        src_el = item.find("source")
+        src_name = strip_html(src_el.text if src_el is not None and src_el.text else source_label)
+
+        if not title or not link:
+            continue
+
+        img = extract_rss_image(item, desc_raw)
+        items_out.append({
+            "title": title,
+            "url": link,
+            "snippet": strip_html(desc_raw)[:260],
+            "source": src_name,
+            "pubDate": pub_date[:16],
+            "image": img,
+        })
+    return items_out
+
+
+def collect_candidates() -> list[dict]:
+    pool: list[dict] = []
+    seen_titles: set[str] = set()
+
+    for label, url in DIRECT_FEEDS:
+        for art in parse_feed(label, url, limit=10):
+            key = re.sub(r"\W+", "", art["title"].lower())[:48]
+            if key and key not in seen_titles:
+                seen_titles.add(key)
+                pool.append(art)
+
+    for q in GNEWS_QUERIES:
+        encoded = urllib.parse.quote(q)
+        gurl = f"https://news.google.com/rss/search?q={encoded}+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
+        for art in parse_feed("Google News", gurl, limit=6):
+            key = re.sub(r"\W+", "", art["title"].lower())[:48]
+            if key and key not in seen_titles:
+                seen_titles.add(key)
+                pool.append(art)
+
+    # Enrich direct-feed articles that lack an RSS thumbnail via og:image
+    fetches = 0
+    for art in pool:
+        if not art["image"] and "news.google.com" not in art["url"] and fetches < MAX_IMAGE_FETCHES:
+            art["image"] = scrape_og_image(art["url"])
+            fetches += 1
+
+    # Prioritize items with verified scraped images so the front page looks rich
+    pool.sort(key=lambda x: (0 if x["image"] else 1))
+    print(f"Collected {len(pool)} unique headlines ({sum(1 for x in pool if x['image'])} with images).")
+    return pool[:48]
+
+
+def call_gemini(candidates: list[dict]) -> list[dict]:
+    if not API_KEY:
+        print("GEMINI_API_KEY is missing.", file=sys.stderr)
+        sys.exit(1)
+
+    compact_input = [
+        {
+            "idx": i,
+            "title": c["title"],
+            "source": c["source"],
+            "pubDate": c["pubDate"],
+            "snippet": c["snippet"],
+            "hasImage": bool(c["image"]),
+        }
+        for i, c in enumerate(candidates)
+    ]
+
+    prompt = f"""You are the front-page editor of The Bharat Wire, a nostalgic broadsheet covering Indian technology, deep-tech, science, startups, energy, space, and semiconductor breakthroughs.
+
+Select the {MAX_STORIES} MOST significant India-related tech/science/innovation headlines from the list below. Prefer items with hasImage=true when significance is similar. Avoid generic gadget reviews, celebrity gossip, or stock tips.
+
+Return ONLY valid JSON (no markdown fences) matching this schema:
+{{
+  "stories": [
+    {{
+      "idx": 0,
+      "headline": "Crisp newspaper headline (max 11 words)",
+      "summary": "2 clear sentences explaining what happened and key numbers/facts from the snippet.",
+      "whyItMatters": "1 sentence on why this matters for India on the global stage.",
+      "sector": "Aerospace" | "AI & Cloud" | "Semiconduct" | "Quantum" | "Robotics" | "Biotech" | "Energy",
+      "impactScore": 50-99,
+      "location": "City or India",
+      "metrics": [{{"label": "Short Label", "value": "Exact figure"}}]
+    }}
+  ]
+}}
+
+Rules:
+- Use exact sector string "Semiconduct" (never "Semiconductors").
+- Give ONLY the single biggest story impactScore 94-98.
+- Spread scores naturally across 58-98 so the newspaper hierarchy looks authentic (1 lead, ~4-5 fold stories, ~5 dispatches, rest briefs).
+- Include 0 to 2 metrics only when exact figures appear in the headline/snippet.
+
+Headlines:
+{json.dumps(compact_input, ensure_ascii=False)}"""
+
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.25,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    req = urllib.request.Request(
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
 
-    parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    text = "".join(p.get("text", "") for p in parts).strip()
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I)
-    start, end = cleaned.find("["), cleaned.rfind("]")
-    if start == -1 or end == -1 or end <= start:
-        raise ValueError(f"No JSON array returned:\n{cleaned[:400]}")
-    return json.loads(cleaned[start : end + 1])
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_text = exc.read().decode("utf-8", errors="ignore")
+        print(f"Gemini HTTP error {exc.code}: {err_text}", file=sys.stderr)
+        sys.exit(1)
 
+    text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
+    text = re.sub(r"^```json\s*|\s*```$", "", text)
+    parsed = json.loads(text)
+    selected = parsed.get("stories", [])
 
-def load_data() -> dict:
-    if DATA_PATH.exists():
-        return json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    return {
-        "meta": {"edition": "Vol. IV · No. 1", "editionDate": "", "updatedAt": "", "cities": "Bengaluru · Hyderabad · Mumbai"},
-        "stories": [],
-    }
+    used_images: set[str] = set()
+    final_stories = []
+    for item in selected:
+        idx = item.get("idx")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(candidates):
+            continue
+        src = candidates[idx]
+        sector = item.get("sector", "AI & Cloud")
+        if sector not in VALID_SECTORS:
+            sector = "Semiconduct" if "semi" in sector.lower() else "AI & Cloud"
+
+        img = src["image"]
+        if img in used_images:
+            img = ""
+        elif img:
+            used_images.add(img)
+
+        score = int(max(50, min(99, int(item.get("impactScore", 75)))))
+        story_id = hashlib.md5(src["url"].encode("utf-8")).hexdigest()[:12]
+        final_stories.append({
+            "id": story_id,
+            "headline": item.get("headline", src["title"]).strip(),
+            "summary": item.get("summary", src["snippet"]).strip(),
+            "whyItMatters": item.get("whyItMatters", "").strip(),
+            "sector": sector,
+            "impactScore": score,
+            "source": src["source"],
+            "date": src["pubDate"] or dt.datetime.now(dt.timezone.utc).strftime("%d %b %Y"),
+            "location": item.get("location", "India"),
+            "url": src["url"],
+            "image": img,
+            "metrics": item.get("metrics", [])[:2],
+        })
+
+    final_stories.sort(key=lambda x: x["impactScore"], reverse=True)
+    return final_stories
 
 
 def main() -> None:
-    if not API_KEY:
-        print("ERROR: GEMINI_API_KEY is missing.", file=sys.stderr)
+    print(f"Collecting RSS feeds & scraping publisher thumbnails...")
+    candidates = collect_candidates()
+    if not candidates:
+        print("No RSS candidates retrieved.", file=sys.stderr)
         sys.exit(1)
 
-    now_ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
-    raw_items = fetch_all_rss()
-    print(f"Fetched {len(raw_items)} raw RSS headlines.")
-    if not raw_items:
-        print("No RSS items found; keeping existing data.json.")
-        return
-
-    print(f"Curating with Gemini ({MODEL}, Free-tier mode)…")
-    try:
-        curated = call_gemini(raw_items)
-    except urllib.error.HTTPError as e:
-        print(f"Gemini HTTP error {e.code}: {e.read().decode('utf-8', 'ignore')[:600]}", file=sys.stderr)
+    print(f"Curating edition with Gemini ({MODEL})...")
+    stories = call_gemini(candidates)
+    if not stories:
+        print("Gemini returned 0 stories.", file=sys.stderr)
         sys.exit(1)
 
-    data = load_data()
-    stories: list[dict] = data.get("stories", [])
-    seen_urls = {str(s.get("sourceUrl", "")).split("?")[0] for s in stories if s.get("sourceUrl")}
-    seen_titles = {slugify(s.get("headline", "")) for s in stories}
-
-    added = 0
-    for item in curated:
-        headline = str(item.get("headline", "")).strip()
-        src_url = str(item.get("sourceUrl", "")).strip()
-        sector = str(item.get("sector", "AI & Cloud")).strip()
-        if sector not in VALID_SECTORS:
-            sector = "AI & Cloud"
-        if not headline or not src_url.startswith("http"):
-            continue
-        norm_url = src_url.split("?")[0]
-        norm_title = slugify(headline)
-        if norm_url in seen_urls or norm_title in seen_titles:
-            continue
-
-        tier = max(1, min(5, int(item.get("tier", 2))))
-        score = max(50, min(99, int(item.get("impactScore", 70))))
-        date_str = str(item.get("date", now_ist.strftime("%Y-%m-%d"))).strip()
-
-        stories.append({
-            "id": f"{norm_title}-{date_str}",
-            "tier": tier,
-            "impactScore": score,
-            "sector": sector,
-            "company": str(item.get("company", "India Tech")).strip(),
-            "location": str(item.get("location", "India")).strip(),
-            "date": date_str,
-            "displayDate": str(item.get("displayDate", now_ist.strftime("%b %d, %Y"))).strip(),
-            "kicker": str(item.get("kicker", "Wire Dispatch")).strip(),
-            "headline": headline,
-            "subhead": str(item.get("subhead", "")).strip(),
-            "stats": item.get("stats", []) if isinstance(item.get("stats"), list) else [],
-            "whyGlobal": str(item.get("whyGlobal", "")).strip(),
-            "body": item.get("body", []) if isinstance(item.get("body"), list) else [str(item.get("subhead", ""))],
-            "sourceTitle": str(item.get("sourceTitle", "News Wire")).strip(),
-            "sourceUrl": src_url,
-            "tags": item.get("tags", [sector]) if isinstance(item.get("tags"), list) else [sector],
-        })
-        seen_urls.add(norm_url)
-        seen_titles.add(norm_title)
-        added += 1
-
-    stories.sort(key=lambda s: (int(s.get("tier", 1)), int(s.get("impactScore", 0)), str(s.get("date", ""))), reverse=True)
-    if stories and not any(int(s.get("tier", 0)) == 5 for s in stories):
-        stories[0]["tier"] = 5
-    stories = stories[:MAX_STORIES]
-
-    data["meta"] = {
-        "edition": f"Vol. IV · No. {now_ist.timetuple().tm_yday}",
-        "editionDate": now_ist.strftime("%A, %B %d, %Y · %I:%M %p IST").replace(" 0", " "),
-        "updatedAt": now_ist.strftime("%Y-%m-%d %H:%M IST"),
-        "cities": "Bengaluru · Hyderabad · Mumbai",
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    now_ist = dt.datetime.now(ist)
+    edition = {
+        "meta": {
+            "editionLabel": f"Vol. IV · {now_ist.strftime('%d %b')}",
+            "updatedLabel": now_ist.strftime("%a, %d %b %Y · %I:%M %p IST"),
+            "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "model": MODEL,
+            "total": len(stories),
+            "withImages": sum(1 for s in stories if s["image"]),
+        },
+        "stories": stories,
     }
-    data["stories"] = stories
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Done. Added {added} new stories. Total saved: {len(stories)}.")
+
+    DATA_PATH.write_text(json.dumps(edition, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Saved {len(stories)} stories ({edition['meta']['withImages']} with scraped images) to {DATA_PATH}.")
 
 
 if __name__ == "__main__":
