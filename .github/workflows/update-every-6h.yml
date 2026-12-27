@@ -28,7 +28,7 @@ jobs:
       - name: Refresh data.json via Gemini API
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: python3 scripts/update_wire.py
 
       - name: Commit updated edition
