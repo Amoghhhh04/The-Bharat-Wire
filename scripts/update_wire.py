@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Bharat Wire — Free-tier RSS + Scraped Image + Gemini Press Curator
+The Bharat Wire — Free-tier RSS + Verified Publisher Photos + Multi-Paragraph Gemini Curator
 Zero external pip packages required (Python stdlib only).
 """
 import datetime as dt
@@ -20,15 +20,15 @@ API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 DATA_PATH = Path("data.json")
 MAX_STORIES = 16
-MAX_IMAGE_FETCHES = 28
+MAX_PAGE_FETCHES = 34
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/130.0.0.0 Safari/537.36"
+    "Chrome/131.0.0.0 Safari/537.36"
 )
 
-# Direct publisher RSS feeds give real URLs and media tags for reliable thumbnails
+# Direct publisher RSS feeds supply real URLs, real photos, and scrapeable article text
 DIRECT_FEEDS = [
     ("The Hindu", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"),
     ("The Hindu Science", "https://www.thehindu.com/sci-tech/science/feeder/default.rss"),
@@ -37,9 +37,10 @@ DIRECT_FEEDS = [
     ("Indian Express Tech", "https://indianexpress.com/section/technology/feed/"),
     ("Inc42", "https://inc42.com/feed/"),
     ("YourStory", "https://yourstory.com/feed"),
+    ("Business Standard Tech", "https://www.business-standard.com/rss/technology-108.rss"),
 ]
 
-# Google News RSS fills niche deep-tech sectors
+# Google News RSS fills niche deep-tech sectors (text-only fallback unless image resolves)
 GNEWS_QUERIES = [
     "ISRO OR Skyroot OR Agnikul OR Pixxel space India",
     "India semiconductor chip fab Semicon",
@@ -60,12 +61,13 @@ VALID_SECTORS = [
 
 JUNK_IMG_PATTERNS = (
     "logo", "favicon", "sprite", "icon", "placeholder",
-    "1x1", "pixel", "avatar", "banner-default", "google.com",
-    "gstatic.com", "googleusercontent.com", ".svg",
+    "1x1", "pixel", "avatar", "banner-default", "default-img",
+    "google.com", "gstatic.com", "googleusercontent.com", ".svg",
+    "no-image", "blank.", "spacer",
 )
 
 
-def fetch_url(url: str, timeout: int = 8) -> str:
+def fetch_text(url: str, timeout: int = 8) -> str:
     req = urllib.request.Request(
         url,
         headers={
@@ -75,78 +77,114 @@ def fetch_url(url: str, timeout: int = 8) -> str:
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read(350_000)
-        return raw.decode("utf-8", errors="ignore")
+        return resp.read(450_000).decode("utf-8", errors="ignore")
 
 
-def is_good_image(url: str) -> bool:
+def is_good_image_url(url: str) -> bool:
     if not url:
         return False
     u = url.strip()
     if not u.startswith("https://"):
         return False
     low = u.lower()
-    if any(p in low for p in JUNK_IMG_PATTERNS):
+    return not any(p in low for p in JUNK_IMG_PATTERNS)
+
+
+def verify_image_live(url: str) -> bool:
+    if not is_good_image_url(url):
         return False
-    return True
-
-
-def extract_rss_image(item: ET.Element, description: str) -> str:
-    # 1. media:content / media:thumbnail
-    for el in item.iter():
-        tag = el.tag.lower().split("}")[-1]
-        if tag in ("content", "thumbnail"):
-            url = el.attrib.get("url", "").strip()
-            if is_good_image(url):
-                return url
-        if tag == "enclosure":
-            mtype = el.attrib.get("type", "").lower()
-            url = el.attrib.get("url", "").strip()
-            if ("image" in mtype or not mtype) and is_good_image(url):
-                return url
-
-    # 2. <img> inside description HTML
-    if description:
-        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', description, re.I)
-        if m and is_good_image(html.unescape(m.group(1))):
-            return html.unescape(m.group(1))
-    return ""
-
-
-def scrape_og_image(article_url: str) -> str:
-    # Skip Google News opaque redirect URLs (blocked/return Google logo)
-    if not article_url or "news.google.com" in article_url:
-        return ""
     try:
-        page = fetch_url(article_url, timeout=6)
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": UA, "Accept": "image/*,*/*;q=0.8"},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "image/" not in ctype or "svg" in ctype:
+                return False
+            sample = resp.read(16_384)
+            return len(sample) >= 4_000  # reject tiny tracking pixels / broken icons
     except Exception:
-        return ""
-
-    patterns = [
-        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-        r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
-    ]
-    for pat in patterns:
-        m = re.search(pat, page, re.I)
-        if m:
-            candidate = html.unescape(m.group(1)).strip()
-            if candidate.startswith("//"):
-                candidate = "https:" + candidate
-            if is_good_image(candidate):
-                return candidate
-    return ""
+        return False
 
 
 def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
 
 
+def extract_rss_image(item: ET.Element, description: str) -> str:
+    for el in item.iter():
+        tag = el.tag.lower().split("}")[-1]
+        if tag in ("content", "thumbnail"):
+            url = el.attrib.get("url", "").strip()
+            if is_good_image_url(url):
+                return url
+        if tag == "enclosure":
+            mtype = el.attrib.get("type", "").lower()
+            url = el.attrib.get("url", "").strip()
+            if ("image" in mtype or not mtype) and is_good_image_url(url):
+                return url
+
+    if description:
+        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', description, re.I)
+        if m:
+            candidate = html.unescape(m.group(1)).strip()
+            if is_good_image_url(candidate):
+                return candidate
+    return ""
+
+
+def scrape_article_page(url: str) -> tuple[str, str]:
+    """Return (image_url, article_excerpt) from a publisher page."""
+    if not url or "news.google.com" in url:
+        return "", ""
+    try:
+        page = fetch_text(url, timeout=7)
+    except Exception:
+        return "", ""
+
+    img = ""
+    img_patterns = [
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
+        r'"image"\s*:\s*\[\s*"(https://[^"]+)"',
+        r'"image"\s*:\s*"(https://[^"]+)"',
+    ]
+    for pat in img_patterns:
+        m = re.search(pat, page, re.I)
+        if m:
+            cand = html.unescape(m.group(1)).strip()
+            if cand.startswith("//"):
+                cand = "https:" + cand
+            if is_good_image_url(cand):
+                img = cand
+                break
+
+    # Extract opening real article paragraphs for grounded multi-paragraph reporting
+    cleaned = re.sub(r"<(script|style|noscript|header|footer|nav|aside)[^>]*>.*?</\1>", " ", page, flags=re.I | re.S)
+    paras = []
+    for raw_p in re.findall(r"<p[^>]*>(.*?)</p>", cleaned, flags=re.I | re.S):
+        txt = strip_html(raw_p)
+        low = txt.lower()
+        if len(txt) < 85:
+            continue
+        if any(skip in low for skip in ("cookie", "subscribe", "copyright", "all rights reserved", "follow us", "sign up", "read more")):
+            continue
+        paras.append(txt)
+        if len(paras) >= 5:
+            break
+
+    excerpt = " ".join(paras)[:1400]
+    return img, excerpt
+
+
 def parse_feed(source_label: str, feed_url: str, limit: int = 10) -> list[dict]:
     items_out = []
     try:
-        xml_text = fetch_url(feed_url, timeout=10)
+        xml_text = fetch_text(feed_url, timeout=10)
         root = ET.fromstring(xml_text)
     except Exception as exc:
         print(f"Feed skipped ({source_label}): {exc}")
@@ -163,11 +201,20 @@ def parse_feed(source_label: str, feed_url: str, limit: int = 10) -> list[dict]:
         if not title or not link:
             continue
 
-        img = extract_rss_image(item, desc_raw)
+        # Also check content:encoded if present
+        content_encoded = ""
+        for el in item:
+            if el.tag.lower().endswith("encoded") and el.text:
+                content_encoded = el.text
+                break
+
+        img = extract_rss_image(item, desc_raw + " " + content_encoded)
+        snippet = strip_html(desc_raw or content_encoded)[:360]
         items_out.append({
             "title": title,
             "url": link,
-            "snippet": strip_html(desc_raw)[:260],
+            "snippet": snippet,
+            "excerpt": "",
             "source": src_name,
             "pubDate": pub_date[:16],
             "image": img,
@@ -180,7 +227,7 @@ def collect_candidates() -> list[dict]:
     seen_titles: set[str] = set()
 
     for label, url in DIRECT_FEEDS:
-        for art in parse_feed(label, url, limit=10):
+        for art in parse_feed(label, url, limit=9):
             key = re.sub(r"\W+", "", art["title"].lower())[:48]
             if key and key not in seen_titles:
                 seen_titles.add(key)
@@ -189,23 +236,37 @@ def collect_candidates() -> list[dict]:
     for q in GNEWS_QUERIES:
         encoded = urllib.parse.quote(q)
         gurl = f"https://news.google.com/rss/search?q={encoded}+when:3d&hl=en-IN&gl=IN&ceid=IN:en"
-        for art in parse_feed("Google News", gurl, limit=6):
+        for art in parse_feed("Google News", gurl, limit=5):
             key = re.sub(r"\W+", "", art["title"].lower())[:48]
             if key and key not in seen_titles:
                 seen_titles.add(key)
                 pool.append(art)
 
-    # Enrich direct-feed articles that lack an RSS thumbnail via og:image
+    # Enrich direct publisher articles with verified photo + opening paragraphs
     fetches = 0
     for art in pool:
-        if not art["image"] and "news.google.com" not in art["url"] and fetches < MAX_IMAGE_FETCHES:
-            art["image"] = scrape_og_image(art["url"])
-            fetches += 1
+        if "news.google.com" in art["url"] or fetches >= MAX_PAGE_FETCHES:
+            continue
+        page_img, excerpt = scrape_article_page(art["url"])
+        fetches += 1
+        if excerpt:
+            art["excerpt"] = excerpt
+        if not art["image"] and page_img:
+            art["image"] = page_img
 
-    # Prioritize items with verified scraped images so the front page looks rich
-    pool.sort(key=lambda x: (0 if x["image"] else 1))
-    print(f"Collected {len(pool)} unique headlines ({sum(1 for x in pool if x['image'])} with images).")
-    return pool[:48]
+    # Verify scraped image URLs actually serve real image bytes (> 4 KB)
+    verified = 0
+    for art in pool:
+        if art["image"]:
+            if verify_image_live(art["image"]):
+                verified += 1
+            else:
+                art["image"] = ""
+
+    # Prioritize articles with both real images and real excerpt paragraphs
+    pool.sort(key=lambda x: (0 if x["image"] else 1, 0 if len(x["excerpt"]) > 150 else 1))
+    print(f"Collected {len(pool)} unique headlines ({verified} verified live photos).")
+    return pool[:46]
 
 
 def call_gemini(candidates: list[dict]) -> list[dict]:
@@ -220,23 +281,31 @@ def call_gemini(candidates: list[dict]) -> list[dict]:
             "source": c["source"],
             "pubDate": c["pubDate"],
             "snippet": c["snippet"],
+            "excerpt": c["excerpt"][:900],
             "hasImage": bool(c["image"]),
         }
         for i, c in enumerate(candidates)
     ]
 
-    prompt = f"""You are the front-page editor of The Bharat Wire, a nostalgic broadsheet covering Indian technology, deep-tech, science, startups, energy, space, and semiconductor breakthroughs.
+    prompt = f"""You are the managing editor of The Bharat Wire, a serious printed broadsheet newspaper covering Indian technology, deep-tech, science, startups, space, energy, and semiconductors.
 
-Select the {MAX_STORIES} MOST significant India-related tech/science/innovation headlines from the list below. Prefer items with hasImage=true when significance is similar. Avoid generic gadget reviews, celebrity gossip, or stock tips.
+Select the {MAX_STORIES} MOST significant India-related tech/science/innovation headlines below. Strongly prefer items with hasImage=true and rich excerpts when significance is comparable. Skip gadget sales, promo listicles, and stock tips.
 
-Return ONLY valid JSON (no markdown fences) matching this schema:
+For EVERY story, write factual multi-paragraph newspaper copy grounded strictly in the provided title, snippet, and excerpt (do NOT invent quotes, dates, or statistics not present in the source text).
+
+Return ONLY valid JSON matching this schema:
 {{
   "stories": [
     {{
       "idx": 0,
-      "headline": "Crisp newspaper headline (max 11 words)",
-      "summary": "2 clear sentences explaining what happened and key numbers/facts from the snippet.",
-      "whyItMatters": "1 sentence on why this matters for India on the global stage.",
+      "headline": "Crisp broadsheet headline (max 12 words)",
+      "summary": "One crisp italic standfirst sentence summarizing the news.",
+      "paragraphs": [
+        "Lead paragraph stating who, what, where, and key reported numbers.",
+        "Second paragraph giving operational or industry context from the excerpt.",
+        "Third paragraph (include when excerpt supports it) detailing next steps or broader impact."
+      ],
+      "whyItMatters": "1 clear editorial sentence on global significance for India.",
       "sector": "Aerospace" | "AI & Cloud" | "Semiconduct" | "Quantum" | "Robotics" | "Biotech" | "Energy",
       "impactScore": 50-99,
       "location": "City or India",
@@ -246,10 +315,11 @@ Return ONLY valid JSON (no markdown fences) matching this schema:
 }}
 
 Rules:
-- Use exact sector string "Semiconduct" (never "Semiconductors").
-- Give ONLY the single biggest story impactScore 94-98.
-- Spread scores naturally across 58-98 so the newspaper hierarchy looks authentic (1 lead, ~4-5 fold stories, ~5 dispatches, rest briefs).
-- Include 0 to 2 metrics only when exact figures appear in the headline/snippet.
+- Use exact sector spelling "Semiconduct" (never "Semiconductors").
+- Give ONLY the single biggest story impactScore 94-98 so the front page has one clear lead banner.
+- Spread scores naturally across 58-98.
+- Write 3-4 paragraphs for the lead story, 2-3 paragraphs for major features, and 2 concise paragraphs for briefs.
+- Include metrics ONLY when exact figures appear in the source text.
 
 Headlines:
 {json.dumps(compact_input, ensure_ascii=False)}"""
@@ -271,7 +341,7 @@ Headlines:
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=55) as resp:
             body = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         err_text = exc.read().decode("utf-8", errors="ignore")
@@ -300,12 +370,17 @@ Headlines:
         elif img:
             used_images.add(img)
 
+        paras = [str(p).strip() for p in (item.get("paragraphs") or []) if str(p).strip()]
+        if not paras and src["snippet"]:
+            paras = [src["snippet"]]
+
         score = int(max(50, min(99, int(item.get("impactScore", 75)))))
         story_id = hashlib.md5(src["url"].encode("utf-8")).hexdigest()[:12]
         final_stories.append({
             "id": story_id,
             "headline": item.get("headline", src["title"]).strip(),
-            "summary": item.get("summary", src["snippet"]).strip(),
+            "summary": item.get("summary", paras[0] if paras else src["snippet"]).strip(),
+            "paragraphs": paras[:4],
             "whyItMatters": item.get("whyItMatters", "").strip(),
             "sector": sector,
             "impactScore": score,
@@ -322,13 +397,13 @@ Headlines:
 
 
 def main() -> None:
-    print(f"Collecting RSS feeds & scraping publisher thumbnails...")
+    print("Collecting RSS feeds, scraping publisher text & verifying real photos...")
     candidates = collect_candidates()
     if not candidates:
         print("No RSS candidates retrieved.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"Curating edition with Gemini ({MODEL})...")
+    print(f"Curating multi-paragraph edition with Gemini ({MODEL})...")
     stories = call_gemini(candidates)
     if not stories:
         print("Gemini returned 0 stories.", file=sys.stderr)
@@ -349,7 +424,7 @@ def main() -> None:
     }
 
     DATA_PATH.write_text(json.dumps(edition, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Saved {len(stories)} stories ({edition['meta']['withImages']} with scraped images) to {DATA_PATH}.")
+    print(f"Saved {len(stories)} stories ({edition['meta']['withImages']} with verified real photos) to {DATA_PATH}.")
 
 
 if __name__ == "__main__":
