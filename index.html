@@ -19,11 +19,11 @@
     .font-punch { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:0.08em; }
     .double-rule { border-top:2px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:5px; }
     .thick-double-rule { border-top:3px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:7px; }
-    .vintage-plate { filter:sepia(0.24) saturate(0.72) contrast(0.95) brightness(0.98); transition:filter 0.25s ease; }
-    .story-card:hover .vintage-plate { filter:sepia(0.10) saturate(0.88) contrast(0.99); }
-    .story-card:active { background-color:rgba(234,225,204,0.45); }
     .drop-cap::first-letter { font-family:'Playfair Display',Georgia,serif; font-weight:900; float:left; font-size:3rem; line-height:0.84; padding:0.08rem 0.45rem 0 0; color:#9E3A2D; }
     .story-card:hover .headline-link { text-decoration:underline; text-underline-offset:3px; color:#9E3A2D; }
+    .story-card:active { background-color:rgba(234,225,204,0.45); }
+    .plate-svg { transition:transform 0.3s ease, filter 0.3s ease; filter:saturate(0.88) contrast(0.98); }
+    .story-card:hover .plate-svg { transform:scale(1.015); filter:saturate(1.04) contrast(1.02); }
     .no-scrollbar::-webkit-scrollbar { display:none; }
     .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
     @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
@@ -45,21 +45,17 @@
   <!-- Full-Screen Broadsheet -->
   <div class="w-full flex-1 px-3.5 sm:px-8 lg:px-12 xl:px-16 py-3.5 sm:py-6 md:py-8">
     <header class="mb-5 sm:mb-7">
-      <!-- Ear Strip -->
       <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] font-semibold text-[#57524A] pb-2.5 sm:pb-3 border-b border-[#1F1D1A]/30">
         <div class="flex items-center gap-2 min-w-0 truncate">
-          <span id="metaEdition" class="shrink-0">Vol. IV</span>
-          <span class="opacity-30">|</span>
-          <span id="metaDate" class="truncate">Loading edition…</span>
-          <span class="hidden md:inline opacity-30">|</span>
+          <span id="metaEdition" class="shrink-0">Vol. IV</span><span class="opacity-30">|</span>
+          <span id="metaDate" class="truncate">Loading edition…</span><span class="hidden md:inline opacity-30">|</span>
           <span id="metaCities" class="hidden md:inline truncate">Bengaluru · Hyderabad · Mumbai</span>
         </div>
-        <button id="openClipsBtn" class="shrink-0 bg-[#EAE1CC] active:bg-[#DFD3B8] hover:bg-[#DFD3B8] text-[#1F1D1A] border border-[#1F1D1A]/60 px-2.5 sm:px-3 py-1.5 sm:py-1 font-punch text-[10px] uppercase flex items-center gap-1.5 min-h-[34px] sm:min-h-0">
+        <button id="openClipsBtn" class="shrink-0 bg-[#EAE1CC] hover:bg-[#DFD3B8] text-[#1F1D1A] border border-[#1F1D1A]/60 px-2.5 sm:px-3 py-1.5 sm:py-1 font-punch text-[10px] uppercase flex items-center gap-1.5 min-h-[34px] sm:min-h-0">
           <span>Clippings</span><span id="clipCountBadge" class="bg-[#1F1D1A] text-[#F4EFE1] px-1.5 py-0.5 text-[10px] leading-none">0</span>
         </button>
       </div>
 
-      <!-- Masthead -->
       <div class="py-3.5 sm:py-6 md:py-7 text-center">
         <div class="text-[9px] sm:text-[10px] font-punch uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#9E3A2D] mb-1.5 sm:mb-2">India on the Global Stage · Every 6 Hours</div>
         <h1 class="font-masthead text-[34px] sm:text-6xl lg:text-7xl xl:text-[82px] leading-[0.95] uppercase">The Bharat Wire</h1>
@@ -67,7 +63,6 @@
       </div>
       <div class="thick-double-rule"></div>
 
-      <!-- Controls -->
       <div class="py-3 sm:py-3.5 border-b border-[#1F1D1A]/30 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] font-semibold text-[#57524A]"><strong class="text-[#1F1D1A]">Hierarchy:</strong> <span class="hidden sm:inline">Filter by story magnitude</span><span class="sm:hidden">Swipe tiers</span></div>
@@ -78,7 +73,6 @@
 
         <div class="pt-2.5 border-t border-dashed border-[#1F1D1A]/25 flex flex-col lg:flex-row gap-2.5 lg:items-center lg:justify-between">
           <div id="sectorPills" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:overflow-visible"></div>
-
           <div class="flex items-center gap-2">
             <div class="inline-flex shrink-0 border border-[#1F1D1A]/50 bg-[#F9F5EB]">
               <button data-view="hierarchy" class="view-btn px-2.5 sm:px-3 py-2 sm:py-1.5 text-[10px] font-punch uppercase bg-[#1F1D1A] text-[#F4EFE1] border-r border-[#1F1D1A]/30">Broadsheet</button>
@@ -106,7 +100,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 text-[#57524A] pb-4">
         <div class="max-w-2xl">
           <div class="font-masthead text-xl sm:text-2xl text-[#1F1D1A] uppercase">The Bharat Wire</div>
-          <p class="font-editorial text-xs sm:text-sm leading-relaxed mt-1">Automated every 6 hours via Google News RSS &amp; Gemini API. Visual hierarchy reflects global significance and milestone weight.</p>
+          <p class="font-editorial text-xs sm:text-sm leading-relaxed mt-1">Automated every 6 hours via Google News RSS &amp; Gemini API. Genre plates are rendered automatically in archival print ink.</p>
         </div>
         <div id="footerMeta" class="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold">Auto-Edition · Archive Mode</div>
       </div>
@@ -134,20 +128,20 @@
 
   <script>
     const SECTOR_THEME = {
-      'Aerospace':   { color:'#2C4A6E', tint:'#E4E9EF' },
-      'AI & Cloud':  { color:'#6D3B55', tint:'#EDE3E8' },
-      'Semiconduct': { color:'#586333', tint:'#E8ECE0' },
-      'Quantum':     { color:'#4A4469', tint:'#E6E4EE' },
-      'Robotics':    { color:'#9B512F', tint:'#EFE5DE' },
-      'Biotech':     { color:'#3D6652', tint:'#E2ECE7' },
-      'Energy':      { color:'#346473', tint:'#E1EAED' },
+      'Aerospace':   { color:'#2C4A6E', accent:'#B88A2E', tint:'#E0E6EC', code:'AERO' },
+      'AI & Cloud':  { color:'#6D3B55', accent:'#C47B5B', tint:'#ECE1E7', code:'AI' },
+      'Semiconduct': { color:'#4E5A2C', accent:'#C29A38', tint:'#E5E9DB', code:'CHIP' },
+      'Quantum':     { color:'#4A4469', accent:'#9E82B5', tint:'#E4E2EC', code:'QTUM' },
+      'Robotics':    { color:'#9B512F', accent:'#3F5E6D', tint:'#EFE3DB', code:'ROBO' },
+      'Biotech':     { color:'#355C49', accent:'#B98744', tint:'#E0EAE5', code:'BIO' },
+      'Energy':      { color:'#2E5E6C', accent:'#C89A32', tint:'#DEEAED', code:'ENRG' },
     };
     const TIER_META = {
       5: { name:'Lead Banner',    short:'T5 · Lead',     desc:'Historic Global Story',   color:'#9E3A2D' },
       4: { name:'Above the Fold', short:'T4 · Feature',  desc:'Front-Page Breakthrough', color:'#2C4A6E' },
       3: { name:'Big Dispatch',   short:'T3 · Dispatch', desc:'Inside Spread Headline',  color:'#9B512F' },
       2: { name:'Wire Brief',     short:'T2 · Brief',    desc:'Column Update',           color:'#4A4469' },
-      1: { name:'Flash Index',    short:'T1 · Index',    desc:'Compact Signal',          color:'#3D6652' },
+      1: { name:'Flash Index',    short:'T1 · Index',    desc:'Compact Signal',          color:'#355C49' },
     };
     const SECTORS = ['All','Aerospace','AI & Cloud','Semiconduct','Quantum','Robotics','Biotech','Energy'];
 
@@ -157,9 +151,154 @@
     function loadClips() { try { return JSON.parse(localStorage.getItem('bharat_wire_clips') || '[]'); } catch { return []; } }
     function saveClips() { try { localStorage.setItem('bharat_wire_clips', JSON.stringify(state.clippedIds)); } catch {} }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function sectorOf(sec) { return SECTOR_THEME[sec] || { color:'#57524A', tint:'#EAE1CC' }; }
+    function sectorOf(sec) { return SECTOR_THEME[sec] || SECTOR_THEME['AI & Cloud']; }
     function tierOf(t) { return TIER_META[t] || TIER_META[2]; }
-    function thumbOf(s) { return (s && s.image && String(s.image).startsWith('http')) ? s.image : ''; }
+
+    // Automatic vintage newspaper lithograph SVG generator per news genre
+    function genreArtSVG(sector) {
+      const sc = sectorOf(sector);
+      const c = sc.color, a = sc.accent;
+      switch (sector) {
+        case 'Aerospace':
+          return `
+            <g opacity="0.22" stroke="${a}" stroke-width="1.4" fill="none">
+              <circle cx="430" cy="210" r="190"/><circle cx="430" cy="210" r="145"/><circle cx="430" cy="210" r="100"/>
+              <path d="M40 280 Q280 80 570 110" stroke-dasharray="6 6"/>
+            </g>
+            <g transform="translate(390,175) rotate(-32)">
+              <path d="M0,-105 C26,-62 28,-10 26,48 L-26,48 C-28,-10 -26,-62 0,-105 Z" fill="${c}" stroke="#1F1D1A" stroke-width="2.5"/>
+              <path d="M-26,18 L-52,58 L-24,48 Z" fill="${a}" stroke="#1F1D1A" stroke-width="2"/>
+              <path d="M26,18 L52,58 L24,48 Z" fill="${a}" stroke="#1F1D1A" stroke-width="2"/>
+              <circle cx="0" cy="-22" r="11" fill="#F4EFE1" stroke="#1F1D1A" stroke-width="2"/>
+              <path d="M-16,50 Q0,112 16,50 Z" fill="${a}" opacity="0.9"/>
+            </g>
+            <path d="M0,305 Q160,260 320,295 T640,275 L640,360 L0,360 Z" fill="${c}" opacity="0.16"/>`;
+        case 'Semiconduct':
+          return `
+            <g stroke="${c}" stroke-width="1.6" fill="none" opacity="0.32">
+              <path d="M0,90 H170 L210,130 H430 L470,90 H640"/>
+              <path d="M0,180 H190 M450,180 H640"/>
+              <path d="M0,265 H160 L205,220 H435 L480,265 H640"/>
+              <path d="M260,0 V110 M320,0 V95 M380,0 V110 M260,250 V360 M320,265 V360 M380,250 V360"/>
+            </g>
+            <rect x="228" y="96" width="184" height="168" rx="8" fill="${c}" stroke="#1F1D1A" stroke-width="3"/>
+            <rect x="252" y="120" width="136" height="120" rx="3" fill="${sc.tint}" stroke="${a}" stroke-width="2.5"/>
+            <g fill="${c}" opacity="0.85">
+              <rect x="268" y="136" width="44" height="36"/><rect x="328" y="136" width="44" height="36"/>
+              <rect x="268" y="186" width="44" height="36"/><rect x="328" y="186" width="44" height="36"/>
+            </g>
+            <circle cx="210" cy="130" r="5" fill="${a}"/><circle cx="470" cy="90" r="5" fill="${a}"/>
+            <circle cx="205" cy="220" r="5" fill="${a}"/><circle cx="480" cy="265" r="5" fill="${a}"/>`;
+        case 'AI & Cloud':
+          return `
+            <g stroke="${c}" stroke-width="1.4" fill="none" opacity="0.22">
+              <circle cx="320" cy="180" r="145"/><circle cx="320" cy="180" r="105"/><circle cx="320" cy="180" r="65"/>
+            </g>
+            <g stroke="${c}" stroke-width="2" opacity="0.55">
+              <line x1="215" y1="120" x2="320" y2="85"/><line x1="320" y1="85" x2="425" y2="120"/>
+              <line x1="215" y1="120" x2="320" y2="180"/><line x1="425" y1="120" x2="320" y2="180"/>
+              <line x1="215" y1="240" x2="320" y2="180"/><line x1="425" y1="240" x2="320" y2="180"/>
+              <line x1="215" y1="240" x2="320" y2="275"/><line x1="425" y1="240" x2="320" y2="275"/>
+              <line x1="215" y1="120" x2="215" y2="240"/><line x1="425" y1="120" x2="425" y2="240"/>
+            </g>
+            <g stroke="#1F1D1A" stroke-width="2.2">
+              <circle cx="320" cy="180" r="24" fill="${a}"/>
+              <circle cx="320" cy="85" r="14" fill="${c}"/><circle cx="320" cy="275" r="14" fill="${c}"/>
+              <circle cx="215" cy="120" r="14" fill="${c}"/><circle cx="425" cy="120" r="14" fill="${c}"/>
+              <circle cx="215" cy="240" r="14" fill="${c}"/><circle cx="425" cy="240" r="14" fill="${c}"/>
+            </g>
+            <circle cx="320" cy="180" r="9" fill="#F4EFE1"/>`;
+        case 'Quantum':
+          return `
+            <g fill="none" stroke="${c}" stroke-width="2.2" opacity="0.65">
+              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(-24 320 180)"/>
+              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(24 320 180)"/>
+              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(90 320 180)"/>
+            </g>
+            <circle cx="320" cy="180" r="28" fill="${c}" stroke="#1F1D1A" stroke-width="2.5"/>
+            <circle cx="320" cy="180" r="12" fill="${a}"/>
+            <g fill="${a}" stroke="#1F1D1A" stroke-width="1.8">
+              <circle cx="178" cy="118" r="9"/><circle cx="462" cy="242" r="9"/>
+              <circle cx="458" cy="116" r="9"/><circle cx="320" cy="34" r="9"/>
+            </g>`;
+        case 'Robotics':
+          return `
+            <g stroke="${c}" stroke-width="1.1" opacity="0.18">
+              <line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="270" x2="640" y2="270"/>
+              <line x1="160" y1="0" x2="160" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
+            </g>
+            <g stroke="#1F1D1A" stroke-width="2.5" stroke-linejoin="round">
+              <rect x="200" y="278" width="120" height="32" rx="4" fill="${a}"/>
+              <path d="M242,278 L280,180 L306,188 L272,278 Z" fill="${c}"/>
+              <path d="M294,174 L415,126 L426,150 L304,196 Z" fill="${c}"/>
+              <circle cx="294" cy="184" r="19" fill="${a}"/><circle cx="422" cy="138" r="14" fill="${a}"/>
+              <path d="M432,128 L468,112 L462,128 M434,148 L472,162 L464,146" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+            </g>`;
+        case 'Biotech':
+          return `
+            <g fill="none" stroke-width="4" stroke-linecap="round">
+              <path d="M120,110 C200,20 260,340 340,250 C420,160 470,40 540,120" stroke="${c}"/>
+              <path d="M120,250 C200,340 260,20 340,110 C420,200 470,320 540,240" stroke="${a}"/>
+            </g>
+            <g stroke="#1F1D1A" stroke-width="2" opacity="0.55">
+              <line x1="155" y1="100" x2="155" y2="260"/><line x1="210" y1="145" x2="210" y2="215"/>
+              <line x1="295" y1="150" x2="295" y2="210"/><line x1="365" y1="115" x2="365" y2="245"/>
+              <line x1="435" y1="105" x2="435" y2="255"/><line x1="500" y1="118" x2="500" y2="242"/>
+            </g>
+            <g stroke="#1F1D1A" stroke-width="2" fill="#F4EFE1">
+              <circle cx="155" cy="96" r="8"/><circle cx="365" cy="246" r="8"/><circle cx="435" cy="108" r="8"/>
+            </g>`;
+        case 'Energy':
+        default:
+          return `
+            <g opacity="0.28" stroke="${a}" stroke-width="2" fill="none">
+              <circle cx="380" cy="165" r="78"/><circle cx="380" cy="165" r="118"/>
+              <line x1="380" y1="30" x2="380" y2="75"/><line x1="245" y1="165" x2="290" y2="165"/>
+              <line x1="470" y1="165" x2="515" y2="165"/><line x1="285" y1="70" x2="318" y2="103"/>
+              <line x1="475" y1="70" x2="442" y2="103"/>
+            </g>
+            <circle cx="380" cy="165" r="46" fill="${a}" stroke="#1F1D1A" stroke-width="2.2"/>
+            <path d="M0,255 Q180,220 360,255 T640,240 L640,360 L0,360 Z" fill="${c}" opacity="0.88"/>
+            <path d="M0,285 Q180,258 360,288 T640,275" stroke="#F4EFE1" stroke-width="2" fill="none" opacity="0.45"/>
+            <path d="M320,85 L292,165 H328 L302,235 L368,148 H330 Z" fill="#F4EFE1" stroke="#1F1D1A" stroke-width="2.2"/>`;
+      }
+    }
+
+    function plateHTML(s, heightCls, padCls) {
+      const sc = sectorOf(s.sector);
+      const statVal = (s.stats && s.stats[0] && s.stats[0].value) ? String(s.stats[0].value) : '';
+      const badge = statVal || sc.code;
+      const uid = 'pat_' + String(s.id || 'x').replace(/[^a-zA-Z0-9]/g,'').slice(0,12);
+      return `
+        <div class="overflow-hidden border border-[#1F1D1A]/35 bg-[#EAE1CC] ${padCls}">
+          <div class="relative w-full ${heightCls} overflow-hidden" style="background:${sc.tint}">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="plate-svg w-full h-full block" aria-hidden="true">
+              <defs>
+                <pattern id="${uid}" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.9" fill="${sc.color}" opacity="0.16"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="360" fill="${sc.tint}"/>
+              <rect width="640" height="360" fill="url(#${uid})"/>
+              ${genreArtSVG(s.sector)}
+              <rect x="12" y="12" width="616" height="336" fill="none" stroke="#1F1D1A" stroke-width="1.5" opacity="0.22"/>
+            </svg>
+            <div class="absolute top-2.5 left-2.5 bg-[#F4EFE1]/92 border border-[#1F1D1A]/50 px-2 py-0.5 text-[9px] font-punch uppercase tracking-[0.12em]" style="color:${sc.color}">${esc(s.sector)}</div>
+            <div class="absolute bottom-2.5 right-2.5 bg-[#1F1D1A]/90 text-[#F4EFE1] px-2.5 py-0.5 text-[10px] font-display font-bold tracking-wide max-w-[70%] truncate">${esc(badge)}</div>
+          </div>
+        </div>`;
+    }
+
+    function miniThumbHTML(s) {
+      const sc = sectorOf(s.sector);
+      return `
+        <div class="shrink-0 w-20 h-16 sm:w-16 sm:h-11 border border-[#1F1D1A]/30 overflow-hidden" style="background:${sc.tint}">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="plate-svg w-full h-full block" aria-hidden="true">
+            <rect width="640" height="360" fill="${sc.tint}"/>
+            ${genreArtSVG(s.sector)}
+          </svg>
+        </div>`;
+    }
 
     function filteredStories() {
       const q = state.searchQuery.trim().toLowerCase();
@@ -198,15 +337,6 @@
 
     function sectionHead(label, right, color) {
       return `<div class="flex items-center gap-2.5 pb-1.5 sm:pb-2 mb-4 sm:mb-5 border-b border-[#1F1D1A]"><span style="background:${color}" class="w-2.5 h-2.5 shrink-0"></span><h2 class="font-punch text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] truncate">${label}</h2><span class="flex-1"></span><span class="font-editorial italic text-[11px] sm:text-xs text-[#57524A] shrink-0 hidden sm:inline">${right||''}</span></div>`;
-    }
-
-    function plateHTML(s, heightCls, padCls) {
-      const src = thumbOf(s);
-      const sc = sectorOf(s.sector);
-      if (src) {
-        return `<div class="overflow-hidden border border-[#1F1D1A]/35 bg-[#EAE1CC] ${padCls}"><img src="${esc(src)}" alt="${esc(s.headline)}" loading="lazy" referrerpolicy="no-referrer" class="vintage-plate w-full ${heightCls} object-cover block" onerror="this.parentElement.innerHTML='<div style=background:${sc.tint} class=&quot;p-5 flex flex-col justify-between ${heightCls}&quot;><span style=color:${sc.color} class=&quot;font-punch text-[10px] uppercase&quot;>${esc(s.sector)}</span><span class=&quot;font-display font-bold text-lg text-[#1F1D1A]/85&quot;>${esc((s.stats&&s.stats[0]&&s.stats[0].value)||s.company||'Dispatch')}</span></div>'" /></div>`;
-      }
-      return `<div style="background:${sc.tint}" class="border border-[#1F1D1A]/25 ${padCls} ${heightCls} flex flex-col justify-between p-4 sm:p-5"><span style="color:${sc.color}" class="font-punch text-[10px] uppercase tracking-[0.14em]">${esc(s.sector)}</span><span class="font-display font-bold text-lg sm:text-2xl leading-tight text-[#1F1D1A]/85">${esc((s.stats && s.stats[0] && s.stats[0].value) || s.company || 'Dispatch')}</span></div>`;
     }
 
     function renderTicker() {
@@ -253,11 +383,8 @@
         const sorted = [...list].sort((a,b) => state.viewMode==='rank' ? (b.impactScore-a.impactScore) : String(b.date).localeCompare(String(a.date)));
         main.innerHTML = `<section>${sectionHead(state.viewMode==='rank'?'Ranked by Impact Score':'Latest Dispatches', `${sorted.length} dispatches`, '#9E3A2D')}<div class="divide-y divide-[#1F1D1A]/25 border-b border-[#1F1D1A]/25">${
           sorted.map((s,i) => {
-            const m=tierOf(s.tier), sc=sectorOf(s.sector), img=thumbOf(s);
-            const thumb = img
-              ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="vintage-plate w-20 h-16 sm:w-16 sm:h-11 object-cover border border-[#1F1D1A]/30" onerror="this.style.display='none'" />`
-              : `<div style="background:${sc.tint}" class="w-20 h-16 sm:w-16 sm:h-11 border border-[#1F1D1A]/25 flex items-center justify-center font-punch text-[9px] uppercase" style="color:${sc.color}">${esc(s.sector.slice(0,4))}</div>`;
-            return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 sm:py-4 flex sm:grid sm:grid-cols-12 gap-3 sm:gap-4 items-start sm:items-center hover:bg-[#EAE1CC]/45 px-1 sm:px-2"><div class="shrink-0 sm:col-span-2 flex items-center gap-2.5"><span class="hidden sm:inline font-display font-black text-2xl opacity-35 w-8">${String(i+1).padStart(2,'0')}</span>${thumb}</div><div class="flex-1 min-w-0 sm:col-span-7"><div class="text-[9px] sm:text-[10px] font-punch uppercase mb-0.5 truncate"><span style="color:${sc.color}">${esc(s.sector)}</span> · <span style="color:${m.color}">T${s.tier} (${s.impactScore})</span></div><h3 class="headline-link font-display font-bold text-base sm:text-xl leading-snug">${esc(s.headline)}</h3><div class="text-[11px] font-editorial italic text-[#57524A] mt-0.5">${esc(s.company)} · ${esc(s.displayDate)}</div></div><div class="hidden sm:flex sm:col-span-3 items-center justify-end gap-4"><div class="w-24">${impactBar(s.impactScore,m.color)}</div>${clipBtn(s.id)}</div></article>`;
+            const m=tierOf(s.tier), sc=sectorOf(s.sector);
+            return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 sm:py-4 flex sm:grid sm:grid-cols-12 gap-3 sm:gap-4 items-start sm:items-center hover:bg-[#EAE1CC]/45 px-1 sm:px-2"><div class="shrink-0 sm:col-span-2 flex items-center gap-2.5"><span class="hidden sm:inline font-display font-black text-2xl opacity-35 w-8">${String(i+1).padStart(2,'0')}</span>${miniThumbHTML(s)}</div><div class="flex-1 min-w-0 sm:col-span-7"><div class="text-[9px] sm:text-[10px] font-punch uppercase mb-0.5 truncate"><span style="color:${sc.color}">${esc(s.sector)}</span> · <span style="color:${m.color}">T${s.tier} (${s.impactScore})</span></div><h3 class="headline-link font-display font-bold text-base sm:text-xl leading-snug">${esc(s.headline)}</h3><div class="text-[11px] font-editorial italic text-[#57524A] mt-0.5">${esc(s.company)} · ${esc(s.displayDate)}</div></div><div class="hidden sm:flex sm:col-span-3 items-center justify-end gap-4"><div class="w-24">${impactBar(s.impactScore,m.color)}</div>${clipBtn(s.id)}</div></article>`;
           }).join('')
         }</div></section>`;
       } else {
@@ -265,11 +392,11 @@
         let html = '';
         if (t5.length) html += t5.map(s => {
           const m=tierOf(5), sc=sectorOf(s.sector), st=(s.stats||[]).slice(0,4);
-          return `<section>${sectionHead('Tier 5 · Lead Banner', `Score ${s.impactScore}/100 · Front-Page Lead`, m.color)}<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 pb-6 sm:pb-8 border-b border-[#1F1D1A]/35"><div class="lg:col-span-7">${plateHTML(s,'aspect-[16/10] lg:aspect-auto lg:h-full lg:max-h-[460px]','p-1 sm:p-1.5')}<div class="flex justify-between gap-2 text-[10px] sm:text-[11px] font-editorial italic text-[#57524A] mt-1.5"><span class="truncate">${esc(s.company)}</span><span class="shrink-0">${esc(s.location||'India')}</span></div></div><div class="lg:col-span-5 flex flex-col justify-between"><div><div class="text-[9px] sm:text-[10px] font-punch uppercase tracking-[0.1em] mb-1.5 sm:mb-2.5"><span style="color:${sc.color}">${esc(s.sector)}</span> / <span class="text-[#9E3A2D]">${esc(s.kicker||'Lead Story')}</span> / <span class="text-[#57524A]">${esc(s.displayDate)}</span></div><h2 class="headline-link font-display font-black text-[26px] sm:text-4xl xl:text-[44px] leading-[1.08]">${esc(s.headline)}</h2><p class="font-editorial text-[15px] sm:text-lg leading-relaxed text-[#36322C] mt-2.5 sm:mt-4">${esc(s.subhead)}</p>${st.length?`<div class="grid grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t border-dashed border-[#1F1D1A]/30">${st.map(x=>`<div><div class="text-[9px] sm:text-[10px] font-punch uppercase text-[#57524A]">${esc(x.label)}</div><div class="font-display font-bold text-base sm:text-lg mt-0.5">${esc(x.value)}</div></div>`).join('')}</div>`:''}</div><div class="mt-4 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#1F1D1A]/25 flex items-center justify-between gap-3"><div class="flex-1 max-w-[160px] sm:max-w-[200px]">${impactBar(s.impactScore,m.color)}</div><div class="flex items-center gap-2.5">${clipBtn(s.id)}<span class="text-[10px] sm:text-[11px] font-punch uppercase text-[#9E3A2D]">Read →</span></div></div></div></article></section>`;
+          return `<section>${sectionHead('Tier 5 · Lead Banner', `Score ${s.impactScore}/100 · Front-Page Lead`, m.color)}<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 pb-6 sm:pb-8 border-b border-[#1F1D1A]/35"><div class="lg:col-span-7">${plateHTML(s,'aspect-[16/9] lg:max-h-[420px]','p-1 sm:p-1.5')}<div class="flex justify-between gap-2 text-[10px] sm:text-[11px] font-editorial italic text-[#57524A] mt-1.5"><span class="truncate">${esc(s.company)}</span><span class="shrink-0">${esc(s.location||'India')}</span></div></div><div class="lg:col-span-5 flex flex-col justify-between"><div><div class="text-[9px] sm:text-[10px] font-punch uppercase tracking-[0.1em] mb-1.5 sm:mb-2.5"><span style="color:${sc.color}">${esc(s.sector)}</span> / <span class="text-[#9E3A2D]">${esc(s.kicker||'Lead Story')}</span> / <span class="text-[#57524A]">${esc(s.displayDate)}</span></div><h2 class="headline-link font-display font-black text-[26px] sm:text-4xl xl:text-[42px] leading-[1.08]">${esc(s.headline)}</h2><p class="font-editorial text-[15px] sm:text-lg leading-relaxed text-[#36322C] mt-2.5 sm:mt-4">${esc(s.subhead)}</p>${st.length?`<div class="grid grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t border-dashed border-[#1F1D1A]/30">${st.map(x=>`<div><div class="text-[9px] sm:text-[10px] font-punch uppercase text-[#57524A]">${esc(x.label)}</div><div class="font-display font-bold text-base sm:text-lg mt-0.5">${esc(x.value)}</div></div>`).join('')}</div>`:''}</div><div class="mt-4 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#1F1D1A]/25 flex items-center justify-between gap-3"><div class="flex-1 max-w-[160px] sm:max-w-[200px]">${impactBar(s.impactScore,m.color)}</div><div class="flex items-center gap-2.5">${clipBtn(s.id)}<span class="text-[10px] sm:text-[11px] font-punch uppercase text-[#9E3A2D]">Read →</span></div></div></div></article></section>`;
         }).join('');
-        if (t4.length) html += `<section>${sectionHead('Tier 4 · Above the Fold', `${t4.length} major dispatches`, '#2C4A6E')}<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">${t4.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-5 sm:pb-6 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/10] sm:h-56 lg:h-64','p-1 mb-3')}<div class="flex justify-between text-[9px] sm:text-[10px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)} · ${esc(s.kicker||'Feature')}</span><span class="text-[#57524A]">T4 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-[1.16]">${esc(s.headline)}</h3><p class="font-editorial text-sm sm:text-[15px] text-[#3D3932] mt-2 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3.5 pt-2.5 border-t border-[#1F1D1A]/15 flex items-center justify-between gap-3"><span class="text-[11px] font-editorial italic text-[#57524A] truncate">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></section>`;
-        if (t3.length || t2.length) html += `<section class="grid grid-cols-1 xl:grid-cols-12 gap-7 sm:gap-8">${t3.length?`<div class="${t2.length?'xl:col-span-8 xl:pr-8 xl:border-r xl:border-[#1F1D1A]/25':'xl:col-span-12'}">${sectionHead('Tier 3 · Inside Dispatches','Mid-page reports','#9B512F')}<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">${t3.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-4 sm:pb-5 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/10] sm:h-36','p-1 mb-2.5')}<div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">T3 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-lg leading-[1.2]">${esc(s.headline)}</h3><p class="font-editorial text-sm text-[#423E37] mt-1.5 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3 pt-2 border-t border-dashed border-[#1F1D1A]/20 flex justify-between items-center text-[11px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></div>`:''}${t2.length?`<aside class="${t3.length?'xl:col-span-4':'xl:col-span-12'}">${sectionHead('Tier 2 · Wire Briefs','Column notes','#4A4469')}<div class="${t3.length?'flex flex-col':'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6'}">${t2.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 border-b border-dashed border-[#1F1D1A]/30 first:pt-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">Brief · ${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[16px] sm:text-[17px] leading-snug">${esc(s.headline)}</h4><p class="font-editorial text-[13px] text-[#4A453D] mt-1">${esc(s.subhead)}</p><div class="mt-2 flex justify-between items-center text-[10px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</aside>`:''}</section>`;
-        if (t1.length) html += `<section>${sectionHead('Tier 1 · Edition Index','Compact wires','#3D6652')}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">${t1.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer p-3.5 bg-[#F9F5EB]/80 active:bg-[#EAE1CC] border border-[#1F1D1A]/20 flex flex-col justify-between"><div><div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[15px] leading-snug">${esc(s.headline)}</h4></div><div class="mt-1.5 text-[10px] font-editorial italic text-[#57524A]">${esc(s.company)} · ${esc(s.displayDate)}</div></article>`;}).join('')}</div></section>`;
+        if (t4.length) html += `<section>${sectionHead('Tier 4 · Above the Fold', `${t4.length} major dispatches`, '#2C4A6E')}<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">${t4.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-5 sm:pb-6 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/9]','p-1 mb-3')}<div class="flex justify-between text-[9px] sm:text-[10px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)} · ${esc(s.kicker||'Feature')}</span><span class="text-[#57524A]">T4 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-[1.16]">${esc(s.headline)}</h3><p class="font-editorial text-sm sm:text-[15px] text-[#3D3932] mt-2 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3.5 pt-2.5 border-t border-[#1F1D1A]/15 flex items-center justify-between gap-3"><span class="text-[11px] font-editorial italic text-[#57524A] truncate">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></section>`;
+        if (t3.length || t2.length) html += `<section class="grid grid-cols-1 xl:grid-cols-12 gap-7 sm:gap-8">${t3.length?`<div class="${t2.length?'xl:col-span-8 xl:pr-8 xl:border-r xl:border-[#1F1D1A]/25':'xl:col-span-12'}">${sectionHead('Tier 3 · Inside Dispatches','Mid-page reports','#9B512F')}<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">${t3.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-4 sm:pb-5 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/9]','p-1 mb-2.5')}<div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">T3 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-lg leading-[1.2]">${esc(s.headline)}</h3><p class="font-editorial text-sm text-[#423E37] mt-1.5 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3 pt-2 border-t border-dashed border-[#1F1D1A]/20 flex justify-between items-center text-[11px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></div>`:''}${t2.length?`<aside class="${t3.length?'xl:col-span-4':'xl:col-span-12'}">${sectionHead('Tier 2 · Wire Briefs','Column notes','#4A4469')}<div class="${t3.length?'flex flex-col':'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6'}">${t2.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 border-b border-dashed border-[#1F1D1A]/30 first:pt-0 flex gap-3 items-start">${miniThumbHTML(s)}<div class="flex-1 min-w-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[15px] sm:text-[16px] leading-snug">${esc(s.headline)}</h4><div class="mt-1.5 flex justify-between items-center text-[10px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)}</span>${clipBtn(s.id)}</div></div></article>`;}).join('')}</aside>`:''}</section>`;
+        if (t1.length) html += `<section>${sectionHead('Tier 1 · Edition Index','Compact wires','#355C49')}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">${t1.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer p-3 bg-[#F9F5EB]/80 active:bg-[#EAE1CC] border border-[#1F1D1A]/20 flex gap-2.5 items-start">${miniThumbHTML(s)}<div class="flex-1 min-w-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[14px] leading-snug">${esc(s.headline)}</h4></div></article>`;}).join('')}</div></section>`;
         main.innerHTML = html;
       }
       main.querySelectorAll('.story-card').forEach(el => el.addEventListener('click', () => openModal(el.dataset.storyId)));
@@ -279,13 +406,13 @@
     function openModal(id) {
       const s = STORIES.find(x => x.id === id); if (!s) return;
       state.activeStoryId = id;
-      const m = tierOf(s.tier), c = state.clippedIds.includes(id), img = thumbOf(s);
+      const m = tierOf(s.tier), c = state.clippedIds.includes(id);
       document.getElementById('storyModalContent').innerHTML = `
         <div class="bg-[#26231F] text-[#F4EFE1] px-4 sm:px-5 py-3 flex justify-between items-center sticky top-0 z-10 rounded-t-xl sm:rounded-none">
           <div class="text-[10px] font-punch uppercase truncate mr-2"><span class="text-[#D8B979]">Tier ${s.tier} · ${m.name}</span> | ${esc(s.sector)}</div>
           <button id="closeModalBtn" class="shrink-0 bg-[#F4EFE1] text-[#1F1D1A] font-punch text-[10px] uppercase px-3 py-1.5 sm:py-1">Close ✕</button>
         </div>
-        ${img ? `<div class="p-2 sm:p-3 bg-[#EAE1CC] border-b border-[#1F1D1A]/30"><img src="${esc(img)}" alt="${esc(s.headline)}" referrerpolicy="no-referrer" class="vintage-plate w-full max-h-[260px] sm:max-h-[340px] object-cover block border border-[#1F1D1A]/30" onerror="this.parentElement.style.display='none'" /></div>` : ''}
+        <div class="p-2 sm:p-3 bg-[#EAE1CC] border-b border-[#1F1D1A]/30">${plateHTML(s,'aspect-[16/9] max-h-[260px] sm:max-h-[300px]','')}</div>
         <div class="p-5 sm:p-8">
           <div class="text-[10px] font-punch uppercase text-[#9E3A2D] mb-1.5">${esc(s.kicker||'Dispatch')} · ${esc(s.company)} · ${esc(s.displayDate)}</div>
           <h2 class="font-display font-black text-2xl sm:text-4xl leading-[1.1]">${esc(s.headline)}</h2>
