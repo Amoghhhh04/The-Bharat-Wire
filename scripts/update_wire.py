@@ -2,10 +2,10 @@
 """6-hour Free-Tier updater for The Bharat Wire.
 
 1. Fetches fresh Indian tech/invention headlines from Google News RSS (free, no key).
-2. Sends them to Gemini API (gemini-3.5-flash-lite) WITHOUT Google Search grounding
-   to rank magnitude (Tier 1-5 / score 50-99), summarize, and output clean JSON.
-3. Fetches each article's og:image / twitter:image thumbnail automatically.
-4. Deduplicates and saves to data.json.
+2. Sends them to Gemini API (gemini-3.5-flash-lite) to rank magnitude
+   (Tier 1-5 / score 50-99), summarize, and output clean JSON.
+3. Deduplicates and saves to data.json (thumbnails are generated automatically
+   by index.html from each story's sector genre).
 
 Stdlib only — zero pip installs required.
 """
@@ -51,27 +51,6 @@ def slugify(text: str) -> str:
 def clean_html(raw: str) -> str:
     no_tags = re.sub(r"<[^>]+>", " ", raw or "")
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
-
-
-def fetch_og_image(article_url: str, timeout: int = 8) -> str | None:
-    try:
-        req = urllib.request.Request(
-            article_url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; TheBharatWireBot/1.0)"},
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            chunk = resp.read(250_000).decode("utf-8", errors="ignore")
-        for pat in (
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-        ):
-            m = re.search(pat, chunk, flags=re.I)
-            if m and m.group(1).startswith(("http://", "https://")):
-                return m.group(1).replace("http://", "https://", 1)
-    except Exception:
-        pass
-    return None
 
 
 def fetch_all_rss() -> list[dict]:
@@ -218,7 +197,6 @@ def main() -> None:
         tier = max(1, min(5, int(item.get("tier", 2))))
         score = max(50, min(99, int(item.get("impactScore", 70))))
         date_str = str(item.get("date", now_ist.strftime("%Y-%m-%d"))).strip()
-        image_url = fetch_og_image(src_url)
 
         stories.append({
             "id": f"{norm_title}-{date_str}",
@@ -232,7 +210,6 @@ def main() -> None:
             "kicker": str(item.get("kicker", "Wire Dispatch")).strip(),
             "headline": headline,
             "subhead": str(item.get("subhead", "")).strip(),
-            "image": image_url,
             "stats": item.get("stats", []) if isinstance(item.get("stats"), list) else [],
             "whyGlobal": str(item.get("whyGlobal", "")).strip(),
             "body": item.get("body", []) if isinstance(item.get("body"), list) else [str(item.get("subhead", ""))],
