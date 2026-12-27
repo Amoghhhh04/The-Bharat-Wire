@@ -3,477 +3,1645 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>THE BHARAT WIRE — India's Global Tech &amp; Invention Broadsheet</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>The Bharat Wire — Indian Deep-Tech Broadsheet</title>
+  <meta name="theme-color" content="#F4EFE4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --paper:#F4EFE1; --paper-soft:#F9F5EB; --paper-tint:#EAE1CC; --ink:#1F1D1A; --muted:#57524A; --rust:#9E3A2D; }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    html, body { margin:0; padding:0; min-height:100vh; width:100%; background:#F4EFE1; color:#1F1D1A; font-family:'Inter',sans-serif; overflow-x:hidden;
-      background-image:radial-gradient(rgba(31,29,26,0.032) 1px,transparent 0); background-size:20px 20px; }
-    .font-masthead { font-family:'Playfair Display',Georgia,serif; font-weight:900; letter-spacing:0.03em; }
-    .font-display { font-family:'Playfair Display',Georgia,serif; }
-    .font-editorial { font-family:'Newsreader',Georgia,serif; }
-    .font-punch { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:0.08em; }
-    .double-rule { border-top:2px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:5px; }
-    .thick-double-rule { border-top:3px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:7px; }
-    .drop-cap::first-letter { font-family:'Playfair Display',Georgia,serif; font-weight:900; float:left; font-size:3rem; line-height:0.84; padding:0.08rem 0.45rem 0 0; color:#9E3A2D; }
-    .story-card:hover .headline-link { text-decoration:underline; text-underline-offset:3px; color:#9E3A2D; }
-    .story-card:active { background-color:rgba(234,225,204,0.45); }
-    .plate-svg { transition:transform 0.3s ease, filter 0.3s ease; filter:saturate(0.88) contrast(0.98); }
-    .story-card:hover .plate-svg { transform:scale(1.015); filter:saturate(1.04) contrast(1.02); }
-    .no-scrollbar::-webkit-scrollbar { display:none; }
-    .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
-    @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-    .ticker-track { display:flex; width:max-content; animation:tickerMove 50s linear infinite; }
-    .ticker-wrap:hover .ticker-track { animation-play-state:paused; }
+    :root {
+      --paper: #F4EFE4;
+      --paper-bright: #FCF9F2;
+      --paper-tint: #E9E0CF;
+      --paper-fold: rgba(28, 25, 23, 0.045);
+      --ink: #1C1917;
+      --ink-soft: #3D3833;
+      --muted: #665E55;
+      --rule: rgba(28, 25, 23, 0.22);
+      --rule-strong: #1C1917;
+
+      /* Heritage print palette */
+      --crimson: #8E241C;
+      --crimson-soft: #F6E4E1;
+      --teal: #1D505E;
+      --indigo: #26466B;
+      --forest: #2E563F;
+      --ochre: #A6751E;
+      --plum: #62334D;
+      --rust: #984323;
+
+      --serif-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --serif-body: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1380px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif-body);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(28, 25, 23, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(142, 36, 28, 0.018) 1px, transparent 0),
+        linear-gradient(180deg, rgba(252, 249, 242, 0.55) 0%, rgba(233, 224, 207, 0.28) 100%);
+      background-size: 26px 26px, 41px 41px, 100% 100%;
+      background-position: 0 0, 13px 17px, 0 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper fiber grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; padding: 0; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .sheet {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 64px;
+      position: relative;
+    }
+
+    /* Top breaking wire ribbon */
+    .wire-bar {
+      background: var(--ink);
+      color: var(--paper-bright);
+      border-bottom: 2px solid var(--crimson);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      height: 32px;
+    }
+    .wire-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 2;
+      text-transform: uppercase;
+    }
+    .wire-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFD6CF;
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    .wire-track-wrap {
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .wire-track {
+      display: flex;
+      gap: 36px;
+      white-space: nowrap;
+      padding-left: 24px;
+      animation: ticker 42s linear infinite;
+    }
+    .wire-bar:hover .wire-track { animation-play-state: paused; }
+    .wire-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.92;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .wire-item:hover { opacity: 1; color: #F5C9A8; }
+    .wire-sep { color: var(--crimson); font-weight: 700; }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Folio bar */
+    .folio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .folio-left, .folio-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .clip-btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border: 1px solid var(--ink);
+      background: var(--paper-bright);
+      color: var(--ink);
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .clip-btn-top:hover {
+      background: var(--ink);
+      color: var(--paper-bright);
+      transform: translateY(-1px);
+    }
+    .clip-count {
+      background: var(--crimson);
+      color: #fff;
+      padding: 1px 6px;
+      font-size: 10px;
+      border-radius: 1px;
+    }
+
+    /* Masthead with ear boxes */
+    .masthead {
+      display: grid;
+      grid-template-columns: 185px 1fr 185px;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 0 18px;
+      border-bottom: 4px double var(--ink);
+      position: relative;
+    }
+    .ear-box {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-bright);
+      padding: 10px 12px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 2px var(--paper-bright), inset 0 0 0 3px var(--rule);
+    }
+    .ear-box strong {
+      display: block;
+      font-family: var(--serif-display);
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+    .masthead-center { text-align: center; }
+    .masthead-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .masthead-title {
+      font-family: var(--serif-display);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink);
+      text-shadow: 1px 1px 0 rgba(252, 249, 242, 0.85);
+    }
+    .masthead-sub {
+      margin: 8px 0 0;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Sticky newspaper desk controls */
+    .desk-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 239, 228, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 10px 0 9px;
+      margin-bottom: 24px;
+    }
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      border: 1px solid var(--rule);
+      background: var(--paper-bright);
+      margin-bottom: 10px;
+    }
+    .tier-pill {
+      padding: 7px 10px 8px;
+      text-align: left;
+      border-right: 1px solid var(--rule);
+      position: relative;
+      transition: background 0.22s var(--ease-press), color 0.2s ease;
+    }
+    .tier-pill:last-child { border-right: none; }
+    .tier-pill::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: var(--tier-color, var(--crimson));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s var(--ease-press);
+    }
+    .tier-pill:hover { background: var(--paper-tint); }
+    .tier-pill:hover::after, .tier-pill.active::after { transform: scaleX(1); }
+    .tier-pill.active {
+      background: var(--ink);
+      color: var(--paper-bright);
+    }
+    .tier-pill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tier-pill-sub {
+      font-style: italic;
+      font-size: 11.5px;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .sector-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sector-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sector-btn {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease-press);
+    }
+    .sector-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dot-color, var(--ink));
+    }
+    .sector-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .sector-btn.active {
+      background: var(--dot-color, var(--ink));
+      border-color: var(--dot-color, var(--ink));
+      color: #fff;
+    }
+    .sector-btn.active .dot { background: #fff; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      background: var(--paper-bright);
+    }
+    .view-btn {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .view-btn.active { background: var(--ink); color: var(--paper-bright); }
+    .search-input {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-bright);
+      color: var(--ink);
+      width: 190px;
+      transition: width 0.25s var(--ease-press), border-color 0.2s ease;
+    }
+    .search-input:focus { width: 230px; border-color: var(--crimson); }
+
+    /* Section Headers */
+    .section-rule {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 6px 0;
+      margin: 26px 0 18px;
+      gap: 12px;
+    }
+    .section-rule:first-of-type { margin-top: 4px; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-swatch {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+    }
+    .section-meta {
+      font-style: italic;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Media Frames (Scraped image + vintage SVG fallback) */
+    .plate-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-tint);
+      border: 1px solid rgba(28, 25, 23, 0.24);
+      aspect-ratio: 16 / 10;
+    }
+    .plate-wrap.hero-aspect { aspect-ratio: 16 / 9.8; }
+    .plate-wrap.compact-aspect { aspect-ratio: 4 / 3; }
+
+    .plate-img, .plate-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-press), filter 0.35s ease;
+    }
+    /* Newspaper ink print tone on scraped photography */
+    .plate-img {
+      filter: contrast(1.05) saturate(0.86) sepia(0.08);
+    }
+    .story-card:hover .plate-img,
+    .story-card:hover .plate-svg {
+      transform: scale(1.038);
+    }
+    .story-card:hover .plate-img {
+      filter: contrast(1.06) saturate(1.02) sepia(0.02);
+    }
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+      gap: 8px;
+    }
+
+    /* Shared Story Elements */
+    .story-card {
+      cursor: pointer;
+      position: relative;
+      animation: pressIn 0.5s var(--ease-press) both;
+    }
+    @keyframes pressIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker-row {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kicker-sector { font-weight: 600; color: var(--story-color, var(--crimson)); }
+
+    .story-headline {
+      font-family: var(--serif-display);
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.09;
+      letter-spacing: -0.015em;
+    }
+    .headline-link {
+      background-image: linear-gradient(var(--story-color, var(--crimson)), var(--story-color, var(--crimson)));
+      background-repeat: no-repeat;
+      background-size: 0% 2px;
+      background-position: 0 96%;
+      transition: background-size 0.32s var(--ease-press);
+    }
+    .story-card:hover .headline-link {
+      background-size: 100% 2px;
+    }
+
+    .story-deck {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .dropcap::first-letter {
+      font-family: var(--serif-display);
+      font-weight: 800;
+      float: left;
+      font-size: 3.1em;
+      line-height: 0.8;
+      padding-right: 7px;
+      padding-top: 4px;
+      color: var(--story-color, var(--crimson));
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      border-top: 1px dashed var(--rule);
+      border-bottom: 1px dashed var(--rule);
+      padding: 8px 0;
+      margin: 12px 0;
+    }
+    .metric-cell label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metric-cell span {
+      font-family: var(--serif-display);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(28, 25, 23, 0.14);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+    .score-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 170px;
+    }
+    .score-track {
+      height: 3px;
+      flex: 1;
+      background: rgba(28, 25, 23, 0.13);
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      background: var(--story-color, var(--crimson));
+      transition: width 0.6s var(--ease-press);
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .clip-action {
+      border: 1px solid var(--rule-strong);
+      padding: 3px 8px;
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: var(--paper-bright);
+      transition: all 0.18s var(--ease-press);
+    }
+    .clip-action:hover { background: var(--ink); color: var(--paper-bright); }
+    .clip-action.saved {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+      animation: stampPop 0.28s var(--ease-press);
+    }
+    @keyframes stampPop {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .read-cue {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--story-color, var(--crimson));
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.2s var(--ease-press);
+    }
+    .story-card:hover .read-cue { transform: translateX(3px); }
+
+    /* Broadsheet Layout Grids */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 3px double var(--ink);
+      background: linear-gradient(90deg, transparent 57.5%, var(--paper-fold) 58%, transparent 59%);
+    }
+    .lead-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--rule);
+      padding-left: 24px;
+    }
+    .lead-grid .story-headline { font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 800; }
+    .lead-grid .story-deck { font-size: 17.5px; }
+
+    .fold-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .fold-card {
+      padding: 0 18px 20px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+    .fold-card:first-child { padding-left: 0; }
+    .fold-card:nth-child(3n) { padding-right: 0; border-right: none; }
+    .fold-card:nth-child(n+4) {
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+    }
+    .fold-card .story-headline { font-size: 22px; font-weight: 700; margin-top: 8px; }
+    .fold-card .story-deck { font-size: 14.5px; flex: 1; }
+
+    .dispatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .dispatch-card {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 20px 16px 0;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+    .dispatch-card:nth-child(2n) {
+      padding-right: 0;
+      padding-left: 20px;
+      border-right: none;
+    }
+    .dispatch-card .story-headline { font-size: 19px; font-weight: 700; }
+    .dispatch-card .story-deck { font-size: 14px; }
+
+    .lower-spread {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .brief-card {
+      padding: 14px 18px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(252, 249, 242, 0.45);
+      transition: background 0.2s ease;
+    }
+    .brief-card:hover { background: var(--paper-bright); }
+    .brief-card:nth-child(3n+1) { padding-left: 0; }
+    .brief-card:nth-child(3n) { padding-right: 0; border-right: none; }
+    .brief-card .story-headline { font-size: 17px; font-weight: 700; }
+    .brief-card .story-deck { font-size: 13.5px; }
+
+    /* Compact Index Mode */
+    .index-list {
+      border-top: 2px solid var(--ink);
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 52px 92px 115px minmax(0, 1fr) 120px 72px;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.18s ease, padding-left 0.22s var(--ease-press);
+      animation: pressIn 0.35s var(--ease-press) both;
+    }
+    .index-row:hover {
+      background: var(--paper-bright);
+      padding-left: 12px;
+    }
+    .index-thumb {
+      width: 52px;
+      height: 36px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 25, 23, 0.25);
+      background: var(--paper-tint);
+    }
+    .index-thumb img, .index-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .index-tier {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border: 1px solid currentColor;
+      text-align: center;
+    }
+    .index-sector {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .index-title {
+      font-family: var(--serif-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .index-source {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .index-score {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Empty State */
+    .empty-state {
+      border: 1.5px solid var(--ink);
+      background: var(--paper-bright);
+      padding: 54px 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+    .empty-state h2 {
+      font-family: var(--serif-display);
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper-bright);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      margin-top: 14px;
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ink:hover { background: var(--crimson); transform: translateY(-1px); }
+
+    /* Reader Modal (Broadsheet unfold / mobile bottom sheet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet {
+      background: var(--paper-bright);
+      border: 2px solid var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(20px) scale(0.985);
+      transition: transform 0.3s var(--ease-press);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+    .modal-progress {
+      position: sticky;
+      top: 0;
+      height: 3px;
+      background: var(--paper-tint);
+      z-index: 5;
+    }
+    .modal-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--crimson);
+      transition: width 0.1s linear;
+    }
+    .modal-header {
+      position: sticky;
+      top: 3px;
+      background: var(--paper-bright);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 4;
+    }
+    .modal-close {
+      border: 1px solid var(--ink);
+      padding: 4px 10px;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .modal-close:hover { background: var(--ink); color: var(--paper-bright); }
+    .modal-content { padding: 24px 28px 34px; }
+    .modal-content .story-headline { font-size: clamp(1.7rem, 3.2vw, 2.45rem); }
+    .modal-body-text {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 16px 0;
+    }
+    .modal-why {
+      border-left: 3px solid var(--crimson);
+      background: var(--paper);
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .modal-why strong {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Footer */
+    .colophon {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 4px double var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .colophon h3 {
+      font-family: var(--serif-display);
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+    .colophon p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .colophon-stamp {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 10px;
+      background: var(--paper-bright);
+    }
+
+    /* Phone & Tablet Responsive */
+    @media (max-width: 1024px) {
+      .masthead { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+      .ear-box { display: none; }
+      .lead-grid { grid-template-columns: 1fr; background: none; gap: 18px; }
+      .lead-body { border-left: none; padding-left: 0; }
+      .fold-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fold-card:nth-child(3n) { padding-right: 18px; border-right: 1px solid var(--rule); }
+      .fold-card:nth-child(2n) { padding-right: 0; border-right: none; }
+      .fold-card:nth-child(2n+1) { padding-left: 0; }
+      .fold-card:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 18px; }
+      .dispatch-grid { grid-template-columns: 1fr; }
+      .dispatch-card, .dispatch-card:nth-child(2n) { border-right: none; padding: 14px 0; }
+      .lower-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brief-card:nth-child(3n+1) { padding-left: 18px; }
+      .brief-card:nth-child(3n) { padding-right: 18px; border-right: 1px solid var(--rule); }
+      .brief-card:nth-child(2n+1) { padding-left: 0; }
+      .brief-card:nth-child(2n) { padding-right: 0; border-right: none; }
+    }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 0 14px 52px; }
+      .folio { font-size: 9.5px; }
+      .masthead { padding: 14px 0 12px; }
+      .masthead-sub { font-size: 13.5px; }
+      .desk-nav { padding: 8px 0; margin-bottom: 16px; }
+      .tier-strip {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .tier-strip::-webkit-scrollbar { display: none; }
+      .tier-pill { min-width: 118px; flex-shrink: 0; }
+      .sector-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sector-strip::-webkit-scrollbar { display: none; }
+      .sector-btn { flex-shrink: 0; }
+      .controls-right { width: 100%; justify-content: space-between; }
+      .search-input, .search-input:focus { font-size: 16px; flex: 1; width: auto; }
+      .fold-grid, .lower-spread { grid-template-columns: 1fr; }
+      .fold-card, .fold-card:nth-child(2n), .fold-card:nth-child(3n) {
+        padding: 16px 0;
+        border-right: none;
+        border-top: 1px solid var(--rule);
+      }
+      .fold-card:first-child { border-top: none; padding-top: 0; }
+      .brief-card, .brief-card:nth-child(2n), .brief-card:nth-child(3n) {
+        padding: 14px 0;
+        border-right: none;
+      }
+      .dispatch-card { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+      .index-row { grid-template-columns: 48px minmax(0, 1fr) 52px; gap: 10px; }
+      .index-tier, .index-sector, .index-source { display: none; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-sheet {
+        max-height: 92vh;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 14px 14px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .modal-content { padding: 18px 18px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen">
-  <!-- Ticker -->
-  <div class="w-full bg-[#26231F] text-[#E6DEC8] border-b border-[#1F1D1A] overflow-hidden ticker-wrap">
-    <div class="flex items-center">
-      <div class="shrink-0 bg-[#9E3A2D] text-[#F9F5EB] font-punch text-[9px] sm:text-[10px] px-2.5 sm:px-3.5 py-2 border-r border-[#F4EFE1]/20 uppercase flex items-center gap-1.5 z-10">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#E6C374]"></span><span>Wire</span>
+<body>
+  <div class="wire-bar" role="region" aria-label="Latest Wire">
+    <div class="wire-badge"><span class="wire-dot"></span> Latest Wire</div>
+    <div class="wire-track-wrap">
+      <div class="wire-track" id="wireTrack">
+        <span class="wire-item">Loading latest Indian deep-tech dispatches…</span>
       </div>
-      <div class="overflow-hidden flex-1"><div id="tickerTrack" class="ticker-track py-2 text-[11px] sm:text-xs font-medium"></div></div>
     </div>
   </div>
 
-  <!-- Full-Screen Broadsheet -->
-  <div class="w-full flex-1 px-3.5 sm:px-8 lg:px-12 xl:px-16 py-3.5 sm:py-6 md:py-8">
-    <header class="mb-5 sm:mb-7">
-      <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] font-semibold text-[#57524A] pb-2.5 sm:pb-3 border-b border-[#1F1D1A]/30">
-        <div class="flex items-center gap-2 min-w-0 truncate">
-          <span id="metaEdition" class="shrink-0">Vol. IV</span><span class="opacity-30">|</span>
-          <span id="metaDate" class="truncate">Loading edition…</span><span class="hidden md:inline opacity-30">|</span>
-          <span id="metaCities" class="hidden md:inline truncate">Bengaluru · Hyderabad · Mumbai</span>
+  <div class="sheet">
+    <header>
+      <div class="folio">
+        <div class="folio-left">
+          <span id="editionVol">Vol. IV · No. 1</span>
+          <span aria-hidden="true">|</span>
+          <span id="editionDate">Loading edition…</span>
+          <span aria-hidden="true">|</span>
+          <span>Bengaluru · Hyderabad · Mumbai</span>
         </div>
-        <button id="openClipsBtn" class="shrink-0 bg-[#EAE1CC] hover:bg-[#DFD3B8] text-[#1F1D1A] border border-[#1F1D1A]/60 px-2.5 sm:px-3 py-1.5 sm:py-1 font-punch text-[10px] uppercase flex items-center gap-1.5 min-h-[34px] sm:min-h-0">
-          <span>Clippings</span><span id="clipCountBadge" class="bg-[#1F1D1A] text-[#F4EFE1] px-1.5 py-0.5 text-[10px] leading-none">0</span>
-        </button>
+        <div class="folio-right">
+          <span id="editionCount">0 Dispatches</span>
+          <button class="clip-btn-top" id="clipDrawerBtn" type="button" aria-label="Saved clippings">
+            Clippings <span class="clip-count" id="clipCount">0</span>
+          </button>
+        </div>
       </div>
 
-      <div class="py-3.5 sm:py-6 md:py-7 text-center">
-        <div class="text-[9px] sm:text-[10px] font-punch uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#9E3A2D] mb-1.5 sm:mb-2">India on the Global Stage · Every 6 Hours</div>
-        <h1 class="font-masthead text-[34px] sm:text-6xl lg:text-7xl xl:text-[82px] leading-[0.95] uppercase">The Bharat Wire</h1>
-        <p class="font-editorial italic text-xs sm:text-base md:text-lg text-[#57524A] mt-1.5 sm:mt-2.5">An archival chronicle of Indian breakthroughs, sized by headline magnitude.</p>
-      </div>
-      <div class="thick-double-rule"></div>
-
-      <div class="py-3 sm:py-3.5 border-b border-[#1F1D1A]/30 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] font-semibold text-[#57524A]"><strong class="text-[#1F1D1A]">Hierarchy:</strong> <span class="hidden sm:inline">Filter by story magnitude</span><span class="sm:hidden">Swipe tiers</span></div>
-          <span id="activeCountLabel" class="text-[10px] sm:text-[11px] font-editorial italic text-[#57524A]">0 dispatches</span>
+      <div class="masthead">
+        <div class="ear-box">
+          <strong>Auto-Edition</strong>
+          Refreshed every 6 hrs<br />
+          RSS + Gemini Press
         </div>
-
-        <div id="tierMatrix" class="flex sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:overflow-visible snap-x"></div>
-
-        <div class="pt-2.5 border-t border-dashed border-[#1F1D1A]/25 flex flex-col lg:flex-row gap-2.5 lg:items-center lg:justify-between">
-          <div id="sectorPills" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:overflow-visible"></div>
-          <div class="flex items-center gap-2">
-            <div class="inline-flex shrink-0 border border-[#1F1D1A]/50 bg-[#F9F5EB]">
-              <button data-view="hierarchy" class="view-btn px-2.5 sm:px-3 py-2 sm:py-1.5 text-[10px] font-punch uppercase bg-[#1F1D1A] text-[#F4EFE1] border-r border-[#1F1D1A]/30">Broadsheet</button>
-              <button data-view="rank" class="view-btn px-2.5 sm:px-3 py-2 sm:py-1.5 text-[10px] font-punch uppercase bg-[#F9F5EB] border-r border-[#1F1D1A]/30">Score</button>
-              <button data-view="latest" class="view-btn px-2.5 sm:px-3 py-2 sm:py-1.5 text-[10px] font-punch uppercase bg-[#F9F5EB]">Latest</button>
-            </div>
-            <div class="relative flex-1 min-w-0 sm:w-64">
-              <input id="searchInput" type="search" placeholder="Search…" class="w-full pl-2.5 pr-7 py-1.5 text-base sm:text-xs bg-[#F9F5EB] border border-[#1F1D1A]/45 focus:outline-none focus:border-[#9E3A2D] rounded-none" />
-              <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-sm font-bold text-[#57524A] p-1">✕</button>
-            </div>
-          </div>
+        <div class="masthead-center">
+          <div class="masthead-kicker">India on the Global Stage</div>
+          <h1 class="masthead-title">THE BHARAT WIRE</h1>
+          <p class="masthead-sub">An archival broadsheet of Indian breakthroughs, inventions &amp; global tech headlines.</p>
+        </div>
+        <div class="ear-box">
+          <strong id="earLeadScore">—</strong>
+          Lead Headline Score<br />
+          Impact-Ranked Front Page
         </div>
       </div>
     </header>
 
-    <main id="newspaperMain" class="space-y-7 sm:space-y-9"></main>
-
-    <div id="emptyState" class="hidden border-y-2 border-[#1F1D1A] bg-[#EAE1CC]/60 py-12 px-5 text-center my-8">
-      <h2 class="font-display font-bold text-2xl">No Dispatches Found</h2>
-      <p class="font-editorial italic text-sm sm:text-base text-[#57524A] mt-1 mb-5">Run the GitHub Actions workflow to populate stories or reset your filters.</p>
-      <button id="resetAllBtn" class="bg-[#1F1D1A] text-[#F4EFE1] font-punch text-[11px] uppercase px-5 py-3 sm:py-2.5">Restore Full Front Page</button>
-    </div>
-
-    <footer class="mt-10 sm:mt-14 pt-5 sm:pt-6 border-t-2 border-[#1F1D1A]">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 text-[#57524A] pb-4">
-        <div class="max-w-2xl">
-          <div class="font-masthead text-xl sm:text-2xl text-[#1F1D1A] uppercase">The Bharat Wire</div>
-          <p class="font-editorial text-xs sm:text-sm leading-relaxed mt-1">Automated every 6 hours via Google News RSS &amp; Gemini API. Genre plates are rendered automatically in archival print ink.</p>
+    <nav class="desk-nav" aria-label="Edition filters">
+      <div class="tier-strip" id="tierStrip"></div>
+      <div class="sector-row">
+        <div class="sector-strip" id="sectorStrip"></div>
+        <div class="controls-right">
+          <div class="view-toggle" role="group" aria-label="Layout view">
+            <button class="view-btn active" data-view="broadsheet" type="button">Broadsheet</button>
+            <button class="view-btn" data-view="index" type="button">Index</button>
+          </div>
+          <input class="search-input" id="searchInput" type="search" placeholder="Search company, sector…" aria-label="Search dispatches" />
         </div>
-        <div id="footerMeta" class="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold">Auto-Edition · Archive Mode</div>
       </div>
-      <div class="double-rule"></div>
+    </nav>
+
+    <main id="editionRoot" aria-live="polite"></main>
+
+    <footer class="colophon">
+      <div>
+        <h3>THE BHARAT WIRE</h3>
+        <p>Automated every 6 hours via GitHub Actions using live RSS feeds and Gemini editorial curation. Stories are sized and ranked strictly by global significance and milestone weight.</p>
+      </div>
+      <div class="colophon-stamp" id="colophonStamp">Auto-Edition · GitHub Pages</div>
     </footer>
   </div>
 
-  <!-- Reader Modal (Bottom Sheet on Phone, Centered on Desktop) -->
-  <div id="storyModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#1A1815]/70 backdrop-blur-[2px]">
-    <div id="storyModalContent" class="relative w-full sm:max-w-3xl max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto bg-[#F4EFE1] border-t-2 sm:border-2 border-[#1F1D1A] rounded-t-xl sm:rounded-none shadow-2xl pb-[env(safe-area-inset-bottom)]"></div>
-  </div>
-
-  <!-- Clippings Drawer -->
-  <div id="clipsDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-[#1A1815]/55">
-    <div class="w-full sm:max-w-md bg-[#F4EFE1] border-l-0 sm:border-l-2 border-[#1F1D1A] h-full flex flex-col">
-      <div class="bg-[#26231F] text-[#F4EFE1] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between">
-        <div><div class="font-punch text-[10px] uppercase text-[#D8B979]">Saved Archive</div><h2 class="font-display font-bold text-xl sm:text-2xl mt-0.5">My Clippings</h2></div>
-        <button id="closeClipsBtn" class="bg-[#F4EFE1] text-[#1F1D1A] font-punch text-[10px] uppercase px-3 py-2 sm:py-1.5">Close ✕</button>
+  <!-- Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalHeadline">
+    <div class="modal-sheet" id="modalSheet">
+      <div class="modal-progress"><div class="modal-progress-bar" id="modalProgress"></div></div>
+      <div class="modal-header">
+        <span id="modalMeta">Dispatch</span>
+        <button class="modal-close" id="modalClose" type="button">Close ✕</button>
       </div>
-      <div id="clipsList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+      <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
 
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-[60] bg-[#26231F] text-[#F4EFE1] font-punch text-[11px] uppercase px-4 py-2.5 border border-[#C89B3C] whitespace-nowrap"></div>
-
   <script>
-    const SECTOR_THEME = {
-      'Aerospace':   { color:'#2C4A6E', accent:'#B88A2E', tint:'#E0E6EC', code:'AERO' },
-      'AI & Cloud':  { color:'#6D3B55', accent:'#C47B5B', tint:'#ECE1E7', code:'AI' },
-      'Semiconduct': { color:'#4E5A2C', accent:'#C29A38', tint:'#E5E9DB', code:'CHIP' },
-      'Quantum':     { color:'#4A4469', accent:'#9E82B5', tint:'#E4E2EC', code:'QTUM' },
-      'Robotics':    { color:'#9B512F', accent:'#3F5E6D', tint:'#EFE3DB', code:'ROBO' },
-      'Biotech':     { color:'#355C49', accent:'#B98744', tint:'#E0EAE5', code:'BIO' },
-      'Energy':      { color:'#2E5E6C', accent:'#C89A32', tint:'#DEEAED', code:'ENRG' },
+    const SECTORS = {
+      "Aerospace":   { color: "#26466B", accent: "#B88A2E", bg: "#E7ECF2" },
+      "AI & Cloud":  { color: "#62334D", accent: "#C47B5B", bg: "#EFE6EB" },
+      "Semiconduct": { color: "#445427", accent: "#B58E2E", bg: "#EAEFE1" },
+      "Quantum":     { color: "#4A4169", accent: "#9175AD", bg: "#E9E6F0" },
+      "Robotics":    { color: "#984323", accent: "#1D505E", bg: "#F2E6E0" },
+      "Biotech":     { color: "#2E563F", accent: "#B5843E", bg: "#E4EDE7" },
+      "Energy":      { color: "#1D505E", accent: "#C2922B", bg: "#E2ECEE" }
     };
-    const TIER_META = {
-      5: { name:'Lead Banner',    short:'T5 · Lead',     desc:'Historic Global Story',   color:'#9E3A2D' },
-      4: { name:'Above the Fold', short:'T4 · Feature',  desc:'Front-Page Breakthrough', color:'#2C4A6E' },
-      3: { name:'Big Dispatch',   short:'T3 · Dispatch', desc:'Inside Spread Headline',  color:'#9B512F' },
-      2: { name:'Wire Brief',     short:'T2 · Brief',    desc:'Column Update',           color:'#4A4469' },
-      1: { name:'Flash Index',    short:'T1 · Index',    desc:'Compact Signal',          color:'#355C49' },
+
+    const TIERS = [
+      { key: "ALL", label: "All Tiers", sub: "Full Front Page", color: "#8E241C" },
+      { key: "5", label: "T5 · Lead", sub: "Historic Story", color: "#8E241C" },
+      { key: "4", label: "T4 · Fold", sub: "Major Feature", color: "#26466B" },
+      { key: "3", label: "T3 · Spread", sub: "Inside Dispatch", color: "#984323" },
+      { key: "2", label: "T2 · Brief", sub: "Column Note", color: "#4A4169" },
+      { key: "1", label: "T1 · Index", sub: "Flash Signal", color: "#2E563F" }
+    ];
+
+    const state = {
+      stories: [],
+      meta: {},
+      tier: "ALL",
+      sector: "ALL",
+      view: "broadsheet",
+      query: "",
+      onlyClipped: false,
+      clips: new Set(JSON.parse(localStorage.getItem("bharat_wire_clips") || "[]"))
     };
-    const SECTORS = ['All','Aerospace','AI & Cloud','Semiconduct','Quantum','Robotics','Biotech','Energy'];
 
-    let STORIES = [];
-    const state = { activeTier:'all', activeSector:'All', viewMode:'hierarchy', searchQuery:'', clippedIds:loadClips(), activeStoryId:null };
-
-    function loadClips() { try { return JSON.parse(localStorage.getItem('bharat_wire_clips') || '[]'); } catch { return []; } }
-    function saveClips() { try { localStorage.setItem('bharat_wire_clips', JSON.stringify(state.clippedIds)); } catch {} }
-    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function sectorOf(sec) { return SECTOR_THEME[sec] || SECTOR_THEME['AI & Cloud']; }
-    function tierOf(t) { return TIER_META[t] || TIER_META[2]; }
-
-    // Automatic vintage newspaper lithograph SVG generator per news genre
-    function genreArtSVG(sector) {
-      const sc = sectorOf(sector);
-      const c = sc.color, a = sc.accent;
-      switch (sector) {
-        case 'Aerospace':
-          return `
-            <g opacity="0.22" stroke="${a}" stroke-width="1.4" fill="none">
-              <circle cx="430" cy="210" r="190"/><circle cx="430" cy="210" r="145"/><circle cx="430" cy="210" r="100"/>
-              <path d="M40 280 Q280 80 570 110" stroke-dasharray="6 6"/>
-            </g>
-            <g transform="translate(390,175) rotate(-32)">
-              <path d="M0,-105 C26,-62 28,-10 26,48 L-26,48 C-28,-10 -26,-62 0,-105 Z" fill="${c}" stroke="#1F1D1A" stroke-width="2.5"/>
-              <path d="M-26,18 L-52,58 L-24,48 Z" fill="${a}" stroke="#1F1D1A" stroke-width="2"/>
-              <path d="M26,18 L52,58 L24,48 Z" fill="${a}" stroke="#1F1D1A" stroke-width="2"/>
-              <circle cx="0" cy="-22" r="11" fill="#F4EFE1" stroke="#1F1D1A" stroke-width="2"/>
-              <path d="M-16,50 Q0,112 16,50 Z" fill="${a}" opacity="0.9"/>
-            </g>
-            <path d="M0,305 Q160,260 320,295 T640,275 L640,360 L0,360 Z" fill="${c}" opacity="0.16"/>`;
-        case 'Semiconduct':
-          return `
-            <g stroke="${c}" stroke-width="1.6" fill="none" opacity="0.32">
-              <path d="M0,90 H170 L210,130 H430 L470,90 H640"/>
-              <path d="M0,180 H190 M450,180 H640"/>
-              <path d="M0,265 H160 L205,220 H435 L480,265 H640"/>
-              <path d="M260,0 V110 M320,0 V95 M380,0 V110 M260,250 V360 M320,265 V360 M380,250 V360"/>
-            </g>
-            <rect x="228" y="96" width="184" height="168" rx="8" fill="${c}" stroke="#1F1D1A" stroke-width="3"/>
-            <rect x="252" y="120" width="136" height="120" rx="3" fill="${sc.tint}" stroke="${a}" stroke-width="2.5"/>
-            <g fill="${c}" opacity="0.85">
-              <rect x="268" y="136" width="44" height="36"/><rect x="328" y="136" width="44" height="36"/>
-              <rect x="268" y="186" width="44" height="36"/><rect x="328" y="186" width="44" height="36"/>
-            </g>
-            <circle cx="210" cy="130" r="5" fill="${a}"/><circle cx="470" cy="90" r="5" fill="${a}"/>
-            <circle cx="205" cy="220" r="5" fill="${a}"/><circle cx="480" cy="265" r="5" fill="${a}"/>`;
-        case 'AI & Cloud':
-          return `
-            <g stroke="${c}" stroke-width="1.4" fill="none" opacity="0.22">
-              <circle cx="320" cy="180" r="145"/><circle cx="320" cy="180" r="105"/><circle cx="320" cy="180" r="65"/>
-            </g>
-            <g stroke="${c}" stroke-width="2" opacity="0.55">
-              <line x1="215" y1="120" x2="320" y2="85"/><line x1="320" y1="85" x2="425" y2="120"/>
-              <line x1="215" y1="120" x2="320" y2="180"/><line x1="425" y1="120" x2="320" y2="180"/>
-              <line x1="215" y1="240" x2="320" y2="180"/><line x1="425" y1="240" x2="320" y2="180"/>
-              <line x1="215" y1="240" x2="320" y2="275"/><line x1="425" y1="240" x2="320" y2="275"/>
-              <line x1="215" y1="120" x2="215" y2="240"/><line x1="425" y1="120" x2="425" y2="240"/>
-            </g>
-            <g stroke="#1F1D1A" stroke-width="2.2">
-              <circle cx="320" cy="180" r="24" fill="${a}"/>
-              <circle cx="320" cy="85" r="14" fill="${c}"/><circle cx="320" cy="275" r="14" fill="${c}"/>
-              <circle cx="215" cy="120" r="14" fill="${c}"/><circle cx="425" cy="120" r="14" fill="${c}"/>
-              <circle cx="215" cy="240" r="14" fill="${c}"/><circle cx="425" cy="240" r="14" fill="${c}"/>
-            </g>
-            <circle cx="320" cy="180" r="9" fill="#F4EFE1"/>`;
-        case 'Quantum':
-          return `
-            <g fill="none" stroke="${c}" stroke-width="2.2" opacity="0.65">
-              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(-24 320 180)"/>
-              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(24 320 180)"/>
-              <ellipse cx="320" cy="180" rx="165" ry="52" transform="rotate(90 320 180)"/>
-            </g>
-            <circle cx="320" cy="180" r="28" fill="${c}" stroke="#1F1D1A" stroke-width="2.5"/>
-            <circle cx="320" cy="180" r="12" fill="${a}"/>
-            <g fill="${a}" stroke="#1F1D1A" stroke-width="1.8">
-              <circle cx="178" cy="118" r="9"/><circle cx="462" cy="242" r="9"/>
-              <circle cx="458" cy="116" r="9"/><circle cx="320" cy="34" r="9"/>
-            </g>`;
-        case 'Robotics':
-          return `
-            <g stroke="${c}" stroke-width="1.1" opacity="0.18">
-              <line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="270" x2="640" y2="270"/>
-              <line x1="160" y1="0" x2="160" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
-            </g>
-            <g stroke="#1F1D1A" stroke-width="2.5" stroke-linejoin="round">
-              <rect x="200" y="278" width="120" height="32" rx="4" fill="${a}"/>
-              <path d="M242,278 L280,180 L306,188 L272,278 Z" fill="${c}"/>
-              <path d="M294,174 L415,126 L426,150 L304,196 Z" fill="${c}"/>
-              <circle cx="294" cy="184" r="19" fill="${a}"/><circle cx="422" cy="138" r="14" fill="${a}"/>
-              <path d="M432,128 L468,112 L462,128 M434,148 L472,162 L464,146" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
-            </g>`;
-        case 'Biotech':
-          return `
-            <g fill="none" stroke-width="4" stroke-linecap="round">
-              <path d="M120,110 C200,20 260,340 340,250 C420,160 470,40 540,120" stroke="${c}"/>
-              <path d="M120,250 C200,340 260,20 340,110 C420,200 470,320 540,240" stroke="${a}"/>
-            </g>
-            <g stroke="#1F1D1A" stroke-width="2" opacity="0.55">
-              <line x1="155" y1="100" x2="155" y2="260"/><line x1="210" y1="145" x2="210" y2="215"/>
-              <line x1="295" y1="150" x2="295" y2="210"/><line x1="365" y1="115" x2="365" y2="245"/>
-              <line x1="435" y1="105" x2="435" y2="255"/><line x1="500" y1="118" x2="500" y2="242"/>
-            </g>
-            <g stroke="#1F1D1A" stroke-width="2" fill="#F4EFE1">
-              <circle cx="155" cy="96" r="8"/><circle cx="365" cy="246" r="8"/><circle cx="435" cy="108" r="8"/>
-            </g>`;
-        case 'Energy':
-        default:
-          return `
-            <g opacity="0.28" stroke="${a}" stroke-width="2" fill="none">
-              <circle cx="380" cy="165" r="78"/><circle cx="380" cy="165" r="118"/>
-              <line x1="380" y1="30" x2="380" y2="75"/><line x1="245" y1="165" x2="290" y2="165"/>
-              <line x1="470" y1="165" x2="515" y2="165"/><line x1="285" y1="70" x2="318" y2="103"/>
-              <line x1="475" y1="70" x2="442" y2="103"/>
-            </g>
-            <circle cx="380" cy="165" r="46" fill="${a}" stroke="#1F1D1A" stroke-width="2.2"/>
-            <path d="M0,255 Q180,220 360,255 T640,240 L640,360 L0,360 Z" fill="${c}" opacity="0.88"/>
-            <path d="M0,285 Q180,258 360,288 T640,275" stroke="#F4EFE1" stroke-width="2" fill="none" opacity="0.45"/>
-            <path d="M320,85 L292,165 H328 L302,235 L368,148 H330 Z" fill="#F4EFE1" stroke="#1F1D1A" stroke-width="2.2"/>`;
-      }
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
     }
 
-    function plateHTML(s, heightCls, padCls) {
-      const sc = sectorOf(s.sector);
-      const statVal = (s.stats && s.stats[0] && s.stats[0].value) ? String(s.stats[0].value) : '';
-      const badge = statVal || sc.code;
-      const uid = 'pat_' + String(s.id || 'x').replace(/[^a-zA-Z0-9]/g,'').slice(0,12);
+    function normalizeSector(raw) {
+      const s = String(raw || "").trim();
+      if (SECTORS[s]) return s;
+      const lower = s.toLowerCase();
+      if (lower.includes("semi") || lower.includes("chip")) return "Semiconduct";
+      if (lower.includes("aero") || lower.includes("space") || lower.includes("rocket")) return "Aerospace";
+      if (lower.includes("ai") || lower.includes("cloud") || lower.includes("llm")) return "AI & Cloud";
+      if (lower.includes("quant")) return "Quantum";
+      if (lower.includes("robot") || lower.includes("drone") || lower.includes("auto")) return "Robotics";
+      if (lower.includes("bio") || lower.includes("pharma") || lower.includes("med")) return "Biotech";
+      if (lower.includes("ener") || lower.includes("solar") || lower.includes("green") || lower.includes("power")) return "Energy";
+      return "AI & Cloud";
+    }
+
+    function tierOf(story) {
+      const sc = Number(story.impactScore || 75);
+      if (story.tier && Number(story.tier) >= 1 && Number(story.tier) <= 5) return Number(story.tier);
+      if (sc >= 93) return 5;
+      if (sc >= 84) return 4;
+      if (sc >= 74) return 3;
+      if (sc >= 64) return 2;
+      return 1;
+    }
+
+    function tierLabel(t) {
+      const found = TIERS.find(x => x.key === String(t));
+      return found ? found.label : `T${t}`;
+    }
+
+    function tierColor(t) {
+      const found = TIERS.find(x => x.key === String(t));
+      return found ? found.color : "#8E241C";
+    }
+
+    /* Deterministic vintage lithograph SVG fallback per sector */
+    function genreSvg(sector, title) {
+      const s = SECTORS[sector] || SECTORS["AI & Cloud"];
+      const c = s.color, a = s.accent, bg = s.bg;
+      const motif = {
+        "Aerospace": `
+          <circle cx="320" cy="115" r="88" fill="${a}" opacity="0.16"/>
+          <path d="M90 215 Q260 60 540 90" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+          <g transform="translate(335 128) rotate(-28)">
+            <path d="M-12 52 L0 -58 L12 52 Z" fill="${c}"/>
+            <path d="M-12 30 L-26 56 L-10 48 Z" fill="${a}"/>
+            <path d="M12 30 L26 56 L10 48 Z" fill="${a}"/>
+            <circle cx="0" cy="-6" r="5" fill="${bg}"/>
+            <path d="M-6 54 L0 84 L6 54 Z" fill="#8E241C" opacity="0.85"/>
+          </g>
+          <path d="M0 245 Q170 215 360 238 T640 225 L640 360 L0 360 Z" fill="${c}" opacity="0.13"/>`,
+        "AI & Cloud": `
+          <g stroke="${c}" stroke-width="1.6" opacity="0.35">
+            <line x1="150" y1="90" x2="320" y2="165"/><line x1="150" y1="220" x2="320" y2="165"/>
+            <line x1="490" y1="88" x2="320" y2="165"/><line x1="490" y1="230" x2="320" y2="165"/>
+            <line x1="150" y1="90" x2="490" y2="88"/><line x1="150" y1="220" x2="490" y2="230"/>
+          </g>
+          <circle cx="320" cy="165" r="56" fill="none" stroke="${a}" stroke-width="2" opacity="0.65"/>
+          <circle cx="320" cy="165" r="24" fill="${c}"/>
+          <circle cx="150" cy="90" r="11" fill="${a}"/><circle cx="150" cy="220" r="9" fill="${c}"/>
+          <circle cx="490" cy="88" r="10" fill="${c}"/><circle cx="490" cy="230" r="12" fill="${a}"/>`,
+        "Semiconduct": `
+          <g stroke="${c}" stroke-width="1.4" opacity="0.35" fill="none">
+            <path d="M90 110 H240 V140 H400 V110 H550"/>
+            <path d="M90 220 H210 V190 H430 V220 H550"/>
+            <path d="M320 40 V100"/><path d="M320 230 V290"/>
+          </g>
+          <rect x="245" y="100" width="150" height="130" rx="6" fill="${c}"/>
+          <rect x="265" y="120" width="110" height="90" fill="${bg}" opacity="0.16" stroke="${a}" stroke-width="2"/>
+          <path d="M285 165 H355 M320 132 V198" stroke="${a}" stroke-width="2.5"/>`,
+        "Quantum": `
+          <ellipse cx="320" cy="165" rx="145" ry="44" fill="none" stroke="${c}" stroke-width="2" transform="rotate(-24 320 165)"/>
+          <ellipse cx="320" cy="165" rx="145" ry="44" fill="none" stroke="${a}" stroke-width="2" transform="rotate(24 320 165)"/>
+          <ellipse cx="320" cy="165" rx="145" ry="44" fill="none" stroke="${c}" stroke-width="1.4" opacity="0.55"/>
+          <circle cx="320" cy="165" r="18" fill="${c}"/>
+          <circle cx="430" cy="118" r="8" fill="${a}"/><circle cx="205" cy="208" r="7" fill="${c}"/>`,
+        "Robotics": `
+          <rect x="190" y="246" width="260" height="18" fill="${c}"/>
+          <path d="M250 246 L295 148 L395 112 L435 138" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="250" cy="246" r="13" fill="${a}"/><circle cx="295" cy="148" r="14" fill="${a}"/><circle cx="395" cy="112" r="11" fill="${a}"/>
+          <path d="M435 138 L466 126 M435 138 L462 158" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+        "Biotech": `
+          <g fill="none" stroke-width="5" stroke-linecap="round">
+            <path d="M130 100 C210 230, 290 230, 360 100 S500 230, 560 120" stroke="${c}"/>
+            <path d="M130 220 C210 90, 290 90, 360 220 S500 90, 560 200" stroke="${a}"/>
+          </g>
+          <g stroke="${c}" stroke-width="2" opacity="0.45">
+            <line x1="190" y1="138" x2="190" y2="182"/><line x1="255" y1="115" x2="255" y2="205"/>
+            <line x1="395" y1="135" x2="395" y2="188"/><line x1="465" y1="118" x2="465" y2="205"/>
+          </g>`,
+        "Energy": `
+          <circle cx="320" cy="138" r="56" fill="${a}" opacity="0.82"/>
+          <g stroke="${a}" stroke-width="3" opacity="0.55">
+            <line x1="320" y1="54" x2="320" y2="70"/><line x1="240" y1="90" x2="254" y2="100"/><line x1="400" y1="90" x2="386" y2="100"/>
+          </g>
+          <path d="M0 222 Q160 198 320 222 T640 212 L640 360 L0 360 Z" fill="${c}" opacity="0.22"/>
+          <g transform="translate(210 218) skewX(-28)" stroke="${c}" stroke-width="2" fill="${c}" opacity="0.85">
+            <rect x="0" y="0" width="220" height="58" rx="2"/>
+            <line x1="55" y1="0" x2="55" y2="58" stroke="${bg}"/><line x1="110" y1="0" x2="110" y2="58" stroke="${bg}"/>
+            <line x1="165" y1="0" x2="165" y2="58" stroke="${bg}"/><line x1="0" y1="29" x2="220" y2="29" stroke="${bg}"/>
+          </g>`
+      }[sector] || "";
+
+      const tag = escapeHtml(sector.toUpperCase());
+      const safeTitle = escapeHtml((title || "").slice(0, 42));
+      return `<svg class="plate-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle}">
+        <rect width="640" height="360" fill="${bg}"/>
+        <rect x="14" y="14" width="612" height="332" fill="none" stroke="${c}" stroke-width="1" opacity="0.28"/>
+        ${motif}
+        <text x="28" y="42" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="2.2" fill="${c}" opacity="0.78">${tag}</text>
+      </svg>`;
+    }
+
+    function renderMedia(story, extraClass = "") {
+      const sector = normalizeSector(story.sector);
+      const hasImg = story.image && /^https?:\/\//i.test(story.image);
+      const encodedSvg = encodeURIComponent(genreSvg(sector, story.headline));
+      const fallbackSrc = `data:image/svg+xml;charset=utf-8,${encodedSvg}`;
+      const credit = hasImg ? `Photo · ${escapeHtml(story.source || "Wire")}` : `Plate · ${escapeHtml(sector)}`;
       return `
-        <div class="overflow-hidden border border-[#1F1D1A]/35 bg-[#EAE1CC] ${padCls}">
-          <div class="relative w-full ${heightCls} overflow-hidden" style="background:${sc.tint}">
-            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="plate-svg w-full h-full block" aria-hidden="true">
-              <defs>
-                <pattern id="${uid}" width="10" height="10" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="0.9" fill="${sc.color}" opacity="0.16"/>
-                </pattern>
-              </defs>
-              <rect width="640" height="360" fill="${sc.tint}"/>
-              <rect width="640" height="360" fill="url(#${uid})"/>
-              ${genreArtSVG(s.sector)}
-              <rect x="12" y="12" width="616" height="336" fill="none" stroke="#1F1D1A" stroke-width="1.5" opacity="0.22"/>
-            </svg>
-            <div class="absolute top-2.5 left-2.5 bg-[#F4EFE1]/92 border border-[#1F1D1A]/50 px-2 py-0.5 text-[9px] font-punch uppercase tracking-[0.12em]" style="color:${sc.color}">${esc(s.sector)}</div>
-            <div class="absolute bottom-2.5 right-2.5 bg-[#1F1D1A]/90 text-[#F4EFE1] px-2.5 py-0.5 text-[10px] font-display font-bold tracking-wide max-w-[70%] truncate">${esc(badge)}</div>
+        <div class="plate-wrap ${extraClass}">
+          ${hasImg
+            ? `<img class="plate-img" src="${escapeHtml(story.image)}" alt="${escapeHtml(story.headline)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='plate-svg';this.src='${fallbackSrc}';" />`
+            : genreSvg(sector, story.headline)}
+        </div>
+        <div class="plate-caption">
+          <span>${credit}</span>
+          <span>${escapeHtml(story.location || "India")}</span>
+        </div>`;
+    }
+
+    function toggleClip(id, event) {
+      if (event) event.stopPropagation();
+      if (state.clips.has(id)) state.clips.delete(id);
+      else state.clips.add(id);
+      localStorage.setItem("bharat_wire_clips", JSON.stringify([...state.clips]));
+      document.getElementById("clipCount").textContent = state.clips.size;
+      renderEdition();
+    }
+
+    function getFilteredStories() {
+      const q = state.query.trim().toLowerCase();
+      return state.stories
+        .filter(s => {
+          if (state.onlyClipped && !state.clips.has(s.id)) return false;
+          if (state.tier !== "ALL" && String(tierOf(s)) !== state.tier) return false;
+          if (state.sector !== "ALL" && normalizeSector(s.sector) !== state.sector) return false;
+          if (q) {
+            const blob = `${s.headline} ${s.summary} ${s.sector} ${s.source} ${s.whyItMatters || ""}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => Number(b.impactScore || 0) - Number(a.impactScore || 0));
+    }
+
+    function renderFilters() {
+      const tierStrip = document.getElementById("tierStrip");
+      const counts = { ALL: state.stories.length, 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      state.stories.forEach(s => { counts[tierOf(s)]++; });
+
+      tierStrip.innerHTML = TIERS.map(t => `
+        <button class="tier-pill ${state.tier === t.key ? "active" : ""}" data-tier="${t.key}" style="--tier-color:${t.color}" type="button">
+          <div class="tier-pill-top"><span>${t.label}</span><span>${counts[t.key] || 0}</span></div>
+          <div class="tier-pill-sub">${t.sub}</div>
+        </button>`).join("");
+
+      tierStrip.querySelectorAll(".tier-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tier = btn.dataset.tier;
+          state.onlyClipped = false;
+          renderFilters();
+          renderEdition();
+        });
+      });
+
+      const sectorStrip = document.getElementById("sectorStrip");
+      const allBtn = `<button class="sector-btn ${state.sector === "ALL" && !state.onlyClipped ? "active" : ""}" data-sector="ALL" type="button">All Desks</button>`;
+      const sectorBtns = Object.entries(SECTORS).map(([name, cfg]) => `
+        <button class="sector-btn ${state.sector === name && !state.onlyClipped ? "active" : ""}" data-sector="${name}" style="--dot-color:${cfg.color}" type="button">
+          <span class="dot"></span>${name}
+        </button>`).join("");
+      sectorStrip.innerHTML = allBtn + sectorBtns;
+
+      sectorStrip.querySelectorAll(".sector-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.sector = btn.dataset.sector;
+          state.onlyClipped = false;
+          renderFilters();
+          renderEdition();
+        });
+      });
+    }
+
+    function cardFooterHtml(s, sectorColor) {
+      const saved = state.clips.has(s.id);
+      const score = Number(s.impactScore || 75);
+      return `
+        <div class="card-footer">
+          <div class="score-meter">
+            <div class="score-track"><div class="score-fill" style="width:${Math.min(100, Math.max(15, score))}%;background:${sectorColor}"></div></div>
+            <span>${score}</span>
+          </div>
+          <div class="card-actions">
+            <button class="clip-action ${saved ? "saved" : ""}" type="button" data-clip="${escapeHtml(s.id)}">${saved ? "Saved" : "Clip"}</button>
+            <span class="read-cue">Read →</span>
           </div>
         </div>`;
     }
 
-    function miniThumbHTML(s) {
-      const sc = sectorOf(s.sector);
-      return `
-        <div class="shrink-0 w-20 h-16 sm:w-16 sm:h-11 border border-[#1F1D1A]/30 overflow-hidden" style="background:${sc.tint}">
-          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="plate-svg w-full h-full block" aria-hidden="true">
-            <rect width="640" height="360" fill="${sc.tint}"/>
-            ${genreArtSVG(s.sector)}
-          </svg>
-        </div>`;
+    function renderMetricsHtml(s) {
+      const m = Array.isArray(s.metrics) ? s.metrics.slice(0, 3) : [];
+      if (!m.length) return "";
+      return `<div class="metrics-strip">${m.map(item => `
+        <div class="metric-cell"><label>${escapeHtml(item.label)}</label><span>${escapeHtml(item.value)}</span></div>`).join("")}</div>`;
     }
 
-    function filteredStories() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return STORIES.filter(s => {
-        if (state.activeTier !== 'all' && Number(s.tier) !== state.activeTier) return false;
-        if (state.activeSector !== 'All' && s.sector !== state.activeSector) return false;
-        if (q && !(`${s.headline} ${s.subhead} ${s.company} ${s.sector} ${(s.tags||[]).join(' ')}`).toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
+    function renderEdition() {
+      const root = document.getElementById("editionRoot");
+      const list = getFilteredStories();
 
-    let toastTimer;
-    function showToast(msg) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2200); }
-
-    function toggleClip(id, e) {
-      if (e) e.stopPropagation();
-      const i = state.clippedIds.indexOf(id);
-      if (i === -1) { state.clippedIds.push(id); showToast('Saved to clippings'); }
-      else { state.clippedIds.splice(i,1); showToast('Removed from clippings'); }
-      saveClips();
-      document.getElementById('clipCountBadge').textContent = state.clippedIds.length;
-      renderAll();
-      if (state.activeStoryId === id) openModal(id);
-      if (!document.getElementById('clipsDrawer').classList.contains('hidden')) renderClips();
-    }
-
-    function clipBtn(id) {
-      const c = state.clippedIds.includes(id);
-      return `<button data-clip-id="${esc(id)}" class="clip-btn px-2.5 py-1 sm:px-2 sm:py-0.5 text-[10px] font-punch uppercase border min-h-[30px] sm:min-h-0 ${c ? 'bg-[#EAE1CC] text-[#9E3A2D] border-[#9E3A2D]' : 'text-[#57524A] border-[#1F1D1A]/30 hover:border-[#1F1D1A]'}">${c?'Saved':'Clip'}</button>`;
-    }
-
-    function impactBar(score, color) {
-      const s = Math.max(0, Math.min(100, Number(score)||0));
-      return `<div class="flex items-center gap-2"><div class="flex-1 h-[4px] bg-[#1F1D1A]/12 min-w-[54px]"><div style="width:${s}%;background:${color}" class="h-full"></div></div><span class="text-[10px] font-bold text-[#57524A]">${s}</span></div>`;
-    }
-
-    function sectionHead(label, right, color) {
-      return `<div class="flex items-center gap-2.5 pb-1.5 sm:pb-2 mb-4 sm:mb-5 border-b border-[#1F1D1A]"><span style="background:${color}" class="w-2.5 h-2.5 shrink-0"></span><h2 class="font-punch text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] truncate">${label}</h2><span class="flex-1"></span><span class="font-editorial italic text-[11px] sm:text-xs text-[#57524A] shrink-0 hidden sm:inline">${right||''}</span></div>`;
-    }
-
-    function renderTicker() {
-      const track = document.getElementById('tickerTrack');
-      if (!STORIES.length) { track.innerHTML = '<span class="px-4 opacity-75">Awaiting first 6-hour edition…</span>'; return; }
-      const list = [...STORIES, ...STORIES];
-      track.innerHTML = list.map(s => `<button data-story-id="${esc(s.id)}" class="ticker-item inline-flex items-center gap-2 mr-8 hover:text-[#E6C374]"><span class="text-[#C89B3C] font-punch text-[10px]">T${s.tier}</span><span>${esc(s.headline)}</span><span class="opacity-30">·</span></button>`).join('');
-      track.querySelectorAll('.ticker-item').forEach(b => b.addEventListener('click', () => openModal(b.dataset.storyId)));
-    }
-
-    function renderControls() {
-      const counts = {5:0,4:0,3:0,2:0,1:0};
-      STORIES.forEach(s => { if (counts[s.tier] !== undefined) counts[s.tier]++; });
-      document.getElementById('tierMatrix').innerHTML =
-        `<button data-tier="all" class="tier-btn shrink-0 snap-start min-w-[118px] sm:min-w-0 text-left px-3 py-2 border ${state.activeTier==='all'?'bg-[#1F1D1A] text-[#F4EFE1] border-[#1F1D1A]':'bg-[#F9F5EB] border-[#1F1D1A]/30'}"><div class="font-punch text-[10px] uppercase">All Tiers</div><div class="font-editorial text-[11px] sm:text-xs opacity-85">${STORIES.length} dispatches</div><div class="w-full h-[3px] bg-[#9E3A2D] mt-1.5"></div></button>` +
-        [5,4,3,2,1].map(t => {
-          const m = tierOf(t), a = state.activeTier===t;
-          return `<button data-tier="${t}" class="tier-btn shrink-0 snap-start min-w-[126px] sm:min-w-0 text-left px-3 py-2 border ${a?'bg-[#1F1D1A] text-[#F4EFE1] border-[#1F1D1A]':'bg-[#F9F5EB] border-[#1F1D1A]/30'}"><div class="flex justify-between gap-2"><span class="font-punch text-[10px] uppercase">${m.short}</span><span class="text-[11px] font-bold">${counts[t]}</span></div><div class="font-editorial italic text-[11px] opacity-80 truncate">${m.desc}</div><div class="w-full h-[3px] ${a?'bg-white/20':'bg-[#1F1D1A]/10'} mt-1.5"><div style="width:${t*20}%;background:${m.color}" class="h-full"></div></div></button>`;
-        }).join('');
-      document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => { state.activeTier = b.dataset.tier==='all'?'all':Number(b.dataset.tier); renderAll(); }));
-
-      document.getElementById('sectorPills').innerHTML = SECTORS.map(sec => {
-        const a = state.activeSector===sec, sc = SECTOR_THEME[sec];
-        return `<button data-sector="${esc(sec)}" class="sector-btn shrink-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-[10px] font-punch uppercase border inline-flex items-center whitespace-nowrap ${a?'bg-[#1F1D1A] text-[#F4EFE1] border-[#1F1D1A]':'border-[#1F1D1A]/25 text-[#3D3932] hover:bg-[#EAE1CC]/60'}">${sc&&!a?`<span style="background:${sc.color}" class="w-1.5 h-1.5 rounded-full mr-1.5"></span>`:''}${esc(sec)}</button>`;
-      }).join('');
-      document.querySelectorAll('.sector-btn').forEach(b => b.addEventListener('click', () => { state.activeSector = b.dataset.sector; renderAll(); }));
-
-      document.querySelectorAll('.view-btn').forEach(b => {
-        const a = b.dataset.view === state.viewMode;
-        b.classList.toggle('bg-[#1F1D1A]', a); b.classList.toggle('text-[#F4EFE1]', a); b.classList.toggle('bg-[#F9F5EB]', !a);
-      });
-    }
-
-    function renderAll() {
-      renderControls();
-      const list = filteredStories();
-      document.getElementById('activeCountLabel').textContent = `${list.length} of ${STORIES.length} dispatches`;
-      const main = document.getElementById('newspaperMain');
-      const empty = document.getElementById('emptyState');
-      if (!list.length) { main.innerHTML=''; empty.classList.remove('hidden'); return; }
-      empty.classList.add('hidden');
-
-      if (state.viewMode !== 'hierarchy') {
-        const sorted = [...list].sort((a,b) => state.viewMode==='rank' ? (b.impactScore-a.impactScore) : String(b.date).localeCompare(String(a.date)));
-        main.innerHTML = `<section>${sectionHead(state.viewMode==='rank'?'Ranked by Impact Score':'Latest Dispatches', `${sorted.length} dispatches`, '#9E3A2D')}<div class="divide-y divide-[#1F1D1A]/25 border-b border-[#1F1D1A]/25">${
-          sorted.map((s,i) => {
-            const m=tierOf(s.tier), sc=sectorOf(s.sector);
-            return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 sm:py-4 flex sm:grid sm:grid-cols-12 gap-3 sm:gap-4 items-start sm:items-center hover:bg-[#EAE1CC]/45 px-1 sm:px-2"><div class="shrink-0 sm:col-span-2 flex items-center gap-2.5"><span class="hidden sm:inline font-display font-black text-2xl opacity-35 w-8">${String(i+1).padStart(2,'0')}</span>${miniThumbHTML(s)}</div><div class="flex-1 min-w-0 sm:col-span-7"><div class="text-[9px] sm:text-[10px] font-punch uppercase mb-0.5 truncate"><span style="color:${sc.color}">${esc(s.sector)}</span> · <span style="color:${m.color}">T${s.tier} (${s.impactScore})</span></div><h3 class="headline-link font-display font-bold text-base sm:text-xl leading-snug">${esc(s.headline)}</h3><div class="text-[11px] font-editorial italic text-[#57524A] mt-0.5">${esc(s.company)} · ${esc(s.displayDate)}</div></div><div class="hidden sm:flex sm:col-span-3 items-center justify-end gap-4"><div class="w-24">${impactBar(s.impactScore,m.color)}</div>${clipBtn(s.id)}</div></article>`;
-          }).join('')
-        }</div></section>`;
-      } else {
-        const t5=list.filter(s=>s.tier==5), t4=list.filter(s=>s.tier==4), t3=list.filter(s=>s.tier==3), t2=list.filter(s=>s.tier==2), t1=list.filter(s=>s.tier==1);
-        let html = '';
-        if (t5.length) html += t5.map(s => {
-          const m=tierOf(5), sc=sectorOf(s.sector), st=(s.stats||[]).slice(0,4);
-          return `<section>${sectionHead('Tier 5 · Lead Banner', `Score ${s.impactScore}/100 · Front-Page Lead`, m.color)}<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 pb-6 sm:pb-8 border-b border-[#1F1D1A]/35"><div class="lg:col-span-7">${plateHTML(s,'aspect-[16/9] lg:max-h-[420px]','p-1 sm:p-1.5')}<div class="flex justify-between gap-2 text-[10px] sm:text-[11px] font-editorial italic text-[#57524A] mt-1.5"><span class="truncate">${esc(s.company)}</span><span class="shrink-0">${esc(s.location||'India')}</span></div></div><div class="lg:col-span-5 flex flex-col justify-between"><div><div class="text-[9px] sm:text-[10px] font-punch uppercase tracking-[0.1em] mb-1.5 sm:mb-2.5"><span style="color:${sc.color}">${esc(s.sector)}</span> / <span class="text-[#9E3A2D]">${esc(s.kicker||'Lead Story')}</span> / <span class="text-[#57524A]">${esc(s.displayDate)}</span></div><h2 class="headline-link font-display font-black text-[26px] sm:text-4xl xl:text-[42px] leading-[1.08]">${esc(s.headline)}</h2><p class="font-editorial text-[15px] sm:text-lg leading-relaxed text-[#36322C] mt-2.5 sm:mt-4">${esc(s.subhead)}</p>${st.length?`<div class="grid grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t border-dashed border-[#1F1D1A]/30">${st.map(x=>`<div><div class="text-[9px] sm:text-[10px] font-punch uppercase text-[#57524A]">${esc(x.label)}</div><div class="font-display font-bold text-base sm:text-lg mt-0.5">${esc(x.value)}</div></div>`).join('')}</div>`:''}</div><div class="mt-4 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#1F1D1A]/25 flex items-center justify-between gap-3"><div class="flex-1 max-w-[160px] sm:max-w-[200px]">${impactBar(s.impactScore,m.color)}</div><div class="flex items-center gap-2.5">${clipBtn(s.id)}<span class="text-[10px] sm:text-[11px] font-punch uppercase text-[#9E3A2D]">Read →</span></div></div></div></article></section>`;
-        }).join('');
-        if (t4.length) html += `<section>${sectionHead('Tier 4 · Above the Fold', `${t4.length} major dispatches`, '#2C4A6E')}<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">${t4.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-5 sm:pb-6 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/9]','p-1 mb-3')}<div class="flex justify-between text-[9px] sm:text-[10px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)} · ${esc(s.kicker||'Feature')}</span><span class="text-[#57524A]">T4 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-[1.16]">${esc(s.headline)}</h3><p class="font-editorial text-sm sm:text-[15px] text-[#3D3932] mt-2 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3.5 pt-2.5 border-t border-[#1F1D1A]/15 flex items-center justify-between gap-3"><span class="text-[11px] font-editorial italic text-[#57524A] truncate">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></section>`;
-        if (t3.length || t2.length) html += `<section class="grid grid-cols-1 xl:grid-cols-12 gap-7 sm:gap-8">${t3.length?`<div class="${t2.length?'xl:col-span-8 xl:pr-8 xl:border-r xl:border-[#1F1D1A]/25':'xl:col-span-12'}">${sectionHead('Tier 3 · Inside Dispatches','Mid-page reports','#9B512F')}<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">${t3.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-4 sm:pb-5 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'aspect-[16/9]','p-1 mb-2.5')}<div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">T3 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-lg leading-[1.2]">${esc(s.headline)}</h3><p class="font-editorial text-sm text-[#423E37] mt-1.5 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3 pt-2 border-t border-dashed border-[#1F1D1A]/20 flex justify-between items-center text-[11px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></div>`:''}${t2.length?`<aside class="${t3.length?'xl:col-span-4':'xl:col-span-12'}">${sectionHead('Tier 2 · Wire Briefs','Column notes','#4A4469')}<div class="${t3.length?'flex flex-col':'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6'}">${t2.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 border-b border-dashed border-[#1F1D1A]/30 first:pt-0 flex gap-3 items-start">${miniThumbHTML(s)}<div class="flex-1 min-w-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[15px] sm:text-[16px] leading-snug">${esc(s.headline)}</h4><div class="mt-1.5 flex justify-between items-center text-[10px] font-editorial italic text-[#57524A]"><span class="truncate mr-2">${esc(s.company)}</span>${clipBtn(s.id)}</div></div></article>`;}).join('')}</aside>`:''}</section>`;
-        if (t1.length) html += `<section>${sectionHead('Tier 1 · Edition Index','Compact wires','#355C49')}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">${t1.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer p-3 bg-[#F9F5EB]/80 active:bg-[#EAE1CC] border border-[#1F1D1A]/20 flex gap-2.5 items-start">${miniThumbHTML(s)}<div class="flex-1 min-w-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[14px] leading-snug">${esc(s.headline)}</h4></div></article>`;}).join('')}</div></section>`;
-        main.innerHTML = html;
+      if (!list.length) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <h2>${state.onlyClipped ? "No Clipped Stories Yet" : "No Dispatches Match"}</h2>
+            <p>${state.onlyClipped
+              ? "Click <strong>Clip</strong> on any headline to save it to your reading folder."
+              : "Adjust your desk or tier filter, or run the GitHub Actions workflow to populate live stories."}</p>
+            <button class="btn-ink" type="button" id="resetFiltersBtn">Restore Full Front Page</button>
+          </div>`;
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+          state.tier = "ALL";
+          state.sector = "ALL";
+          state.query = "";
+          state.onlyClipped = false;
+          document.getElementById("searchInput").value = "";
+          renderFilters();
+          renderEdition();
+        });
+        return;
       }
-      main.querySelectorAll('.story-card').forEach(el => el.addEventListener('click', () => openModal(el.dataset.storyId)));
-      main.querySelectorAll('.clip-btn').forEach(b => b.addEventListener('click', e => toggleClip(b.dataset.clipId, e)));
+
+      if (state.view === "index") {
+        root.innerHTML = `<div class="index-list">${list.map((s, idx) => {
+          const sec = normalizeSector(s.sector);
+          const cfg = SECTORS[sec];
+          const t = tierOf(s);
+          const hasImg = s.image && /^https?:\/\//i.test(s.image);
+          const fallbackSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(genreSvg(sec, s.headline))}`;
+          return `
+            <article class="index-row" data-id="${escapeHtml(s.id)}" style="animation-delay:${idx * 28}ms">
+              <div class="index-thumb">
+                ${hasImg
+                  ? `<img src="${escapeHtml(s.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSrc}'" />`
+                  : genreSvg(sec, s.headline)}
+              </div>
+              <span class="index-tier" style="color:${tierColor(t)}">${tierLabel(t)}</span>
+              <span class="index-sector" style="color:${cfg.color}">${escapeHtml(sec)}</span>
+              <span class="index-title">${escapeHtml(s.headline)}</span>
+              <span class="index-source">${escapeHtml(s.source || "Wire")}</span>
+              <span class="index-score">${s.impactScore || 75}/100</span>
+            </article>`;
+        }).join("")}</div>`;
+        bindStoryEvents();
+        return;
+      }
+
+      // Broadsheet view: strictly 1 lead story when unfiltered
+      const isDefaultFront = state.tier === "ALL" && state.sector === "ALL" && !state.query.trim() && !state.onlyClipped;
+      const lead = isDefaultFront ? list[0] : list[0];
+      const rest = list.slice(1);
+      const fold = rest.slice(0, 6);
+      const dispatches = rest.slice(6, 12);
+      const briefs = rest.slice(12);
+
+      let html = "";
+
+      if (lead) {
+        const sec = normalizeSector(lead.sector);
+        const cfg = SECTORS[sec];
+        html += `
+          <div class="section-rule">
+            <span class="section-label"><span class="section-swatch" style="background:${tierColor(tierOf(lead))}"></span>${isDefaultFront ? "Front-Page Lead Banner" : "Top Match"} · ${tierLabel(tierOf(lead))}</span>
+            <span class="section-meta">Score ${lead.impactScore || 95}/100 · ${escapeHtml(lead.date || "Today")}</span>
+          </div>
+          <article class="story-card lead-grid" data-id="${escapeHtml(lead.id)}" style="--story-color:${cfg.color}">
+            <div>${renderMedia(lead, "hero-aspect")}</div>
+            <div class="lead-body">
+              <div>
+                <div class="kicker-row">
+                  <span class="kicker-sector">${escapeHtml(sec)}</span>
+                  <span>/</span>
+                  <span>${escapeHtml(lead.source || "Wire")}</span>
+                </div>
+                <h2 class="story-headline"><span class="headline-link">${escapeHtml(lead.headline)}</span></h2>
+                <p class="story-deck dropcap">${escapeHtml(lead.summary || "")}</p>
+                ${renderMetricsHtml(lead)}
+              </div>
+              ${cardFooterHtml(lead, cfg.color)}
+            </div>
+          </article>`;
+      }
+
+      if (fold.length) {
+        html += `
+          <div class="section-rule">
+            <span class="section-label"><span class="section-swatch" style="background:#26466B"></span>Above the Fold · Major Dispatches</span>
+            <span class="section-meta">${fold.length} featured stories</span>
+          </div>
+          <div class="fold-grid">${fold.map((s, i) => {
+            const sec = normalizeSector(s.sector);
+            const cfg = SECTORS[sec];
+            return `
+              <article class="story-card fold-card" data-id="${escapeHtml(s.id)}" style="--story-color:${cfg.color};animation-delay:${(i + 1) * 45}ms">
+                ${renderMedia(s)}
+                <div class="kicker-row" style="margin-top:8px">
+                  <span class="kicker-sector">${escapeHtml(sec)}</span>
+                  <span>/</span>
+                  <span>${escapeHtml(s.date || "")}</span>
+                </div>
+                <h3 class="story-headline"><span class="headline-link">${escapeHtml(s.headline)}</span></h3>
+                <p class="story-deck">${escapeHtml(s.summary || "")}</p>
+                ${cardFooterHtml(s, cfg.color)}
+              </article>`;
+          }).join("")}</div>`;
+      }
+
+      if (dispatches.length) {
+        html += `
+          <div class="section-rule">
+            <span class="section-label"><span class="section-swatch" style="background:#984323"></span>Inside Pages · Deep-Tech Spread</span>
+            <span class="section-meta">${dispatches.length} dispatches</span>
+          </div>
+          <div class="dispatch-grid">${dispatches.map((s, i) => {
+            const sec = normalizeSector(s.sector);
+            const cfg = SECTORS[sec];
+            return `
+              <article class="story-card dispatch-card" data-id="${escapeHtml(s.id)}" style="--story-color:${cfg.color};animation-delay:${i * 40}ms">
+                <div>${renderMedia(s, "compact-aspect")}</div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between">
+                  <div>
+                    <div class="kicker-row">
+                      <span class="kicker-sector">${escapeHtml(sec)}</span>
+                      <span>/</span>
+                      <span>${escapeHtml(s.source || "Wire")}</span>
+                    </div>
+                    <h3 class="story-headline"><span class="headline-link">${escapeHtml(s.headline)}</span></h3>
+                    <p class="story-deck">${escapeHtml(s.summary || "")}</p>
+                  </div>
+                  ${cardFooterHtml(s, cfg.color)}
+                </div>
+              </article>`;
+          }).join("")}</div>`;
+      }
+
+      if (briefs.length) {
+        html += `
+          <div class="section-rule">
+            <span class="section-label"><span class="section-swatch" style="background:#2E563F"></span>In Brief · Edition Index</span>
+            <span class="section-meta">${briefs.length} wire signals</span>
+          </div>
+          <div class="lower-spread">${briefs.map((s, i) => {
+            const sec = normalizeSector(s.sector);
+            const cfg = SECTORS[sec];
+            return `
+              <article class="story-card brief-card" data-id="${escapeHtml(s.id)}" style="--story-color:${cfg.color};animation-delay:${i * 25}ms">
+                <div>
+                  <div class="kicker-row">
+                    <span class="kicker-sector">${escapeHtml(sec)}</span>
+                    <span>/</span>
+                    <span>${tierLabel(tierOf(s))}</span>
+                  </div>
+                  <h3 class="story-headline"><span class="headline-link">${escapeHtml(s.headline)}</span></h3>
+                  <p class="story-deck">${escapeHtml(s.summary || "")}</p>
+                </div>
+                ${cardFooterHtml(s, cfg.color)}
+              </article>`;
+          }).join("")}</div>`;
+      }
+
+      root.innerHTML = html;
+      bindStoryEvents();
+    }
+
+    function bindStoryEvents() {
+      document.querySelectorAll("[data-clip]").forEach(btn => {
+        btn.addEventListener("click", e => toggleClip(btn.dataset.clip, e));
+      });
+      document.querySelectorAll(".story-card, .index-row").forEach(el => {
+        el.addEventListener("click", () => openModal(el.dataset.id));
+      });
     }
 
     function openModal(id) {
-      const s = STORIES.find(x => x.id === id); if (!s) return;
-      state.activeStoryId = id;
-      const m = tierOf(s.tier), c = state.clippedIds.includes(id);
-      document.getElementById('storyModalContent').innerHTML = `
-        <div class="bg-[#26231F] text-[#F4EFE1] px-4 sm:px-5 py-3 flex justify-between items-center sticky top-0 z-10 rounded-t-xl sm:rounded-none">
-          <div class="text-[10px] font-punch uppercase truncate mr-2"><span class="text-[#D8B979]">Tier ${s.tier} · ${m.name}</span> | ${esc(s.sector)}</div>
-          <button id="closeModalBtn" class="shrink-0 bg-[#F4EFE1] text-[#1F1D1A] font-punch text-[10px] uppercase px-3 py-1.5 sm:py-1">Close ✕</button>
-        </div>
-        <div class="p-2 sm:p-3 bg-[#EAE1CC] border-b border-[#1F1D1A]/30">${plateHTML(s,'aspect-[16/9] max-h-[260px] sm:max-h-[300px]','')}</div>
-        <div class="p-5 sm:p-8">
-          <div class="text-[10px] font-punch uppercase text-[#9E3A2D] mb-1.5">${esc(s.kicker||'Dispatch')} · ${esc(s.company)} · ${esc(s.displayDate)}</div>
-          <h2 class="font-display font-black text-2xl sm:text-4xl leading-[1.1]">${esc(s.headline)}</h2>
-          <p class="font-editorial italic text-base sm:text-lg text-[#4A453D] mt-2.5 pb-4 border-b border-[#1F1D1A]/30">${esc(s.subhead)}</p>
-          <div class="my-4 bg-[#EAE1CC]/65 border-y border-[#1F1D1A]/30 p-3.5 sm:p-4">
-            <div class="flex justify-between mb-2 text-[10px] font-punch uppercase"><span>Global Impact</span><span>${s.impactScore}/100</span></div>
-            <div class="w-full h-[5px] bg-[#1F1D1A]/15"><div style="width:${s.impactScore}%;background:${m.color}" class="h-full"></div></div>
+      const s = state.stories.find(x => x.id === id);
+      if (!s) return;
+      const sec = normalizeSector(s.sector);
+      const cfg = SECTORS[sec];
+      const saved = state.clips.has(s.id);
+      const modal = document.getElementById("readerModal");
+      document.getElementById("modalMeta").textContent = `${sec} · ${tierLabel(tierOf(s))} · Score ${s.impactScore || 75}/100`;
+      document.getElementById("modalContent").innerHTML = `
+        <div style="--story-color:${cfg.color}">
+          ${renderMedia(s, "hero-aspect")}
+          <div class="kicker-row" style="margin-top:16px">
+            <span class="kicker-sector">${escapeHtml(sec)}</span>
+            <span>/</span>
+            <span>${escapeHtml(s.source || "Wire")}</span>
+            <span>/</span>
+            <span>${escapeHtml(s.date || "")}</span>
           </div>
-          ${s.whyGlobal?`<div class="mb-5 pl-3.5 border-l-2 border-[#9E3A2D]"><div class="font-punch text-[10px] uppercase text-[#9E3A2D] mb-1">Global Significance</div><p class="font-editorial text-[15px] leading-relaxed">${esc(s.whyGlobal)}</p></div>`:''}
-          <div class="space-y-3.5 font-editorial text-[15px] sm:text-[16px] leading-[1.68]">${(s.body||[]).map((p,i)=>`<p class="${i===0?'drop-cap':''}">${esc(p)}</p>`).join('')}</div>
-          <div class="mt-6 pt-4 border-t border-[#1F1D1A]/30 flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3">
-            <button id="modalClipBtn" class="px-4 py-3 sm:py-2 font-punch text-[10px] uppercase border text-center ${c?'bg-[#EAE1CC] text-[#9E3A2D] border-[#9E3A2D]':'bg-[#1F1D1A] text-[#F4EFE1] border-[#1F1D1A]'}">${c?'Saved in Clippings':'Save to Clippings'}</button>
-            <a href="${esc(s.sourceUrl||'#')}" target="_blank" rel="noopener noreferrer" class="font-editorial italic text-sm text-[#2C4A6E] underline text-center sm:text-right py-1">Source: ${esc(s.sourceTitle||'Read original')} ↗</a>
+          <h2 class="story-headline" id="modalHeadline">${escapeHtml(s.headline)}</h2>
+          <p class="modal-body-text dropcap">${escapeHtml(s.summary || "")}</p>
+          ${s.whyItMatters ? `<div class="modal-why"><strong>Why It Matters Globally</strong>${escapeHtml(s.whyItMatters)}</div>` : ""}
+          ${renderMetricsHtml(s)}
+          <div class="modal-actions">
+            ${s.url ? `<a class="btn-ink" style="margin-top:0" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Read Full Report ↗</a>` : ""}
+            <button class="clip-action ${saved ? "saved" : ""}" style="padding:10px 14px;font-size:10.5px" type="button" id="modalClipBtn">${saved ? "Saved in Clippings" : "Clip to Reading Folder"}</button>
           </div>
         </div>`;
-      document.getElementById('storyModal').classList.remove('hidden');
-      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-      document.getElementById('modalClipBtn').addEventListener('click', () => toggleClip(id));
-      document.body.style.overflow = 'hidden';
+
+      document.getElementById("modalClipBtn").addEventListener("click", e => {
+        toggleClip(s.id, e);
+        const nowSaved = state.clips.has(s.id);
+        e.currentTarget.classList.toggle("saved", nowSaved);
+        e.currentTarget.textContent = nowSaved ? "Saved in Clippings" : "Clip to Reading Folder";
+      });
+
+      const sheet = document.getElementById("modalSheet");
+      sheet.scrollTop = 0;
+      document.getElementById("modalProgress").style.width = "0%";
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
     }
-    function closeModal() { state.activeStoryId=null; document.getElementById('storyModal').classList.add('hidden'); document.body.style.overflow = ''; }
 
-    function renderClips() {
-      const items = state.clippedIds.map(id => STORIES.find(s=>s.id===id)).filter(Boolean);
-      const list = document.getElementById('clipsList');
-      list.innerHTML = items.length ? items.map(s=>`<div class="py-3 border-b border-dashed border-[#1F1D1A]/30"><div class="flex justify-between items-center text-[10px] font-punch uppercase mb-1"><span style="color:${tierOf(s.tier).color}">T${s.tier} · ${s.impactScore}</span><button data-rm="${esc(s.id)}" class="text-[#9E3A2D] py-1 px-2">Remove</button></div><button data-op="${esc(s.id)}" class="text-left font-display font-bold text-lg hover:text-[#9E3A2D]">${esc(s.headline)}</button></div>`).join('') : '<p class="font-editorial italic text-center text-[#57524A] py-8">No saved clippings yet.</p>';
-      list.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>toggleClip(b.dataset.rm)));
-      list.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('clipsDrawer').classList.add('hidden');openModal(b.dataset.op);}));
+    function closeModal() {
+      document.getElementById("readerModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
-    document.querySelectorAll('.view-btn').forEach(b=>b.addEventListener('click',()=>{state.viewMode=b.dataset.view;renderAll();}));
-    const si=document.getElementById('searchInput'), cs=document.getElementById('clearSearchBtn');
-    si.addEventListener('input',e=>{state.searchQuery=e.target.value;cs.classList.toggle('hidden',!state.searchQuery);renderAll();});
-    cs.addEventListener('click',()=>{state.searchQuery='';si.value='';cs.classList.add('hidden');renderAll();});
-    document.getElementById('resetAllBtn').addEventListener('click',()=>{state.activeTier='all';state.activeSector='All';state.searchQuery='';si.value='';cs.classList.add('hidden');renderAll();});
-    document.getElementById('storyModal').addEventListener('click',e=>{if(e.target.id==='storyModal')closeModal();});
-    document.getElementById('openClipsBtn').addEventListener('click',()=>{renderClips();document.getElementById('clipsDrawer').classList.remove('hidden');});
-    document.getElementById('closeClipsBtn').addEventListener('click',()=>document.getElementById('clipsDrawer').classList.add('hidden'));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();document.getElementById('clipsDrawer').classList.add('hidden');}});
-
-    async function init() {
-      document.getElementById('clipCountBadge').textContent = state.clippedIds.length;
-      try {
-        const res = await fetch('./data.json', { cache:'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data.meta) {
-          document.getElementById('metaEdition').textContent = data.meta.edition || 'Vol. IV';
-          document.getElementById('metaDate').textContent = data.meta.editionDate || '';
-          document.getElementById('metaCities').textContent = data.meta.cities || 'Bengaluru · Hyderabad · Mumbai';
-          document.getElementById('footerMeta').textContent = data.meta.updatedAt ? `Last updated: ${data.meta.updatedAt}` : 'Auto-Edition';
-        }
-        STORIES = Array.isArray(data.stories) ? data.stories : [];
-      } catch (e) {
-        STORIES = [];
-        document.getElementById('metaDate').textContent = 'Offline / serve over HTTP';
+    function renderTicker() {
+      const track = document.getElementById("wireTrack");
+      if (!state.stories.length) {
+        track.innerHTML = `<span class="wire-item">Awaiting next 6-hour edition run…</span>`;
+        return;
       }
-      renderTicker();
-      renderAll();
+      const items = state.stories.slice(0, 10).map(s =>
+        `<button class="wire-item" type="button" data-ticker="${escapeHtml(s.id)}">
+          <span class="wire-sep">■</span>
+          <span>${escapeHtml(s.headline)}</span>
+        </button>`
+      ).join("");
+      track.innerHTML = items + items;
+      track.querySelectorAll("[data-ticker]").forEach(btn => {
+        btn.addEventListener("click", () => openModal(btn.dataset.ticker));
+      });
     }
-    init();
+
+    async function loadEdition() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.meta = data.meta || {};
+        state.stories = Array.isArray(data.stories) ? data.stories.map((s, i) => ({
+          ...s,
+          id: s.id || `wire-${i}-${(s.headline || "").slice(0, 16).replace(/\W+/g, "-")}`,
+          sector: normalizeSector(s.sector)
+        })) : [];
+
+        document.getElementById("editionDate").textContent = state.meta.updatedLabel || new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        document.getElementById("editionVol").textContent = state.meta.editionLabel || "Vol. IV · Daily Press";
+        document.getElementById("editionCount").textContent = `${state.stories.length} Dispatches`;
+        document.getElementById("clipCount").textContent = state.clips.size;
+        const maxScore = state.stories.length ? Math.max(...state.stories.map(s => Number(s.impactScore || 0))) : null;
+        document.getElementById("earLeadScore").textContent = maxScore ? `${maxScore}/100` : "—";
+        if (state.meta.updatedAt) {
+          const dt = new Date(state.meta.updatedAt);
+          document.getElementById("colophonStamp").textContent = `Updated ${dt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })} IST`;
+        }
+      } catch (err) {
+        console.error("Failed to load data.json:", err);
+      }
+
+      renderTicker();
+      renderFilters();
+      renderEdition();
+    }
+
+    // Event bindings
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.query = e.target.value;
+      renderEdition();
+    });
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderEdition();
+      });
+    });
+    document.getElementById("clipDrawerBtn").addEventListener("click", () => {
+      state.onlyClipped = !state.onlyClipped;
+      renderFilters();
+      renderEdition();
+    });
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("readerModal").addEventListener("click", e => {
+      if (e.target.id === "readerModal") closeModal();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.getElementById("modalSheet").addEventListener("scroll", e => {
+      const el = e.currentTarget;
+      const max = el.scrollHeight - el.clientHeight;
+      document.getElementById("modalProgress").style.width = max > 0 ? `${(el.scrollTop / max) * 100}%` : "100%";
+    });
+
+    loadEdition();
   </script>
 </body>
 </html>
