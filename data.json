@@ -1,9 +1,262 @@
 {
   "meta": {
-    "edition": "Vol. IV · No. 1",
-    "editionDate": "Ready for first 6-hour Gemini update",
-    "updatedAt": "",
+    "edition": "Vol. IV · No. 361",
+    "editionDate": "Sunday, December 27, 2026 · 9:12 PM IST",
+    "updatedAt": "2026-12-27 21:12 IST",
     "cities": "Bengaluru · Hyderabad · Mumbai"
   },
-  "stories": []
+  "stories": [
+    {
+      "id": "india-crosses-300-gw-non-fossil-power-2026-12-26",
+      "tier": 5,
+      "impactScore": 96,
+      "sector": "Energy",
+      "company": "MNRE",
+      "location": "India",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Clean Energy Milestone",
+      "headline": "India Crosses 300 GW Non-Fossil Power",
+      "subhead": "The Ministry of New and Renewable Energy announced that India has officially crossed 300 GW of non-fossil fuel power generation capacity.",
+      "stats": [
+        {
+          "label": "Non-Fossil Capacity",
+          "value": "300 GW"
+        }
+      ],
+      "whyGlobal": "Reaching 300 GW of non-fossil capacity cements India's position as a principal global leader in the rapid transition to renewable energy.",
+      "body": [
+        "The Ministry of New and Renewable Energy released its year-end review detailing the historic green energy milestone.",
+        "This achievement significantly advances national climate targets on the global stage."
+      ],
+      "sourceTitle": "Utkarsh Classes",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQUtjMjgxUHFrd2F2cDl6QVo1UGpzODhzV1BLRGpTNlUtc05YZzVBM3pnMGFqR01HazkzcTYweWk1NDdoaUIxN0ZmNlhxT1E5UnZXYkFiYU10eG5rT1Q2NnlDaEpXaTFEdUZRczVKXzk2T1QwMU9Mb1pNd2NESE1KUUc2LWdNTGJxY0RpT0NEZTRhcVh2aDlqTVpOWjY4NFNvX3FwT2dmT2JhQ2d0cVd0TFR3?oc=5",
+      "tags": [
+        "Renewables",
+        "CleanTech"
+      ]
+    },
+    {
+      "id": "india-s-semiconductor-market-projected-to-cross-usd-200-billion--2026-12-26",
+      "tier": 5,
+      "impactScore": 95,
+      "sector": "Semiconduct",
+      "company": "EY-IESA",
+      "location": "India",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Chip Market Boom",
+      "headline": "India’s semiconductor market projected to cross USD 200 billion by 2035: EY-IESA report",
+      "subhead": "A joint EY-IESA report forecasts India's domestic semiconductor market to exceed USD 200 billion by the year 2035.",
+      "stats": [
+        {
+          "label": "Projected Market",
+          "value": "USD 200 billion"
+        },
+        {
+          "label": "Target Year",
+          "value": "2035"
+        }
+      ],
+      "whyGlobal": "A $200B semiconductor market in India reshapes global supply chains and shifts hardware manufacturing away from traditional geographic hubs.",
+      "body": [
+        "The latest report by EY and IESA highlights explosive growth drivers across domestic fabrication and assembly ecosystems.",
+        "The projections arrive as local chip production facilities begin rolling out initial silicon batches."
+      ],
+      "sourceTitle": "DD News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOb2M1anRZc2hYUzRGQ0FWMXBkT29IajBzWHN0UnlzU0VHaDJvRkQ3ZDljVzlKV2Q2NFJKbGhLVXpkU0YyNV9iLTR4eEFNTGRRWnZmbklyVlItRnJKZnZnUnhaZHIxdFphTWUyQ0l2S0dpSmJoc3BCdTBnUVMtZEZQQmd1dDdjZUg3dFFYdHFabkNKMEN2M0NiR3pnMERYdDd0Z2NnRVpqdzlZOGVnWnRlVw?oc=5",
+      "tags": [
+        "Semiconductors",
+        "Economy"
+      ]
+    },
+    {
+      "id": "andhra-cm-approves-india-s-first-dedicated-quantum-ai-university-2026-12-26",
+      "tier": 4,
+      "impactScore": 90,
+      "sector": "Quantum",
+      "company": "Government of Andhra Pradesh",
+      "location": "Amaravati",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Quantum & AI Hub",
+      "headline": "Andhra CM approves India’s first dedicated Quantum, AI university campus in Amaravati",
+      "subhead": "The Andhra Pradesh government has approved the establishment of India's first specialized university campus focused entirely on Quantum and AI.",
+      "stats": [
+        {
+          "label": "Focus",
+          "value": "Quantum & AI"
+        }
+      ],
+      "whyGlobal": "Creating dedicated higher-education ecosystems for quantum computing helps supply critical technical talent to the global deeptech economy.",
+      "body": [
+        "The Chief Minister approved the new dedicated campus to position Amaravati as an international center for emerging tech.",
+        "State leadership emphasized building cutting-edge infrastructure designed for global-scale research and deployment."
+      ],
+      "sourceTitle": "DD News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNanB3cFhSRlM2cm5DVUF6VVFMYzNwbmdRN2NHbUtPWEsxMTBHVUlmV0VHU3RxTUJ5a2g0dFIyX3FUbDZzb0wyWnp4OFpwVVB2QUhIS2VVR0drTV81SnQ4amJxZ2RsS1NEU24xVzNSSUFmSzAwZkFhd21jbDFnMWZnT0lLY0pVSGRBWm1rQVRYWG9HM19ROEZsMDV4YmdWb1RiQUJTTk5vYW4xTlg3ekE?oc=5",
+      "tags": [
+        "Quantum",
+        "Education"
+      ]
+    },
+    {
+      "id": "tcs-launches-india-s-first-lights-out-factory-lab-in-pune-2026-12-26",
+      "tier": 4,
+      "impactScore": 88,
+      "sector": "Robotics",
+      "company": "TCS",
+      "location": "Pune",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Automation Milestone",
+      "headline": "TCS launches India's first lights-out factory lab in Pune",
+      "subhead": "Tata Consultancy Services has launched India's first fully automated, lights-out factory lab in Pune.",
+      "stats": [
+        {
+          "label": "Facility Type",
+          "value": "Lights-out factory lab"
+        }
+      ],
+      "whyGlobal": "The opening of lights-out manufacturing labs showcases India's capabilities in advanced industrial automation and robotics at scale.",
+      "body": [
+        "TCS integrated autonomous systems to run the Pune lab without requiring human presence on the shop floor.",
+        "The facility marks a major step forward for enterprise-grade autonomous manufacturing in the country."
+      ],
+      "sourceTitle": "scanx.trade",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSEk1aTM2cWdjcHZsbkVpalcxc2tiQ05TQUJ0R1ZJSVNSYjNlM3gwMjEzVXBTQ3pENmdFdmtOZkhkQkt2WDd3SDdZOGVhMW4xcmFrRlQ1Xzc4UkRHNmRVSWFoZFNUOTB2Q1ExZUlKTFMyV2VOTVRpSlhOdXFTR083dUZVN1FzWXczVVZKay10UGdMN2xMNkQ0NGRRNHFUUGp1eXUtTHZWaEV3YXNndEpNU3RMTQ?oc=5",
+      "tags": [
+        "Robotics",
+        "Automation"
+      ]
+    },
+    {
+      "id": "jitendra-singh-launches-23-more-undergraduate-quantum-labs-takin-2026-12-26",
+      "tier": 4,
+      "impactScore": 87,
+      "sector": "Quantum",
+      "company": "Government of India",
+      "location": "India",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Quantum Education",
+      "headline": "Jitendra Singh Launches 23 More Undergraduate Quantum Labs, Taking Total to 46 Across India",
+      "subhead": "Minister Jitendra Singh inaugurated 23 new undergraduate quantum labs, doubling the national network to 46.",
+      "stats": [
+        {
+          "label": "New Labs",
+          "value": "23"
+        },
+        {
+          "label": "Total Labs",
+          "value": "46"
+        }
+      ],
+      "whyGlobal": "Mass-scaling undergraduate quantum infrastructure provides foundational workforce pipelines to compete with Western and East Asian quantum initiatives.",
+      "body": [
+        "The expansion brings specialized quantum training equipment directly to campuses across multiple regions.",
+        "The initiative aims to build a robust talent pool for future quantum computing breakthroughs."
+      ],
+      "sourceTitle": "DD News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS2xERXQyaU9EN0F2ZTBram5kNWowNU15Tll2dmdwRkxPdXJJYmhzLXFNSDJJeEEzYzFjMVVLWmJhSVpZMWp0TWdCNnRMMnpyMXIzSTg3UTNCWXdQcXZMRkowVC1Ba003eDhQdTlEcENzcEcweVpRbGRkMDhvdEpHWUhxcGtfREx1U05IY2tTdVl4QnZmZTd2MUozcnNNSmxEVTBleDgwRU9xV3pibUpmcjRLeFJJMVk?oc=5",
+      "tags": [
+        "Quantum",
+        "Skilling"
+      ]
+    },
+    {
+      "id": "iit-bombay-graduate-rejects-campus-placement-builds-ai-startup-n-2026-12-27",
+      "tier": 3,
+      "impactScore": 82,
+      "sector": "AI & Cloud",
+      "company": "Unnamed Startup",
+      "location": "Mumbai",
+      "date": "2026-12-27",
+      "displayDate": "Dec 27, 2026",
+      "kicker": "Founder Spotlight",
+      "headline": "IIT Bombay graduate rejects campus placement, builds AI startup now powering 60% of India's solar glass production",
+      "subhead": "An IIT Bombay alumnus turned down standard campus placement to found an AI startup that now drives 60% of India's solar glass manufacturing.",
+      "stats": [
+        {
+          "label": "Market Share",
+          "value": "60% of solar glass"
+        }
+      ],
+      "whyGlobal": "Indigenously built industrial AI applications optimize green energy manufacturing efficiency, influencing global solar supply chain economics.",
+      "body": [
+        "The founder chose entrepreneurship over traditional job offers to build computer vision and automation tools for heavy industry.",
+        "The startup's proprietary models now control quality and output across a majority of domestic solar glass lines."
+      ],
+      "sourceTitle": "Education Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQQXRjd1p2Snh4bXVNaDRhRTlyMkVreXpVVU84Y1hZa2MyVU1vT3FVckVQUUJzSEN5OXlMeVZRZ2lvSFhxdUQ5QzR5S2tiZTFZRDhfUEl1NlBrSlNLUG92UE53OExSQ1pqN1RqOFZBdmZVcldMa3dYWkFWOTBvY1Q0UDIzMTVGX3NFaWJxOGRFR1hJRDltMUVNLTVybVM5cm5SWkxGcTh6RnRkMU40Tk96TkJfZFlyajNDcXJhc3RvWEF6czA4VzY4WHl0TUlBQUhvWmx3ZmJNaEVPbkIwUlA5d0l0R2wzNTlYcGVPbEptZWxvQTFWamNqdFR0cVNBeUVsMVUxMzV5cnjSAY4CQVVfeXFMUDRjRVFYZnZsSWxHak5mWk1kNmN2Si1sRUUza2M2X0NRLTBNVGY5QUZFYnlmT1RVN3l4ZFBYSnZLWlhISHhELW1RY3RDNGhzZzk3aW55TFZNeWZuRmNVMW1keGVRNnhVZmg5T2JFSGxldGgxSXl2Sm9OTDV2SWNpdDlkZy1EbXJxWGoxb1FDdFhXMXduNmdMRDBIcld2SFIxbDVxYTNhZnBGWnpvNEdIbkVHMk9OQVY2LUpxMlBldkdhWk03TDROWnZEU1NQRHZIWi1fTjVXQVFRVmhRTjZpQlBsV0VUSm1HTDBRNEtVZEUxRF9oZHM3OTFlTmFEUzNfNzhZLWdTR0RDUl9tTTFB?oc=5",
+      "tags": [
+        "AI",
+        "Startups"
+      ]
+    },
+    {
+      "id": "india-physical-ai-market-projected-to-reach-8-8-bn-by-2030-2026-12-26",
+      "tier": 3,
+      "impactScore": 80,
+      "sector": "Robotics",
+      "company": "TechGig",
+      "location": "India",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Market Projection",
+      "headline": "India physical AI market projected to reach $8.8 bn by 2030",
+      "subhead": "A TechGig report projects that India's physical AI and robotics market will scale to $8.8 billion by the end of the decade.",
+      "stats": [
+        {
+          "label": "Projected Value",
+          "value": "$8.8 billion"
+        },
+        {
+          "label": "Target Year",
+          "value": "2030"
+        }
+      ],
+      "whyGlobal": "The rapid expansion of physical AI bridges software algorithms with hardware automation, opening new frontiers for global manufacturing.",
+      "body": [
+        "The projection highlights robust investments flowing into robotics and embodied artificial intelligence across India.",
+        "Industrial adoption remains a primary driver for the expected market surge."
+      ],
+      "sourceTitle": "TechGig",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcENzdWdienN2SWpzSzlvbVBwMTFKVTl6bTM3dEIzaFdRQ1RFUGpLNkZqNUhTcFF5b3AzVnlELUFjOGNUT1cwTEN2M3NYblFYQWc2cEJFWlY5c2tSY092aUpkOHZ6azZlOXhYQU9IWjNkMHNGNUkzQW5XbHBCVkV2d2I5MHdzbmZibGVGV3dLQm1nS2xiTFQxem9ZOFRPZll5Y3FZeNIBqgFBVV95cUxQVFdvNVN6SlYxWUZVZzQ0djAyM0tTczZEMzNWQzgzazNOX0ZXTVBpOFhkY2NZSlBpei1FSWRnNGhSTHZMWGZXZ2ljSWZxUGJ3OF8zelZfLVQwdktOQWdyUF82cmo3Yy1xVW9GV181WVZhTmh3cnlPOXR6MnMwekdPbkxOaGlGNTlSZWszWTUxVGZEeVBLRGdtU08wdDVrMTNEZ1Jpa2l3aXZqZw?oc=5",
+      "tags": [
+        "Robotics",
+        "AI"
+      ]
+    },
+    {
+      "id": "why-bengaluru-draws-half-of-india-s-ai-startup-funding-2026-12-26",
+      "tier": 2,
+      "impactScore": 75,
+      "sector": "AI & Cloud",
+      "company": "Inc42",
+      "location": "Bengaluru",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "kicker": "Venture Capital",
+      "headline": "Why Bengaluru Draws Half Of India’s AI Startup Funding",
+      "subhead": "An Inc42 analysis reveals that Bengaluru continues to capture roughly 50% of all venture capital allocated to Indian AI startups.",
+      "stats": [
+        {
+          "label": "Funding Share",
+          "value": "50%"
+        }
+      ],
+      "whyGlobal": "Concentrated tech clusters in Bengaluru serve as major innovation incubators attracting international venture capital and enterprise R&D.",
+      "body": [
+        "Data shows the city's mature engineering ecosystem maintains its stronghold as the premier hub for artificial intelligence ventures.",
+        "Proximity to talent and deeptech research institutions underpins the continuous capital inflow."
+      ],
+      "sourceTitle": "Inc42",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQalBnRVlsUWlENl82T3M0a0dMRlF1bmVJRWRZcGw3LS1hSlNMb1lJdEFSYS01RzNYdGxVVGc3Q3g4LVJYMjREdnNOLVowU3NjYzh1SHlYTFRLWWFhZEQ3TTk5RkdfRGxicE82S2JPVl8wNHJocTk3WDVvQjRsY2llQlRuR1NsVnNh?oc=5",
+      "tags": [
+        "Startups",
+        "Funding"
+      ]
+    }
+  ]
 }
