@@ -19,6 +19,8 @@
     .font-punch { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:0.08em; }
     .double-rule { border-top:2px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:5px; }
     .thick-double-rule { border-top:3px solid #1F1D1A; border-bottom:1px solid #1F1D1A; height:7px; }
+    .vintage-plate { filter:sepia(0.24) saturate(0.72) contrast(0.95) brightness(0.98); transition:filter 0.25s ease; }
+    .story-card:hover .vintage-plate { filter:sepia(0.10) saturate(0.88) contrast(0.99); }
     .drop-cap::first-letter { font-family:'Playfair Display',Georgia,serif; font-weight:900; float:left; font-size:3.2rem; line-height:0.84; padding:0.1rem 0.45rem 0 0; color:#9E3A2D; }
     .story-card:hover .headline-link { text-decoration:underline; text-underline-offset:3px; color:#9E3A2D; }
     @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
@@ -94,7 +96,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 text-[#57524A] pb-4">
         <div class="max-w-2xl">
           <div class="font-masthead text-2xl text-[#1F1D1A] uppercase">The Bharat Wire</div>
-          <p class="font-editorial text-sm leading-relaxed mt-1.5">Automated every 6 hours via Gemini API with Google Search grounding. Visual hierarchy reflects global significance and milestone weight.</p>
+          <p class="font-editorial text-sm leading-relaxed mt-1.5">Automated every 6 hours via Google News RSS &amp; Gemini API. Visual hierarchy reflects global significance and milestone weight.</p>
         </div>
         <div id="footerMeta" class="text-[11px] uppercase tracking-[0.12em] font-semibold">Auto-Edition · Archive Mode</div>
       </div>
@@ -122,13 +124,13 @@
 
   <script>
     const SECTOR_THEME = {
-      'Aerospace':   { color:'#2C4A6E', tint:'#E4E9EF' },
-      'AI & Cloud':  { color:'#6D3B55', tint:'#EDE3E8' },
-      'Semiconduct': { color:'#586333', tint:'#E8ECE0' },
-      'Quantum':     { color:'#4A4469', tint:'#E6E4EE' },
-      'Robotics':    { color:'#9B512F', tint:'#EFE5DE' },
-      'Biotech':     { color:'#3D6652', tint:'#E2ECE7' },
-      'Energy':      { color:'#346473', tint:'#E1EAED' },
+      'Aerospace':   { color:'#2C4A6E', tint:'#E4E9EF', img:'./assets/aerospace-lead.jpg' },
+      'AI & Cloud':  { color:'#6D3B55', tint:'#EDE3E8', img:'./assets/ai-cloud.jpg' },
+      'Semiconduct': { color:'#586333', tint:'#E8ECE0', img:'./assets/semiconduct.jpg' },
+      'Quantum':     { color:'#4A4469', tint:'#E6E4EE', img:'./assets/quantum.jpg' },
+      'Robotics':    { color:'#9B512F', tint:'#EFE5DE', img:'./assets/robotics.jpg' },
+      'Biotech':     { color:'#3D6652', tint:'#E2ECE7', img:'./assets/ai-cloud.jpg' },
+      'Energy':      { color:'#346473', tint:'#E1EAED', img:'./assets/satellite.jpg' },
     };
     const TIER_META = {
       5: { name:'Lead Banner',    short:'T5 · Lead',     desc:'Historic Global Story',   color:'#9E3A2D' },
@@ -145,10 +147,9 @@
     function loadClips() { try { return JSON.parse(localStorage.getItem('bharat_wire_clips') || '[]'); } catch { return []; } }
     function saveClips() { try { localStorage.setItem('bharat_wire_clips', JSON.stringify(state.clippedIds)); } catch {} }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function sectorOf(sec) { return SECTOR_THEME[sec] || { color:'#57524A', tint:'#EAE1CC' }; }
+    function sectorOf(sec) { return SECTOR_THEME[sec] || { color:'#57524A', tint:'#EAE1CC', img:'' }; }
     function tierOf(t) { return TIER_META[t] || TIER_META[2]; }
-    let toastTimer;
-    function showToast(msg) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2400); }
+    function thumbOf(s) { return s.image || sectorOf(s.sector).img || ''; }
 
     function filteredStories() {
       const q = state.searchQuery.trim().toLowerCase();
@@ -159,6 +160,9 @@
         return true;
       });
     }
+
+    let toastTimer;
+    function showToast(msg) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2400); }
 
     function toggleClip(id, e) {
       if (e) e.stopPropagation();
@@ -184,6 +188,12 @@
 
     function sectionHead(label, right, color) {
       return `<div class="flex items-center gap-3 pb-2 mb-5 border-b border-[#1F1D1A]"><span style="background:${color}" class="w-2.5 h-2.5 shrink-0"></span><h2 class="font-punch text-[11px] uppercase tracking-[0.16em]">${label}</h2><span class="flex-1"></span><span class="font-editorial italic text-xs text-[#57524A]">${right||''}</span></div>`;
+    }
+
+    function plateHTML(s, heightCls, padCls) {
+      const src = thumbOf(s);
+      if (!src) return '';
+      return `<div class="overflow-hidden border border-[#1F1D1A]/35 bg-[#EAE1CC] ${padCls}"><img src="${esc(src)}" alt="${esc(s.headline)}" loading="lazy" class="vintage-plate w-full ${heightCls} object-cover block" onerror="this.parentElement.style.display='none'" /></div>`;
     }
 
     function renderTicker() {
@@ -229,17 +239,17 @@
       if (state.viewMode !== 'hierarchy') {
         const sorted = [...list].sort((a,b) => state.viewMode==='rank' ? (b.impactScore-a.impactScore) : String(b.date).localeCompare(String(a.date)));
         main.innerHTML = `<section>${sectionHead(state.viewMode==='rank'?'Ranked by Global Impact Score':'Chronological Dispatch Log', `${sorted.length} dispatches`, '#9E3A2D')}<div class="divide-y divide-[#1F1D1A]/25 border-b border-[#1F1D1A]/25">${
-          sorted.map((s,i) => { const m=tierOf(s.tier), sc=sectorOf(s.sector); return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center hover:bg-[#EAE1CC]/45 px-2"><div class="md:col-span-2 flex items-center gap-3"><span class="font-display font-black text-2xl opacity-35 w-8">${String(i+1).padStart(2,'0')}</span><div><div style="color:${m.color}" class="font-punch text-[10px] uppercase">T${s.tier} · ${s.impactScore}</div><div class="text-[11px] font-editorial italic text-[#57524A]">${esc(s.displayDate)}</div></div></div><div class="md:col-span-7"><div class="text-[10px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span> · <span class="text-[#57524A]">${esc(s.company)}</span></div><h3 class="headline-link font-display font-bold text-xl leading-snug">${esc(s.headline)}</h3></div><div class="md:col-span-3 flex items-center justify-end gap-4"><div class="w-24 hidden sm:block">${impactBar(s.impactScore,m.color)}</div>${clipBtn(s.id)}</div></article>`; }).join('')
+          sorted.map((s,i) => { const m=tierOf(s.tier), sc=sectorOf(s.sector); return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#EAE1CC]/45 px-2"><div class="md:col-span-2 flex items-center gap-3"><span class="font-display font-black text-2xl opacity-35 w-8">${String(i+1).padStart(2,'0')}</span><img src="${esc(thumbOf(s))}" alt="" class="vintage-plate w-14 h-10 object-cover border border-[#1F1D1A]/30 hidden sm:block" onerror="this.style.display='none'" /></div><div class="md:col-span-7"><div class="text-[10px] font-punch uppercase mb-0.5"><span style="color:${sc.color}">${esc(s.sector)}</span> · <span style="color:${m.color}">T${s.tier} (${s.impactScore})</span> · <span class="text-[#57524A]">${esc(s.company)}</span></div><h3 class="headline-link font-display font-bold text-xl leading-snug">${esc(s.headline)}</h3></div><div class="md:col-span-3 flex items-center justify-end gap-4"><div class="w-24 hidden sm:block">${impactBar(s.impactScore,m.color)}</div>${clipBtn(s.id)}</div></article>`; }).join('')
         }</div></section>`;
       } else {
         const t5=list.filter(s=>s.tier==5), t4=list.filter(s=>s.tier==4), t3=list.filter(s=>s.tier==3), t2=list.filter(s=>s.tier==2), t1=list.filter(s=>s.tier==1);
         let html = '';
         if (t5.length) html += t5.map(s => {
           const m=tierOf(5), sc=sectorOf(s.sector), st=(s.stats||[]).slice(0,4);
-          return `<section>${sectionHead('Tier 5 · Lead Banner', `Impact Score ${s.impactScore}/100 · Front-Page Lead`, m.color)}<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-7 pb-8 border-b border-[#1F1D1A]/35"><div class="lg:col-span-7" style="background:${sc.tint}"><div class="h-full min-h-[260px] p-7 sm:p-10 border border-[#1F1D1A]/30 flex flex-col justify-between"><div class="text-[11px] font-punch uppercase tracking-[0.16em]" style="color:${sc.color}">${esc(s.sector)} · ${esc(s.kicker||'Front Page Lead')}</div><h2 class="headline-link font-display font-black text-3xl sm:text-5xl leading-[1.06] my-4">${esc(s.headline)}</h2><div class="flex flex-wrap justify-between gap-2 text-xs font-editorial italic text-[#57524A]"><span>${esc(s.company)} — ${esc(s.location||'India')}</span><span>${esc(s.displayDate)}</span></div></div></div><div class="lg:col-span-5 flex flex-col justify-between"><div><p class="font-editorial text-lg leading-relaxed text-[#36322C]">${esc(s.subhead)}</p>${st.length?`<div class="grid grid-cols-2 gap-4 mt-6 pt-5 border-t border-dashed border-[#1F1D1A]/30">${st.map(x=>`<div><div class="text-[10px] font-punch uppercase text-[#57524A]">${esc(x.label)}</div><div class="font-display font-bold text-lg mt-0.5">${esc(x.value)}</div></div>`).join('')}</div>`:''}</div><div class="mt-6 pt-4 border-t border-[#1F1D1A]/25 flex items-center justify-between gap-3"><div class="flex-1 max-w-[200px]">${impactBar(s.impactScore,m.color)}</div><div class="flex items-center gap-2">${clipBtn(s.id)}<span class="text-[11px] font-punch uppercase text-[#9E3A2D]">Read →</span></div></div></div></article></section>`;
+          return `<section>${sectionHead('Tier 5 · Lead Banner', `Impact Score ${s.impactScore}/100 · Front-Page Lead`, m.color)}<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-7 pb-8 border-b border-[#1F1D1A]/35"><div class="lg:col-span-7">${plateHTML(s,'max-h-[460px] h-full','p-1.5')}<div class="flex justify-between text-[11px] font-editorial italic text-[#57524A] mt-2"><span>${esc(s.company)} — ${esc(s.kicker||'Front Page Lead')}</span><span>${esc(s.location||'India')}</span></div></div><div class="lg:col-span-5 flex flex-col justify-between"><div><div class="text-[10px] font-punch uppercase tracking-[0.12em] mb-2.5"><span style="color:${sc.color}">${esc(s.sector)}</span> / <span class="text-[#9E3A2D]">${esc(s.kicker||'Lead Story')}</span> / <span class="text-[#57524A]">${esc(s.displayDate)}</span></div><h2 class="headline-link font-display font-black text-3xl sm:text-4xl xl:text-[44px] leading-[1.06]">${esc(s.headline)}</h2><p class="font-editorial text-lg leading-relaxed text-[#36322C] mt-4">${esc(s.subhead)}</p>${st.length?`<div class="grid grid-cols-2 gap-4 mt-6 pt-5 border-t border-dashed border-[#1F1D1A]/30">${st.map(x=>`<div><div class="text-[10px] font-punch uppercase text-[#57524A]">${esc(x.label)}</div><div class="font-display font-bold text-lg mt-0.5">${esc(x.value)}</div></div>`).join('')}</div>`:''}</div><div class="mt-6 pt-4 border-t border-[#1F1D1A]/25 flex items-center justify-between gap-3"><div class="flex-1 max-w-[200px]">${impactBar(s.impactScore,m.color)}</div><div class="flex items-center gap-2">${clipBtn(s.id)}<span class="text-[11px] font-punch uppercase text-[#9E3A2D]">Read →</span></div></div></div></article></section>`;
         }).join('');
-        if (t4.length) html += `<section>${sectionHead('Tier 4 · Above the Fold Features', `${t4.length} major dispatches`, '#2C4A6E')}<div class="grid grid-cols-1 md:grid-cols-2 gap-7">${t4.map(s=>{const m=tierOf(4),sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-6 border-b border-[#1F1D1A]/25"><div><div style="background:${sc.tint}" class="border-y border-[#1F1D1A]/25 px-4 py-3 mb-3 flex justify-between items-center"><span style="color:${sc.color}" class="font-punch text-[10px] uppercase">${esc(s.sector)} · ${esc(s.kicker||'Feature')}</span><span class="text-[11px] font-bold text-[#57524A]">T4 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-2xl lg:text-[26px] leading-[1.15]">${esc(s.headline)}</h3><p class="font-editorial text-[15px] text-[#3D3932] mt-2.5 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-4 pt-3 border-t border-[#1F1D1A]/15 flex items-center justify-between gap-3"><span class="text-[11px] font-editorial italic text-[#57524A]">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></section>`;
-        if (t3.length || t2.length) html += `<section class="grid grid-cols-1 xl:grid-cols-12 gap-8">${t3.length?`<div class="${t2.length?'xl:col-span-8 xl:pr-8 xl:border-r xl:border-[#1F1D1A]/25':'xl:col-span-12'}">${sectionHead('Tier 3 · Inside Spread Dispatches','Mid-page reports','#9B512F')}<div class="grid grid-cols-1 md:grid-cols-3 gap-6">${t3.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-5 border-b border-[#1F1D1A]/25"><div><div style="background:${sc.tint}" class="px-3 py-2 mb-2.5 border-y border-[#1F1D1A]/20 text-[9px] font-punch uppercase" style="color:${sc.color}">${esc(s.sector)} · T3 (${s.impactScore})</div><h3 class="headline-link font-display font-bold text-lg leading-[1.2]">${esc(s.headline)}</h3><p class="font-editorial text-sm text-[#423E37] mt-2 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3 pt-2 border-t border-dashed border-[#1F1D1A]/20 flex justify-between items-center text-[11px] font-editorial italic text-[#57524A]"><span>${esc(s.company)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></div>`:''}${t2.length?`<aside class="${t3.length?'xl:col-span-4':'xl:col-span-12'}">${sectionHead('Tier 2 · Wire Briefs','Column notes','#4A4469')}<div class="${t3.length?'flex flex-col':'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6'}">${t2.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 border-b border-dashed border-[#1F1D1A]/30 first:pt-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">Brief · ${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[17px] leading-snug">${esc(s.headline)}</h4><p class="font-editorial text-[13px] text-[#4A453D] mt-1">${esc(s.subhead)}</p><div class="mt-2 flex justify-between items-center text-[10px] font-editorial italic text-[#57524A]"><span>${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</aside>`:''}</section>`;
+        if (t4.length) html += `<section>${sectionHead('Tier 4 · Above the Fold Features', `${t4.length} major dispatches`, '#2C4A6E')}<div class="grid grid-cols-1 md:grid-cols-2 gap-7">${t4.map(s=>{const m=tierOf(4),sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-6 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'h-56 lg:h-64','p-1 mb-3.5')}<div class="flex justify-between text-[10px] font-punch uppercase mb-1.5"><span style="color:${sc.color}">${esc(s.sector)} · ${esc(s.kicker||'Feature')}</span><span class="text-[#57524A]">T4 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-2xl lg:text-[26px] leading-[1.15]">${esc(s.headline)}</h3><p class="font-editorial text-[15px] text-[#3D3932] mt-2.5 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-4 pt-3 border-t border-[#1F1D1A]/15 flex items-center justify-between gap-3"><span class="text-[11px] font-editorial italic text-[#57524A]">${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></section>`;
+        if (t3.length || t2.length) html += `<section class="grid grid-cols-1 xl:grid-cols-12 gap-8">${t3.length?`<div class="${t2.length?'xl:col-span-8 xl:pr-8 xl:border-r xl:border-[#1F1D1A]/25':'xl:col-span-12'}">${sectionHead('Tier 3 · Inside Spread Dispatches','Mid-page reports','#9B512F')}<div class="grid grid-cols-1 md:grid-cols-3 gap-6">${t3.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer flex flex-col justify-between pb-5 border-b border-[#1F1D1A]/25"><div>${plateHTML(s,'h-36','p-1 mb-3')}<div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">T3 · ${s.impactScore}</span></div><h3 class="headline-link font-display font-bold text-lg leading-[1.2]">${esc(s.headline)}</h3><p class="font-editorial text-sm text-[#423E37] mt-2 leading-relaxed">${esc(s.subhead)}</p></div><div class="mt-3 pt-2 border-t border-dashed border-[#1F1D1A]/20 flex justify-between items-center text-[11px] font-editorial italic text-[#57524A]"><span>${esc(s.company)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</div></div>`:''}${t2.length?`<aside class="${t3.length?'xl:col-span-4':'xl:col-span-12'}">${sectionHead('Tier 2 · Wire Briefs','Column notes','#4A4469')}<div class="${t3.length?'flex flex-col':'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6'}">${t2.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer py-3.5 border-b border-dashed border-[#1F1D1A]/30 first:pt-0"><div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">Brief · ${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[17px] leading-snug">${esc(s.headline)}</h4><p class="font-editorial text-[13px] text-[#4A453D] mt-1">${esc(s.subhead)}</p><div class="mt-2 flex justify-between items-center text-[10px] font-editorial italic text-[#57524A]"><span>${esc(s.company)} · ${esc(s.displayDate)}</span>${clipBtn(s.id)}</div></article>`;}).join('')}</aside>`:''}</section>`;
         if (t1.length) html += `<section>${sectionHead('Tier 1 · Edition Index & Flash Signals','Compact wires','#3D6652')}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">${t1.map(s=>{const sc=sectorOf(s.sector);return `<article data-story-id="${esc(s.id)}" class="story-card cursor-pointer p-3.5 bg-[#F9F5EB]/80 hover:bg-[#EAE1CC]/80 border border-[#1F1D1A]/20 flex flex-col justify-between"><div><div class="flex justify-between text-[9px] font-punch uppercase mb-1"><span style="color:${sc.color}">${esc(s.sector)}</span><span class="text-[#57524A]">${s.impactScore}</span></div><h4 class="headline-link font-display font-bold text-[15px] leading-snug">${esc(s.headline)}</h4></div><div class="mt-2 text-[10px] font-editorial italic text-[#57524A]">${esc(s.company)} · ${esc(s.displayDate)}</div></article>`;}).join('')}</div></section>`;
         main.innerHTML = html;
       }
@@ -250,12 +260,13 @@
     function openModal(id) {
       const s = STORIES.find(x => x.id === id); if (!s) return;
       state.activeStoryId = id;
-      const m = tierOf(s.tier), c = state.clippedIds.includes(id);
+      const m = tierOf(s.tier), c = state.clippedIds.includes(id), img = thumbOf(s);
       document.getElementById('storyModalContent').innerHTML = `
         <div class="bg-[#26231F] text-[#F4EFE1] px-5 py-3 flex justify-between items-center sticky top-0 z-10">
           <div class="text-[10px] font-punch uppercase"><span class="text-[#D8B979]">Tier ${s.tier} · ${m.name}</span> | ${esc(s.sector)}</div>
           <button id="closeModalBtn" class="bg-[#F4EFE1] text-[#1F1D1A] font-punch text-[10px] uppercase px-3 py-1">Close ✕</button>
         </div>
+        ${img ? `<div class="p-3 bg-[#EAE1CC] border-b border-[#1F1D1A]/30"><img src="${esc(img)}" alt="${esc(s.headline)}" class="vintage-plate w-full max-h-[340px] object-cover block border border-[#1F1D1A]/30" onerror="this.parentElement.style.display='none'" /></div>` : ''}
         <div class="p-6 sm:p-8">
           <div class="text-[10px] font-punch uppercase text-[#9E3A2D] mb-2">${esc(s.kicker||'Dispatch')} · ${esc(s.company)} · ${esc(s.displayDate)}</div>
           <h2 class="font-display font-black text-3xl sm:text-4xl leading-[1.08]">${esc(s.headline)}</h2>
