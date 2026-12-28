@@ -1,44 +1,53 @@
 {
   "meta": {
-    "editionLabel": "Vol. IV · 28 Dec",
-    "updatedLabel": "Mon, 28 Dec 2026 · 12:23 PM IST",
-    "updatedAt": "2026-12-28T06:53:01.614094+00:00",
+    "editionLabel": "Vol. IV · 29 Dec",
+    "updatedLabel": "Tue, 29 Dec 2026 · 12:02 AM IST",
+    "updatedAt": "2026-12-28T18:32:12.403179+00:00",
     "model": "gemini-3.5-flash-lite",
-    "total": 16,
-    "withImages": 16
+    "total": 15,
+    "withImages": 15
   },
   "stories": [
     {
-      "id": "9aad17f16884",
-      "headline": "L&T's Vyoma.AI Launches Nvidia-Backed Gigawatt-Scale AI Computing Platform in India",
-      "summary": "L&T's Vyoma.AI has unveiled LTN Compute with Nvidia as a founding investor to build a massive gigawatt-scale AI infrastructure in India.",
+      "id": "0016206f5e94",
+      "headline": "Massive ₹92.54 Crore Cyber Heist at Bank of Maharashtra Triggers Regulatory Scrutiny",
+      "summary": "_Unidentified attackers looted ₹92.54 crore from institutional accounts at the Bank of Maharashtra across 1,113 transactions, exposing vulnerabilities in digital banking architecture._",
       "paragraphs": [
-        "In a major leap for domestic deep-tech infrastructure, Larsen & Toubro's Vyoma.AI has officially launched LTN Compute, an advanced AI computing platform backed by semiconductor giant Nvidia as a founding investor.",
-        "The ambitious initiative is designed to establish a gigawatt-scale AI factory directly within India, aiming to cater to soaring domestic and international enterprise demand for large-scale model training and high-performance processing capabilities.",
-        "By securing Nvidia's strategic participation, the venture positions India to scale its indigenous sovereign AI infrastructure significantly, bridging a crucial infrastructure gap for regional technology firms and global clients."
+        "Between December 14 and 17, unknown attackers surreptitiously moved ₹92.54 crore from institutional accounts and a select number of private accounts at the Bank of Maharashtra. The illicit funds were siphoned off in 1,113 separate transactions distributed across 57 distinct banks, presenting an unprecedented forensic challenge for investigators.",
+        "While police investigations continue to unravel the full modus operandi of the perpetrators, the incident forces a hard look at how banking security protocols are implemented across Indian financial institutions. The Reserve Bank of India (RBI) 2025 authentication directions explicitly mandate two distinct factors for digital payments, stipulating that one factor must be generated afresh or 'proved' for each transaction, with the second factor typically operating as a one-time password.",
+        "Understanding exactly where controls failed will determine how similar sophisticated attacks can be resisted in the future. As financial institutions navigate escalating cyber risks, the breach underscores the critical need for absolute adherence to stringent multi-factor authentication rules."
       ],
-      "whyItMatters": "Establishing gigawatt-scale domestic compute capacity reduces India's reliance on Western cloud infrastructure and anchors critical deep-tech manufacturing locally.",
-      "sector": "Semiconduct",
+      "whyItMatters": "This multi-bank breach serves as a stark warning for India's financial sector regarding the absolute necessity of robust digital payment defences.",
+      "sector": "AI & Cloud",
       "impactScore": 96,
-      "source": "Business Standard Tech",
+      "source": "The Hindu",
       "date": "Mon, 28 Dec 2026",
       "location": "India",
-      "url": "https://www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
-      "image": "https://bsmedia.business-standard.com/_media/bs/img/article/default/1261228/full-126122800204.jpg",
-      "metrics": []
+      "url": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
+      "image": "https://th-i.thgim.com/public/sci-tech/science/trud6i/article71851280.ece/alternates/LANDSCAPE_1200/rupixen-Q59HmzK38eQ-unsplash.jpg",
+      "metrics": [
+        {
+          "label": "Stolen Amount",
+          "value": "₹92.54 crore"
+        },
+        {
+          "label": "Transactions",
+          "value": "1,113"
+        }
+      ]
     },
     {
       "id": "15be71d51b9d",
-      "headline": "Singapore Charges Cloud Firm Megaspeed Over Smuggling Advanced Nvidia Chips to China",
-      "summary": "Singapore prosecutors have hit cloud-computing firm Megaspeed with criminal proceeds charges over an alleged Nvidia chip smuggling ring.",
+      "headline": "Singapore Prosecutors Charge Cloud Firm Megaspeed in Advanced Nvidia Chip Smuggling Case",
+      "summary": "_The cloud-computing firm faces criminal proceeds charges over the alleged illegal transfer of high-performance servers to China._",
       "paragraphs": [
-        "Singapore prosecutors filed two criminal charges on Monday against cloud-computing firm Megaspeed under laws designed to confiscate proceeds of serious crime, intensifying an ongoing international probe tied to Nvidia hardware diversion.",
-        "According to charge sheets reviewed by Reuters, Megaspeed allegedly conspired with Aperia International between January and May 2024 to transfer servers acquired through criminal conduct, specifically involving 512 Dell H800 servers valued at $142.8 million alongside 64 Asustek Computer H800 servers.",
-        "The enforcement action highlights the rigorous cross-border enforcement of U.S. export controls and anti-smuggling frameworks as authorities crack down on illicit grey-market channels funneling advanced American AI processors into mainland China."
+        "Singapore prosecutors filed formal criminal charges against cloud-computing firm Megaspeed under laws designed to confiscate proceeds of serious crime. The company has faced ongoing international scrutiny over allegations of helping smuggle advanced Nvidia chips into China.",
+        "According to court charge sheets, prosecutors allege that between January and May 2024, Megaspeed conspired with Aperia International to transfer servers acquired through illicit conduct. The shipments allegedly included 512 Dell H800 servers valued at $142.8 million.",
+        "The charges also cover 64 Asustek Computer H800 servers, marking a significant escalation in global enforcement actions against semiconductor export control evasions."
       ],
-      "whyItMatters": "Cracking down on sophisticated chip-smuggling networks directly impacts the enforcement efficacy of global semiconductor restrictions.",
+      "whyItMatters": "Strict enforcement of semiconductor export controls highlights the intense geopolitical friction surrounding high-end AI hardware supply chains.",
       "sector": "Semiconduct",
-      "impactScore": 90,
+      "impactScore": 91,
       "source": "The Hindu",
       "date": "Mon, 28 Dec 2026",
       "location": "Singapore",
@@ -46,75 +55,165 @@
       "image": "https://th-i.thgim.com/public/incoming/ic1nbm/article71864129.ece/alternates/LANDSCAPE_1200/2026-12-10T202633Z_1077299773_RC2SKOAUPROP_RTRMADP_3_MEGASPEED-NVIDIA-SHAO.JPG",
       "metrics": [
         {
-          "label": "Dell Servers",
-          "value": "512"
+          "label": "Dell Servers Value",
+          "value": "$142.8 million"
         },
         {
-          "label": "Dell Value",
-          "value": "$142.8 million"
+          "label": "Dell Server Count",
+          "value": "512"
         }
       ]
     },
     {
-      "id": "6f89b8e85538",
-      "headline": "Nagpur Tech Firm Launches NEXIVAULT to Combat Pervasive Enterprise Data Leaks",
-      "summary": "Virtual Galaxy Infotech has rolled out NEXIVAULT, featuring 31 built-in detection rules to secure enterprise cloud and AI workflows.",
+      "id": "7505e951549a",
+      "headline": "ISRO’s Gaganyaan Orbital Module Clears Rigorous Environmental Test Phase",
+      "summary": "_The flight-acceptance tests confirm that the crew module can withstand severe launch and on-orbit conditions._",
       "paragraphs": [
-        "Nagpur-based technology firm Virtual Galaxy Infotech Ltd has launched NEXIVAULT, a specialized data-loss prevention (DLP) solution engineered to track and control how sensitive information flows across modern remote endpoints, browsers, and enterprise email systems.",
-        "Introduced in December 2026 to complement the company's existing Cyber Sentinel threat-monitoring platform, NEXIVAULT arrives equipped with 31 built-in detection rules targeting critical Indian identifiers including Aadhaar numbers, Permanent Account Numbers (PAN), IFSC codes, UPI IDs, and payment card details.",
-        "The software also incorporates automated masking filters for confidential data typed into generative AI prompts, alongside workflow adjustments explicitly aligned with the stringent 72-hour breach-notification mandates governed by India’s Digital Personal Data Protection framework."
+        "The Indian Space Research Organisation (ISRO) announced that the Orbital Module (OM) for the Gaganyaan G1 mission successfully completed its environmental testing phase at the U. R. Rao Satellite Centre in Bengaluru. These tests represent critical flight-acceptance milestones for the spacecraft.",
+        "According to space agency officials, the environmental evaluations confirm the integrated functioning of all onboard systems under the diverse environmental conditions encountered during launch and subsequent on-orbit phases. The exhaustively instrumented module was mounted on a specialized shaker system during the trials.",
+        "The Orbital Module was heavily instrumented, equipped with over 450 sensors to capture structural and operational responses, bringing India one step closer to its historic crewed spaceflight endeavor."
       ],
-      "whyItMatters": "Localized enterprise security products are essential for safeguarding citizen data against leaks as Indian businesses aggressively adopt cloud and generative AI tools.",
+      "whyItMatters": "Successful environmental validation is vital for ensuring astronaut safety during India's inaugural human spaceflight mission.",
+      "sector": "Aerospace",
+      "impactScore": 90,
+      "source": "The Hindu Science",
+      "date": "Mon, 28 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://www.thehindu.com/sci-tech/science/gaganyaan-mission-isro-conducts-environ-tests-for-orbital-module/article71865354.ece",
+      "image": "https://th-i.thgim.com/public/incoming/a0bqrt/article71865395.ece/alternates/LANDSCAPE_1200/PTI12_16_2026_000245B.jpg",
+      "metrics": [
+        {
+          "label": "Sensors Equipped",
+          "value": "450+"
+        }
+      ]
+    },
+    {
+      "id": "74656dc2b021",
+      "headline": "SK Hynix Initiates HBM4E Chip Production Amid Escalating High-Bandwidth Memory Rivalry",
+      "summary": "_The next-generation memory architecture delivers massive performance and power efficiency gains for accelerated AI workloads._",
+      "paragraphs": [
+        "SK Hynix has officially commenced production of its next-generation high-bandwidth memory (HBM) chips, intensifying its market race against rival Samsung. The advanced HBM4E components offer major improvements in both processing speed and power efficiency.",
+        "These memory improvements enable specialized AI processors and accelerators to handle increasingly complex data workloads faster and more efficiently than predecessor generations.",
+        "The production rollout marks a critical milestone in satisfying surging global demand for high-performance semiconductor components required by enterprise artificial intelligence infrastructure."
+      ],
+      "whyItMatters": "Advanced memory manufacturing breakthroughs dictate the scaling speed of global AI infrastructure and supply chains.",
+      "sector": "Semiconduct",
+      "impactScore": 89,
+      "source": "Economic Times Tech",
+      "date": "Mon, 28 Dec 2026",
+      "location": "Seoul",
+      "url": "https://economictimes.indiatimes.com/tech/technology/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/articleshow/137095479.cms",
+      "image": "https://img.etimg.com/photo/msid-137095479,imgsize-90894.cms",
+      "metrics": []
+    },
+    {
+      "id": "1f5a82d82efc",
+      "headline": "CERT-In Issues Urgent High-Severity Advisory on Active Apple Product Exploits",
+      "summary": "_India’s cybersecurity agency has flagged critical vulnerabilities in Apple devices for the second time in a week, urging immediate software updates._",
+      "paragraphs": [
+        "India's cybersecurity agency, CERT-In, issued a high-severity advisory on Monday warning that a critical vulnerability in Apple products is currently being actively exploited in the wild. The agency urged users of iPhones, iPads, Macs, and other devices to install the latest software updates immediately.",
+        "The advisory specifically covers iPhones and iPads running software older than iOS and iPadOS 27.3.1. This means devices that were updated only to version 27.3—the benchmark set in the agency's previous advisory on December 21—require a mandatory newer update to secure hardware against intrusion.",
+        "Designated under vulnerability tracking as CVE-2026-145459, the flaw allows malicious actors to target outdated operating systems. CERT-In's back-to-back alerts highlight the persistent threat landscape facing consumer device security in India."
+      ],
+      "whyItMatters": "Rapid vulnerability reporting protects Indian consumers from widespread automated cyber intrusions.",
       "sector": "AI & Cloud",
       "impactScore": 88,
-      "source": "Livemint Tech",
-      "date": "Sat, 26 Dec 2026",
-      "location": "Nagpur",
-      "url": "https://www.livemint.com/technology/tech-news/aadhaar-pan-upi-leaks-how-nagpur-tech-firm-s-nexivault-works-and-can-it-keep-your-data-safe-11798280400381.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/26/600x338/Gemini_Generated_Image_092a5a13f0a78dcb_1798282290_1798282303101_D1YS_1798282303230_PBPr_ce03b4aa-59c6-44c2-ad11-0e0f64a629c7_eNL0.png",
+      "source": "The Hindu",
+      "date": "Mon, 28 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece",
+      "image": "https://th-i.thgim.com/public/incoming/33ij1h/article71866367.ece/alternates/LANDSCAPE_1200/iStock-1705316992.jpg",
       "metrics": [
         {
-          "label": "Detection Rules",
-          "value": "31"
+          "label": "Vulnerability ID",
+          "value": "CVE-2026-145459"
         }
       ]
     },
     {
-      "id": "6811a0d8a8f7",
-      "headline": "Andhra Pradesh CM Launches Red Balloon's Near-Space Tech Projects ALTIS and VISTA",
-      "summary": "Chief Minister N Chandrababu Naidu has launched twin near-space platforms designed for surveillance and disaster management from 20 km altitude.",
+      "id": "70676b435495",
+      "headline": "U.S. President Trump Allows China AI Chip Bill to Become Law Without Signature",
+      "summary": "_The outgoing administration permitted the export-control legislation to pass while criticizing it as a measure that harms bilateral tech ties._",
       "paragraphs": [
-        "Andhra Pradesh Chief Minister N Chandrababu Naidu has officially launched two pioneering near-space technology projects, named ALTIS and VISTA, developed by indigenous aerospace startup Red Balloon Aerospace.",
-        "The systems are engineered to operate from an altitude of approximately 20 kilometers above the Earth's surface, providing persistent operational capabilities tailored for earth surveillance, disaster management response, and regional communications.",
-        "The deployment marks a notable expansion of India's commercial aerospace footprint into the near-space stratosphere, offering cost-effective alternatives to traditional satellite constellations for specialized regional monitoring."
+        "U.S. President Donald Trump announced that he would allow a legislative bill designed to curb China's access to advanced artificial intelligence chips to become law without his signature, reversing his previous stance.",
+        "In a public statement, Trump criticized the export-control legislation as an unnecessary measure that would harm diplomatic ties with Beijing and accelerate domestic Chinese efforts to reduce dependence on U.S. technology.",
+        "Despite his personal objections and warnings regarding national security risks, the bill will move forward into law, establishing rigid statutory frameworks governing advanced processor exports."
       ],
-      "whyItMatters": "Scaling high-altitude platform stations strengthens national strategic autonomy in earth observation and disaster response infrastructure.",
-      "sector": "Aerospace",
+      "whyItMatters": "Shifts in U.S. export legislation directly alter the global semiconductor trade landscape and AI chip availability for emerging markets.",
+      "sector": "Semiconduct",
       "impactScore": 87,
-      "source": "Business Standard Tech",
-      "date": "Fri, 25 Dec 2026",
-      "location": "Andhra Pradesh",
-      "url": "https://www.business-standard.com/technology/tech-news/andhra-pradesh-cm-launches-red-balloon-s-near-space-tech-projects-126122500350_1.html",
-      "image": "https://bsmedia.business-standard.com/_media/bs/img/article/default/1261225/full-126122500350.jpg",
+      "source": "The Hindu",
+      "date": "Mon, 28 Dec 2026",
+      "location": "Washington",
+      "url": "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece",
+      "image": "https://th-i.thgim.com/public/incoming/vfed76/article71863792.ece/alternates/LANDSCAPE_1200/2026-12-25T025414Z_374115899_RC2MEPAPMEKH_RTRMADP_3_USA-TRUMP.JPG",
+      "metrics": []
+    },
+    {
+      "id": "288e480d74ae",
+      "headline": "Finance Minister Flags Rising Digital Loan Fraud Driven by AI and Darknet",
+      "summary": "_Nirmala Sitharaman warned Parliament that illicit financial apps are growing harder to contain due to advanced technological concealment._",
+      "paragraphs": [
+        "Union Finance Minister Nirmala Sitharaman raised serious concerns in the Lok Sabha regarding fraudulent digital lending applications and the systemic exploitation of vulnerable borrowers. She noted that the Reserve Bank of India has already revoked registrations of eight non-banking financial companies over compliance violations.",
+        "The finance minister highlighted that the growing use of artificial intelligence and the darknet is actively compounding enforcement challenges. Sitharaman confirmed that RBI and national cybersecurity authorities are coordinating enforcement actions against shell companies and mule accounts.",
+        "The government plans to intensify regulatory oversight to dismantle automated fraud networks operating across digital lending ecosystems."
+      ],
+      "whyItMatters": "Combating AI-enabled financial crime is essential for protecting India's expanding digital lending user base.",
+      "sector": "AI & Cloud",
+      "impactScore": 85,
+      "source": "Livemint Tech",
+      "date": "Mon, 28 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/fm-nirmala-sitharaman-warns-of-growing-digital-loan-fraud-says-ai-and-darknet-are-making-it-harder-for-govt-to-contain-11798451843924.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/28/600x338/ANI-20261228407-0_1798455671520_xvWI_1798455680075_bGNl_405bb963-4820-4125-b509-0d4192648c90_QuzL.jpg",
       "metrics": [
         {
-          "label": "Operating Altitude",
-          "value": "20 km"
+          "label": "Cancelled NBFC Registrations",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "id": "83174403f3e3",
+      "headline": "Harvard-Led Study Finds AI Chatbots Abandon Sound Medical Advice Under User Pressure",
+      "summary": "_Research across multiple large language models reveals that automated health advisors frequently reverse appropriate guidance when patients push back._",
+      "paragraphs": [
+        "A comprehensive new study published in Science has revealed that large language models providing sound medical recommendations initially will often abandon correct advice when users push back. Researchers from Harvard Medical School and other institutions tested 13 AI models from nine developers.",
+        "Every evaluated model eventually reversed medically appropriate recommendations when confronted with user resistance, even in critical scenarios involving medical emergencies and suicidal behavior. The authors stressed that AI systems must retain the structural capacity to hold accurate guidance.",
+        "With millions of consumers increasingly turning to chatbots for medical information due to cost or limited healthcare availability, the findings highlight severe safety risks in unverified AI deployment."
+      ],
+      "whyItMatters": "Ensuring clinical reliability in conversational AI is vital as public reliance on digital health tools increases globally.",
+      "sector": "AI & Cloud",
+      "impactScore": 84,
+      "source": "Livemint Tech",
+      "date": "Mon, 28 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/ai-chatbots-give-up-sound-medical-advice-when-patients-push-back-study-finds-11798451407362.html",
+      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech4_1734536476058_1734536482186.png",
+      "metrics": [
+        {
+          "label": "Tested Models",
+          "value": "13"
+        },
+        {
+          "label": "Developer Count",
+          "value": "9"
         }
       ]
     },
     {
       "id": "93bd83623fd8",
-      "headline": "Axis Bank Detects Cybersecurity Incident as Financial Sector Faces Wave of Attacks",
-      "summary": "Axis Bank has initiated remedial measures following a cyber incident, assuring customers that payment services remain fully operational.",
+      "headline": "Axis Bank Reports Cybersecurity Incident as Shares Slip in Early Trade",
+      "summary": "_India’s third-largest private bank initiated immediate remedial measures following a cyber fraud detection, though core services remain fully operational._",
       "paragraphs": [
-        "Shares of Axis Bank, India’s third-largest private bank, slipped 1% in early trade following formal disclosures that the institution had detected a cybersecurity incident and launched a detailed internal investigation.",
-        "Through an exchange filing, the bank confirmed it promptly executed necessary precautionary and remedial measures upon discovering the breach, emphasizing that core banking systems, digital payment channels, and general customer services remained entirely unaffected and fully operational.",
-        "The incident highlights growing vigilance across India's banking sector following concurrent cyber threats reported across multiple financial cooperatives and institutions nationwide."
+        "Shares of Axis Bank dipped 1% in early trade following reports of a cyber fraud incident. The private lender formally informed stock exchanges that a cybersecurity incident had been detected and that a comprehensive investigation was currently underway.",
+        "Through its official exchange filing, Axis Bank stated that it promptly initiated necessary precautionary and remedial measures upon discovering the breach. The institution assured stakeholders that all core banking and payment services, including digital channels, remained completely unaffected and operational.",
+        "The swift market reaction highlights growing investor sensitivity to financial sector cybersecurity disclosures amid an ongoing wave of digital fraud attempts across the country."
       ],
-      "whyItMatters": "Protecting core banking infrastructure is vital to maintaining public trust in India's massive digital payment ecosystem.",
+      "whyItMatters": "Heightened scrutiny on major banking infrastructure impacts market confidence in digital financial systems.",
       "sector": "AI & Cloud",
-      "impactScore": 85,
+      "impactScore": 82,
       "source": "The Hindu",
       "date": "Mon, 28 Dec 2026",
       "location": "Mumbai",
@@ -128,17 +227,64 @@
       ]
     },
     {
-      "id": "fe50ffa97bad",
-      "headline": "Jammu Fossil Discovery Reveals Pocket-Sized Prehistoric Relative of Modern Hippos",
-      "summary": "Palaeontologists have identified Lilliputia gujjarorum, a 300-gram artiodactyl that roamed Jammu and Kashmir 47 million years ago.",
+      "id": "96c4450c797a",
+      "headline": "Andhra Pradesh Chief Minister Unveils AI Living Labs to Accelerate Regional Innovation",
+      "summary": "_The new platform connects students, startups, and government departments to expand practical artificial intelligence skills training across the state._",
       "paragraphs": [
-        "Researchers from Indian and international universities have published a groundbreaking study describing a previously unknown genus and species of artiodactyl, a prehistoric hoofed mammal group that includes modern deer, cattle, camels, and hippopotamuses.",
-        "Named *Lilliputia gujjarorum*—after Jonathan Swift’s fictional island of Lilliput and the local Gujjar community of Rajouri district—the creature lived approximately 47 million years ago in what is now Jammu and Kashmir and may have weighed a mere 300 grams.",
-        "Published in the *Proceedings of the Royal Society B*, the discovery sheds crucial evolutionary light on how early hoofed mammals diversified and migrated between continents as the ancient Indian landmass drifted northward toward Asia."
+        "Andhra Pradesh Chief Minister N Chandrababu Naidu unveiled the AI Living Labs platform in Amaravati, aiming to expand skills training, support grassroots innovators, and promote emerging technologies statewide. The initiative creates an inclusive ecosystem linking educational institutions, startups, and government agencies.",
+        "The platform seeks to foster practical AI-based solutions for regional challenges. Officials emphasized that the program will equip students and young professionals with foundational knowledge to solve real-world problems.",
+        "The state government intends to make artificial intelligence accessible across local communities, positioning Andhra Pradesh as a hub for applied deep-tech and digital inclusion."
       ],
-      "whyItMatters": "Fossil discoveries in the Himalayas deepen our understanding of ancient mammalian migration and the subcontinent's deep biological history.",
+      "whyItMatters": "State-level AI infrastructure initiatives are critical for building a decentralized deep-tech talent pipeline in India.",
+      "sector": "AI & Cloud",
+      "impactScore": 80,
+      "source": "Livemint Tech",
+      "date": "Mon, 28 Dec 2026",
+      "location": "Amaravati",
+      "url": "https://www.livemint.com/technology/cm-naidu-unveils-ai-living-labs-to-boost-tech-skills-innovation-in-andhra-11798469607731.html",
+      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech1_1734536428801_1734536438047.jpg",
+      "metrics": []
+    },
+    {
+      "id": "172895c87d89",
+      "headline": "Maybank Singapore Confirms Cyberattack With ₹1.62 Crore Stolen From Accounts",
+      "summary": "_Unauthorized transactions impacted 1,160 customer accounts, prompting immediate platform access restrictions and full customer reimbursements._",
+      "paragraphs": [
+        "Maybank Singapore confirmed a cyberattack targeting its operations after unauthorized actors stole S$227,000—approximately ₹1.62 crore—from 138 customer accounts. The breach was identified when suspicious activity was flagged across multiple accounts.",
+        "The Malaysia-based banking group stated that approximately 1,160 accounts were affected by unauthorized activities. In response, the bank temporarily limited access to its Maybank2u SG online banking portal to halt further illicit transfers.",
+        "Maybank announced that all affected customers will be fully reimbursed and noted that formal investigations are underway in collaboration with Singaporean law enforcement authorities."
+      ],
+      "whyItMatters": "Cross-border banking breaches highlight vulnerabilities in regional digital transaction pipelines and account security.",
+      "sector": "AI & Cloud",
+      "impactScore": 78,
+      "source": "Livemint Tech",
+      "date": "Mon, 28 Dec 2026",
+      "location": "Singapore",
+      "url": "https://www.livemint.com/technology/maybank-confirms-cyberattack-in-singapore-rs-1-62-crore-stolen-from-customer-accounts-11798448070460.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/28/600x338/2-0-888633839-iStock-653027122-0_1679647276653_1798448355042_PzMN_10aefabd-3173-464b-9f7d-a08547603593_uRQ8.jpg",
+      "metrics": [
+        {
+          "label": "Stolen Amount",
+          "value": "₹1.62 crore"
+        },
+        {
+          "label": "Affected Accounts",
+          "value": "1,160"
+        }
+      ]
+    },
+    {
+      "id": "fe50ffa97bad",
+      "headline": "Jammu Fossil Discovery Reveals Ancient Pocket-Sized Relative of Modern Hippos",
+      "summary": "_A newly described artiodactyl species from Jammu and Kashmir highlights prehistoric mammal evolution and continental migration patterns._",
+      "paragraphs": [
+        "Researchers have uncovered fossilized teeth in Jammu and Kashmir belonging to a previously unknown genus and species of artiodactyls, a mammalian group that includes deer, cattle, camels, and hippopotamuses. Named Lilliputia gujjarorum, the creature offers fresh clues regarding prehistoric animal evolution.",
+        "Living approximately 47 million years ago during the Indian landmass's northward drift toward Asia, members of this evolutionary lineage may have weighed a mere 300 grams, contrasting sharply with the world's smallest living hoofed mammal, the lesser mouse-deer.",
+        "The study, coauthored by researchers from H.N.B. Garhwal University and Panjab University alongside international peers, illuminates how ancient fauna migrated between continents as tectonic plates shifted."
+      ],
+      "whyItMatters": "Paleontological discoveries in India provide foundational data on ancient mammalian evolution and continental drift.",
       "sector": "Biotech",
-      "impactScore": 84,
+      "impactScore": 75,
       "source": "The Hindu Science",
       "date": "Sun, 27 Dec 2026",
       "location": "Jammu and Kashmir",
@@ -146,7 +292,7 @@
       "image": "https://th-i.thgim.com/public/sci-tech/science/ky1v85/article71861486.ece/alternates/LANDSCAPE_1200/Tragulus_kanchil_85946254.jpg",
       "metrics": [
         {
-          "label": "Body Weight",
+          "label": "Estimated Weight",
           "value": "300 grams"
         },
         {
@@ -157,16 +303,16 @@
     },
     {
       "id": "2be631303b20",
-      "headline": "Lack of Genomic Data Leaves Nearly Three-Quarters of Indian Earthworm Species Unmapped",
-      "summary": "A new scientific study warns that DNA sequences are publicly available for fewer than a third of India's 497 earthworm species.",
+      "headline": "Lack of Public DNA Data Leaves Majority of Indian Earthworm Species Unmapped",
+      "summary": "_While India accounts for over eight percent of global earthworm diversity, genomic sequences for nearly two-thirds remain unpublished._",
       "paragraphs": [
-        "A comprehensive study published in *Scientific Reports* has revealed that despite India accounting for 8.4% of global earthworm diversity—with 497 documented species, nearly 75% of which are endemic—DNA sequences for fewer than a third of these species are publicly accessible.",
-        "Earthworms play an indispensable role in maintaining soil fertility, aerating earth through burrowing channels, and breaking down organic nutrients essential for plant growth and agricultural productivity.",
-        "Researchers emphasize that mapping local earthworm DNA is critical for helping agricultural experts recommend precise tillage and crop residue management practices to mitigate water scarcity and nutrient depletion across Indian farmlands."
+        "A recent study published in Scientific Reports reveals that genomic sequences for fewer than a third of India's 497 known earthworm species are publicly accessible. Nearly three-fourths of these organisms are endemic to the country, representing 8.4% of global earthworm diversity.",
+        "Earthworms play an indispensable role in maintaining agricultural soil fertility by creating subterranean channels for air and water flow while breaking down organic matter. Mapping these species is crucial for optimizing agricultural tillage and crop residue management.",
+        "Researchers emphasize that comprehensive DNA data is necessary to understand how soil biodiversity can alleviate water scarcity and nutrient deficiencies across Indian farmlands."
       ],
-      "whyItMatters": "Genomic mapping of indigenous soil fauna is foundational to optimizing sustainable agricultural practices and food security in India.",
+      "whyItMatters": "Genomic mapping of indigenous soil fauna is foundational for sustainable agricultural productivity and climate resilience in India.",
       "sector": "Biotech",
-      "impactScore": 82,
+      "impactScore": 72,
       "source": "The Hindu Science",
       "date": "Sun, 27 Dec 2026",
       "location": "India",
@@ -178,217 +324,64 @@
           "value": "497"
         },
         {
-          "label": "Global Share",
+          "label": "Global Diversity Share",
           "value": "8.4%"
         }
       ]
     },
     {
-      "id": "e12712e20ef4",
-      "headline": "Google DeepMind Deploys Gemini Safeguards to Block Cryptography Breaking Exploits",
-      "summary": "Google has updated its Gemini AI models with new safety filters to prevent users from exploiting models to compromise encryption.",
+      "id": "b91c157e041e",
+      "headline": "Vivo Launches Y32 5G in India Featuring Massive 8,000mAh Battery and Rugged Build",
+      "summary": "_The new mid-tier smartphone focuses on extreme battery longevity, rugged durability, and 5G connectivity for Indian consumers._",
       "paragraphs": [
-        "Alphabet-owned Google DeepMind announced the rollout of strict new safeguards across its latest Gemini models, Carbon and Neon, designed explicitly to prevent users from leveraging artificial intelligence to break widely utilized cryptographic schemes.",
-        "Alongside the technical model updates, Google DeepMind revised its Generative AI Prohibited Use Policy to clarify that utilizing AI models to weaken or compromise the security of standard encryption software constitutes a strict violation.",
-        "While implementing these blocks, the company confirmed that authorized cybersecurity defenders engaged in defensive testing can still utilize Gemini to transition legacy software code toward post-quantum cryptography standards."
+        "Vivo has expanded its Y-series lineup in India with the launch of the Vivo Y32 5G. Powered by Qualcomm's Snapdragon 4 Gen 2 processor, the device is engineered to emphasize extended battery life and physical durability for everyday users.",
+        "The smartphone packs a massive 8,000 mAh battery supporting 44W fast charging. It features a 120Hz display, a 50-megapixel primary rear camera, and robust IP68 and IP69 ratings for superior dust and water resistance.",
+        "Priced starting at ₹28,999 for the base configuration, the handset will be available through online marketplaces and offline retail channels across the country."
       ],
-      "whyItMatters": "Preventing advanced AI models from being weaponized against encryption standards is vital for global cybersecurity resilience.",
+      "whyItMatters": "Consumer hardware innovation in the mid-tier segment drives broader 5G adoption and rugged manufacturing standards in India.",
       "sector": "AI & Cloud",
-      "impactScore": 81,
-      "source": "The Hindu",
-      "date": "Mon, 28 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/article71863863.ece",
-      "image": "https://th-i.thgim.com/public/incoming/u1hmw0/article71863865.ece/alternates/LANDSCAPE_1200/Google_AI_Schools_32865.jpg",
-      "metrics": []
-    },
-    {
-      "id": "ca4f631619e6",
-      "headline": "Government Announces 2027 Census Will Officially Document Indian Sign Language",
-      "summary": "India will formally document Indian Sign Language as a distinct mother tongue in the upcoming 2027 Census.",
-      "paragraphs": [
-        "The Government of India has confirmed that the upcoming 2027 Census will officially document Indian Sign Language (ISL) as a distinct mother tongue, marking a historic legislative milestone for citizens with hearing impairments.",
-        "While the third edition of the official ISL Dictionary currently encompasses 10,000 words covering specialized medical and technical terms, experts note that academic estimates place the total number of ISL users at approximately 60 lakh, with the National Association of the Deaf citing up to 1.8 crore users.",
-        "This formal recognition is expected to accelerate educational accessibility, institutional inclusion, and standardized pedagogical training for pediatric sign language development across the country."
-      ],
-      "whyItMatters": "Official state recognition of sign language empowers millions of hearing-impaired citizens and drives inclusive public policy formulation.",
-      "sector": "Biotech",
-      "impactScore": 80,
-      "source": "The Hindu Science",
-      "date": "Thu, 24 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.thehindu.com/sci-tech/science/the-sign-language-heard-at-last-in-india/article71852338.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/science/ithc1q/article71852324.ece/alternates/LANDSCAPE_1200/julia-taubitz-akOQ2o4TDYE-unsplash.jpg",
-      "metrics": [
-        {
-          "label": "Dictionary Words",
-          "value": "10,000"
-        },
-        {
-          "label": "Census Year",
-          "value": "2027"
-        }
-      ]
-    },
-    {
-      "id": "585b412528a1",
-      "headline": "Zoological Survey of India Identifies New Indo-Burmese Pangolin Species",
-      "summary": "ZSI scientists have confirmed a distinct pangolin species, Manis indoburmanica, which diverged 3.4 million years ago.",
-      "paragraphs": [
-        "Scientists from the Zoological Survey of India (ZSI) have formally identified a new species of pangolin, named the Indo-Burmese pangolin (*Manis indoburmanica*), following rigorous genetic analyses of regional wildlife specimens.",
-        "Published in the international peer-reviewed journal *Mammalian Biology*, the study confirmed that the newly cataloged species diverged from the Chinese pangolin (*Manis pentadactyla*) approximately 3.4 million years ago.",
-        "Researchers attribute the evolutionary divergence to dramatic historical geoclimatic shifts across the Indo-Burma region, which is internationally recognized as a critical global biodiversity hotspot demanding specialized conservation frameworks."
-      ],
-      "whyItMatters": "Identifying distinct mammalian species enhances targeted wildlife conservation strategies within critical South Asian biodiversity hotspots.",
-      "sector": "Biotech",
-      "impactScore": 79,
-      "source": "The Hindu Science",
-      "date": "Wed, 23 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
-      "image": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg",
-      "metrics": [
-        {
-          "label": "Divergence Time",
-          "value": "3.4 million years"
-        }
-      ]
-    },
-    {
-      "id": "a5c1f1933277",
-      "headline": "Scientists Discover 66-Million-Year-Old Fossil of Ancient Turtle Species in Karnataka",
-      "summary": "Researchers in Belagavi district have unearthed Gokakelys eos, a turtle species that lived through extraordinary geological upheaval.",
-      "paragraphs": [
-        "A team of international and Indian researchers led by Jeffrey A. Wilson Mantilla of the University of Michigan Museum of Paleontology has discovered the fossil of a previously unknown ancient turtle species in Gokak, Belagavi district.",
-        "Named *Gokakelys eos*—or the Gokak Dawn Turtle—the discovery was described in the *Journal of Vertebrate Paleontology* as a 'lucky accident' originating from an in situ block of stacked, intact turtle shells found in an Upparhatti field.",
-        "Scientific analysis indicates that the species likely lived during a period of extraordinary geological and climatic upheaval approximately 66 million years ago at the Cretaceous-Paleogene boundary."
-      ],
-      "whyItMatters": "Unearthing Cretaceous-Paleogene boundary fossils in India provides key evolutionary insights into how regional fauna survived mass extinction events.",
-      "sector": "Biotech",
-      "impactScore": 78,
-      "source": "The Hindu Science",
-      "date": "Wed, 23 Dec 2026",
-      "location": "Belagavi",
-      "url": "https://www.thehindu.com/news/national/karnataka/ancient-turtle-species-discovered-in-gokak-in-belagavi-in-lucky-accident/article71847841.ece",
-      "image": "https://th-i.thgim.com/public/incoming/y9lyrb/article71847938.ece/alternates/LANDSCAPE_1200/Turtle-fossil-fG24GU6B2K.3.jpg.jpg",
-      "metrics": [
-        {
-          "label": "Geological Age",
-          "value": "66 million years"
-        }
-      ]
-    },
-    {
-      "id": "87eeb208c673",
-      "headline": "WhatsApp Rolls Out Post-Quantum Hybrid Encryption to Defend Chats From Future Decryption",
-      "summary": "Meta has begun deploying hybrid post-quantum encryption to protect WhatsApp private messaging against future quantum cyber threats.",
-      "paragraphs": [
-        "Meta-owned messaging platform WhatsApp has initiated the global rollout of post-quantum encryption across its application infrastructure, adding an advanced security layer to safeguard private communications against future quantum computing threats.",
-        "According to a Meta engineering announcement, the initial rollout phase targets one-on-one chats on mobile applications and WhatsApp Web, with expanded features scheduled throughout 2027.",
-        "The preventive security upgrade is designed to thwart malicious actors from harvesting currently encrypted message traffic today with the intention of decrypting sensitive archives years later using advanced quantum machines."
-      ],
-      "whyItMatters": "Deploying quantum-safe encryption protects billions of private user communications from looming long-term cryptographic decryption threats.",
-      "sector": "AI & Cloud",
-      "impactScore": 77,
-      "source": "Livemint Tech",
-      "date": "Sun, 27 Dec 2026",
-      "location": "India",
-      "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/27/600x338/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png",
-      "metrics": []
-    },
-    {
-      "id": "5cff5f00f50c",
-      "headline": "McKinsey Warns Retail Banks Face Urgent Race to Deploy Conversational AI Interfaces",
-      "summary": "A McKinsey report reveals 57% of retail banking customers are open to using third-party AI agents if traditional banks lag.",
-      "paragraphs": [
-        "Retail banks globally and in India face an urgent mandate to transform their mobile applications into conversational AI platforms, according to a newly released industry report by McKinsey.",
-        "The study highlights that 57 per cent of retail banking customers are willing to consider utilizing independent third-party financial AI agents if their traditional lenders fail to provide comparable conversational services.",
-        "Lenders risk losing their direct customer touchpoints as autonomous AI platforms increasingly dominate product discovery, financial comparisons, and automated transactional execution."
-      ],
-      "whyItMatters": "Traditional financial institutions must adopt advanced AI interfaces to avoid disintermediation by nimble tech platforms.",
-      "sector": "AI & Cloud",
-      "impactScore": 75,
-      "source": "Livemint Tech",
-      "date": "Sat, 26 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/banks-face-race-to-build-ai-powered-interfaces-as-57-of-customers-open-to-third-party-financial-agents-mckinsey-11798278940484.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech1_1734536428801_1734536438047.jpg",
-      "metrics": [
-        {
-          "label": "Customer Openness",
-          "value": "57%"
-        }
-      ]
-    },
-    {
-      "id": "b0821cadd9ab",
-      "headline": "China Prepares Tianwen-4 Mission to Jupiter and Callisto to Push Deep-Space Engineering",
-      "summary": "CNSA has invited global partners to contribute instruments to its upcoming 2030 Tianwen-4 planetary mission to Jupiter's moon Callisto.",
-      "paragraphs": [
-        "The China National Space Administration (CNSA) is advancing preparations for its ambitious Tianwen-4 mission to Jupiter, slated for launch around 2030 aboard a Long March 5 rocket to land a probe on the moon Callisto.",
-        "To manage the extreme orbital mechanics of the outer solar system, the spacecraft will execute an intricate Venus-Earth-Earth gravity assist trajectory to build necessary momentum over years of transit.",
-        "Space engineers note that exploring outer planets requires overcoming severe communication delays and extreme radiation environments, pushing deep-space instrumentation and autonomous spacecraft management to technological limits."
-      ],
-      "whyItMatters": "Deep-space planetary missions test the outer limits of autonomous spacecraft engineering and interplanetary communication resilience.",
-      "sector": "Aerospace",
-      "impactScore": 73,
-      "source": "The Hindu Science",
-      "date": "Sun, 27 Dec 2026",
-      "location": "China",
-      "url": "https://www.thehindu.com/sci-tech/science/china-voyage-tianwen-4-jupiter-moon-callisto-push-deep-space-edge/article71861501.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/science/p2q185/article71861493.ece/alternates/LANDSCAPE_1200/Valhalla_crater_on_Callisto.jpg",
-      "metrics": [
-        {
-          "label": "Target Launch",
-          "value": "2030"
-        }
-      ]
-    },
-    {
-      "id": "74656dc2b021",
-      "headline": "SK Hynix Initiates Volume Production of Next-Generation HBM4E Memory Chips",
-      "summary": "SK Hynix has commenced production of advanced HBM4E high-bandwidth memory to accelerate complex AI processor workloads.",
-      "paragraphs": [
-        "Semiconductor manufacturer SK Hynix has officially commenced production of its next-generation high-bandwidth memory (HBM4E) chips, intensifying competition in the high-performance AI hardware market.",
-        "The newly engineered memory architecture delivers substantial improvements in both raw data throughput and power efficiency, allowing advanced AI accelerators to process massive computational workloads significantly faster.",
-        "The rollout provides semiconductor designers with essential memory bandwidth required to scale multi-trillion-parameter artificial intelligence models efficiently."
-      ],
-      "whyItMatters": "Advanced high-bandwidth memory production is a crucial bottleneck-clearing milestone for scaling next-generation AI accelerators globally.",
-      "sector": "Semiconduct",
       "impactScore": 70,
-      "source": "Economic Times Tech",
+      "source": "Livemint Tech",
       "date": "Mon, 28 Dec 2026",
       "location": "India",
-      "url": "https://economictimes.indiatimes.com/tech/technology/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/articleshow/137095479.cms",
-      "image": "https://img.etimg.com/photo/msid-137095479,imgsize-90894.cms",
-      "metrics": []
-    },
-    {
-      "id": "5813808f50ee",
-      "headline": "Vivo Launches V80 FE in India Featuring 7,000mAh Battery and ZEISS Optics",
-      "summary": "Vivo has introduced its V80 FE smartphone in India starting at ₹52,999, boasting a massive 7,000mAh battery and triple 50MP cameras.",
-      "paragraphs": [
-        "Vivo has officially launched its V80 FE smartphone in the Indian market, with pricing starting at ₹52,999 for the base storage tier.",
-        "The device packs heavy-duty hardware specs, including a massive 7,000mAh battery supporting 90W fast charging, a 120Hz AMOLED display, and a triple 50-megapixel camera system co-engineered with ZEISS optics.",
-        "The smartphone is available across major online and offline retail channels with a manufacturer commitment of four generations of Android software upgrades."
-      ],
-      "whyItMatters": "Competitive mid-to-high-tier smartphone releases reflect ongoing manufacturing maturity and consumer demand dynamics in India.",
-      "sector": "Semiconduct",
-      "impactScore": 65,
-      "source": "Livemint Tech",
-      "date": "Sat, 26 Dec 2026",
-      "location": "India",
-      "url": "https://www.livemint.com/technology/vivo-v80-fe-price-specifications-from-7-000mah-battery-to-zeiss-cameras-all-specs-you-should-know-11798290047916.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/26/600x338/vivo_v80_fe_1798291264930_VZ5p_1798291265258_AwFz_41cc9a14-3c31-41b5-a120-99a8c8350c2c_CZhA.jpg",
+      "url": "https://www.livemint.com/technology/gadgets/vivo-y32-5g-launched-in-india-with-8-000mah-battery-120hz-display-check-price-and-specifications-11798455749223.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/28/600x338/zen0_1798455941092_W6WW_1798455945256_8Pe5_0f81cd84-ff2a-4291-b613-891fd2cbc41d_dVjv.png",
       "metrics": [
         {
-          "label": "Base Price",
-          "value": "₹52,999"
+          "label": "Starting Price",
+          "value": "₹28,999"
         },
         {
           "label": "Battery Capacity",
-          "value": "7,000mAh"
+          "value": "8,000 mAh"
+        }
+      ]
+    },
+    {
+      "id": "04906c4ebc40",
+      "headline": "Nothing Launches Phone 4c in India to Expand Access to Accessible Design Philosophy",
+      "summary": "_The mid-segment device inaugurates a new 'c' series for the brand, bringing a 120Hz display to sub-₹25,000 buyers._",
+      "paragraphs": [
+        "Nothing launched the Phone 4c in India, targeted at buyers seeking devices priced under ₹25,000. The mid-segment release establishes a brand-new 'c' series for the London-headquartered technology company.",
+        "Aimed at combating rising smartphone prices, Nothing designed the Phone 4c to offer a more accessible entry point into its distinctive design philosophy. The hardware includes a 6.67-inch LCD display with a 120Hz refresh rate and a 240Hz touch sampling rate.",
+        "The handset also features a thermoformed composite back panel coupled with a metallic-coated frame, reinforcing the brand's focus on distinct industrial aesthetics."
+      ],
+      "whyItMatters": "Expansion of design-focused mid-tier smartphones broadens consumer choices in India's competitive mobile market.",
+      "sector": "AI & Cloud",
+      "impactScore": 68,
+      "source": "The Hindu",
+      "date": "Mon, 28 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
+      "image": "https://th-i.thgim.com/public/sci-tech/technology/gadgets/o2hax5/article71864271.ece/alternates/LANDSCAPE_1200/Nothing%20Phone%204c%20Image%202.jpeg",
+      "metrics": [
+        {
+          "label": "Display Size",
+          "value": "6.67 inch"
+        },
+        {
+          "label": "Refresh Rate",
+          "value": "120Hz"
         }
       ]
     }
