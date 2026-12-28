@@ -1,8 +1,8 @@
 {
   "meta": {
-    "editionLabel": "Vol. IV · 27 Dec",
-    "updatedLabel": "Sun, 27 Dec 2026 · 11:53 PM IST",
-    "updatedAt": "2026-12-27T18:23:39.260068+00:00",
+    "editionLabel": "Vol. IV · 28 Dec",
+    "updatedLabel": "Mon, 28 Dec 2026 · 05:59 AM IST",
+    "updatedAt": "2026-12-28T00:29:10.839951+00:00",
     "model": "gemini-3.5-flash-lite",
     "total": 16,
     "withImages": 16
@@ -10,48 +10,92 @@
   "stories": [
     {
       "id": "c2bfccb0857d",
-      "headline": "Technology Development Board Approves Second Cohort of 23 Deep-Tech Firms",
-      "summary": "The Technology Development Board approves 23 projects in rare-earth magnets, AI software, and quantum tech under the ₹1-lakh-crore RDI Fund.",
+      "headline": "Technology Development Board Clears Second Cohort of 23 Deep-Tech Firms",
+      "summary": "TDB approves 23 projects spanning rare-earth magnets, AI software, and quantum tech backed by the ₹1-lakh-crore RDI Fund.",
       "paragraphs": [
-        "The Technology Development Board (TDB), an autonomous body operating under the Ministry of Science and Technology, has officially approved its second cohort of 23 projects. Spanning critical sectors such as rare-earth permanent-magnet manufacturing, artificial intelligence systems for strategic software, and quantum technology, the initiatives represent a massive push toward indigenous technical capabilities.",
-        "Funding for these ambitious projects will be drawn directly from the ₹1-lakh-crore Research Development and Infrastructure Fund, with the TDB acting as a principal fund manager. Historical figures released by the board indicate that the TDB has already disbursed ₹3,406 crore to 45 companies, comprising 34 start-ups and four listed entities.",
-        "Financial structuring of these disbursements reveals targeted support: 19 of the 45 companies have secured between ₹10 crore and ₹50 crore, while a select group of five firms received allocations exceeding ₹200 crore. These funds are extended as long-term loans at a simple interest rate of 4% to foster deep-tech maturation.",
-        "Industry experts note that this sustained injection of capital is vital for reducing India's reliance on foreign rare-earth supply chains and accelerating domestic quantum computing research."
+        "The Technology Development Board (TDB), an autonomous body operating under the Ministry of Science and Technology, has officially approved a second cohort of 23 projects. The announcements made on Thursday cover critical strategic domains including rare-earth permanent-magnet manufacturing, advanced artificial intelligence systems for building strategic software, and emerging quantum technologies.",
+        "Funding for this expansive batch of initiatives will be drawn directly from the ambitious ₹-1-lakh-crore Research Development and Infrastructure Fund, with the TDB acting as one of the designated fund managers. Historically, the autonomous board has already disbursed ₹3,406 crore to 45 distinct companies, comprising 34 start-ups and four listed entities.",
+        "Financial structuring of these disbursements shows that 19 of the 45 companies have received amounts ranging between ₹10 crore and ₹50 crore, while only five entities have secured financing exceeding ₹200 crore. These crucial capital infusions are extended to enterprises as long-term loans bearing a simple interest rate of 4%."
       ],
-      "whyItMatters": "This strategic allocation anchors India's long-term ambitions in quantum computing and rare-earth manufacturing by de-risking deep-tech capital investments.",
+      "whyItMatters": "Accelerates indigenous deep-tech manufacturing and foundational research in quantum and rare-earth supply chains.",
       "sector": "Quantum",
       "impactScore": 96,
       "source": "The Hindu",
       "date": "Fri, 25 Dec 2026",
-      "location": "New Delhi",
+      "location": "India",
       "url": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece",
       "image": "https://th-i.thgim.com/public/news/national/yf6zxj/article71854259.ece/alternates/LANDSCAPE_1200/iStock-650229522.jpg",
       "metrics": [
         {
-          "label": "Total Disbursed",
+          "label": "TDB Disbursed Capital",
           "value": "₹3,406 crore"
         },
         {
-          "label": "Approved Cohort",
-          "value": "23 firms"
+          "label": "Approved Companies",
+          "value": "45 companies"
+        }
+      ]
+    },
+    {
+      "id": "6811a0d8a8f7",
+      "headline": "Andhra Pradesh Chief Minister Launches Red Balloon Near-Space Projects",
+      "summary": "AP government unveils ALTIS and VISTA near-space tech projects by Red Balloon Aerospace to deliver high-altitude surveillance and communications.",
+      "paragraphs": [
+        "Andhra Pradesh Chief Minister N Chandrababu Naidu launched two critical near-space technology initiatives named ALTIS and VISTA, developed by Red Balloon Aerospace. The platforms are engineered to operate at an altitude of approximately 20 kilometers above the Earth's surface.",
+        "The ALTIS platform features a large aerostat specifically designed to execute heavy-duty applications such as broad earth surveillance, coordinated disaster management, and resilient network communications from the stratosphere."
+      ],
+      "whyItMatters": "Positions domestic aerospace startups at the forefront of stratospheric telecommunications and disaster management.",
+      "sector": "Aerospace",
+      "impactScore": 88,
+      "source": "Business Standard Tech",
+      "date": "Fri, 25 Dec 2026",
+      "location": "Andhra Pradesh",
+      "url": "https://www.business-standard.com/technology/tech-news/andhra-pradesh-cm-launches-red-balloon-s-near-space-tech-projects-126122500350_1.html",
+      "image": "https://bsmedia.business-standard.com/_media/bs/img/article/default/1261225/full-126122500350.jpg",
+      "metrics": [
+        {
+          "label": "Operational Altitude",
+          "value": "~20 km"
+        }
+      ]
+    },
+    {
+      "id": "0fbf0be1b08b",
+      "headline": "Agentic AI Enters Physical Laboratories to Execute Autonomous Experiments",
+      "summary": "Shanghai Jiao Tong University researchers unveil AutoDNA, an agentic AI platform capable of planning and conducting complex physical lab work.",
+      "paragraphs": [
+        "In a landmark scientific development published in the journal Nature, researchers from Shanghai Jiao Tong University detailed an autonomous agentic laboratory platform designated as 'AutoDNA'. The system leverages artificial intelligence agents to autonomously replicate functions traditionally performed by human researchers.",
+        "Unlike standard generative models limited to text or digital queries, this agentic infrastructure possesses the rare capability to independently execute physical activities, complete experimental series, observe and document outcomes, and interpret results."
+      ],
+      "whyItMatters": "Redefines the economics and velocity of scientific research by enabling autonomous, self-directed physical experimentation.",
+      "sector": "AI & Cloud",
+      "impactScore": 85,
+      "source": "The Hindu Science",
+      "date": "Sat, 26 Dec 2026",
+      "location": "India",
+      "url": "https://www.thehindu.com/education/now-agentic-ai-can-perform-complex-lab-research-and-maybe-cheaper-too/article71692756.ece",
+      "image": "https://th-i.thgim.com/public/education/45ocrm/article71692854.ece/alternates/LANDSCAPE_1200/Screenshot%202026-11-12%20133639.png",
+      "metrics": [
+        {
+          "label": "Publication Date",
+          "value": "November 4, 2026"
         }
       ]
     },
     {
       "id": "0016206f5e94",
-      "headline": "Bank of Maharashtra Cyber-Attack Raises Urgent Security Questions Over ₹92 Crore Breach",
-      "summary": "Investigators scrutinize digital banking security protocols after malicious actors siphon ₹92.54 crore across 57 banks in a multi-day operation.",
+      "headline": "Questions Mount Over Security Lapses in Bank of Maharashtra Cyber Heist",
+      "summary": "Attackers siphon ₹92.54 crore from institutional accounts across 57 banks, prompting intense scrutiny of digital banking protocols.",
       "paragraphs": [
-        "Between December 14 and 17, unidentified cyber attackers successfully siphoned ₹92.54 crore from institutional and select private accounts at the Bank of Maharashtra. The illicit funds were moved across 1,113 separate transactions distributed over 57 different banking institutions, triggering intense scrutiny from law enforcement and financial regulators.",
-        "The breach has exposed critical vulnerabilities in digital banking implementation. Under Reserve Bank of India (RBI) 2025 authentication directions, digital payments require two distinct factors, with one generated afresh for each transaction—typically a one-time password (OTP). Security analysts are investigating how perpetrators bypassed these mandatory procedural safeguards.",
-        "As police continue to unravel the intricate modus operandi, cybersecurity specialists emphasize the urgent need for enhanced anomaly detection systems within core banking infrastructure to prevent similar institutional compromises."
+        "In a massive financial cyber-attack executed between December 14 and 17, unknown threat actors illicitly moved ₹92.54 crore from institutional and select private accounts held at the Bank of Maharashtra. The funds were dispersed across 1,113 separate transactions routed through 57 different banks.",
+        "While ongoing police investigations work to untangle the exact modus operandi, the security breach has ignited fierce debate over banking implementation flaws and whether adherence to Reserve Bank of India authentication mandates could have halted the intrusion."
       ],
-      "whyItMatters": "The massive multi-bank heist exposes critical vulnerabilities in digital payment authentication frameworks, demanding tighter enforcement of RBI security mandates.",
+      "whyItMatters": "Exposes vulnerabilities in multi-factor authentication systems across India's institutional banking infrastructure.",
       "sector": "AI & Cloud",
-      "impactScore": 88,
+      "impactScore": 83,
       "source": "The Hindu Science",
       "date": "Thu, 24 Dec 2026",
-      "location": "Pune",
+      "location": "India",
       "url": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
       "image": "https://th-i.thgim.com/public/sci-tech/science/trud6i/article71851280.ece/alternates/LANDSCAPE_1200/rupixen-Q59HmzK38eQ-unsplash.jpg",
       "metrics": [
@@ -60,68 +104,22 @@
           "value": "₹92.54 crore"
         },
         {
-          "label": "Transactions",
-          "value": "1,113"
-        }
-      ]
-    },
-    {
-      "id": "0fbf0be1b08b",
-      "headline": "Agentic AI Platform 'AutoDNA' Performs Complex Physical Lab Experiments",
-      "summary": "Shanghai Jiao Tong University researchers unveil AutoDNA, an agentic AI system capable of independently conducting laboratory procedures.",
-      "paragraphs": [
-        "In a study published in the journal Nature, researchers from Shanghai Jiao Tong University presented findings on an agentic laboratory platform named “AutoDNA”. The artificial intelligence system deploys autonomous agents to perform complex physical experiments traditionally handled by human technicians.",
-        "Unlike standard generative models restricted to text or digital queries, AutoDNA demonstrates the capability to independently plan, execute, observe, document, and interpret physical laboratory procedures. This breakthrough signals a paradigm shift toward automated scientific discovery and reduced experimental overhead."
-      ],
-      "whyItMatters": "Agentic AI systems capable of physical execution promise to drastically accelerate pharmaceutical and materials science research timelines.",
-      "sector": "AI & Cloud",
-      "impactScore": 85,
-      "source": "The Hindu Science",
-      "date": "Sat, 26 Dec 2026",
-      "location": "Shanghai",
-      "url": "https://www.thehindu.com/education/now-agentic-ai-can-perform-complex-lab-research-and-maybe-cheaper-too/article71692756.ece",
-      "image": "https://th-i.thgim.com/public/education/45ocrm/article71692854.ece/alternates/LANDSCAPE_1200/Screenshot%202026-11-12%20133639.png",
-      "metrics": []
-    },
-    {
-      "id": "ca4f631619e6",
-      "headline": "Government Announces 2027 Census Will Document Indian Sign Language",
-      "summary": "India's upcoming 2027 Census will formally document Indian Sign Language as a distinct mother tongue, empowering millions of hearing-impaired citizens.",
-      "paragraphs": [
-        "The Government of India has announced a historic inclusion policy confirming that the 2027 Census will officially document the Indian Sign Language (ISL) as a distinct mother tongue. The landmark decision marks a major policy milestone toward the social integration of individuals with hearing impairments across the country.",
-        "Academic estimates place the total number of ISL users at approximately 60 lakh. However, industry bodies such as the National Association of the Deaf assert that the actual population of deaf users scales closer to 1.8 crore, rivaling the speaker base of major regional languages like Assamese.",
-        "Concurrently, the third edition of the ISL Dictionary has expanded its lexicon to include 10,000 words, encompassing advanced medical and technical terminology, though medical experts emphasize the ongoing need to develop definitive signs for unmapped concepts."
-      ],
-      "whyItMatters": "Recognizing ISL in the national census validates millions of linguistic citizens and drives institutional accessibility in education and healthcare.",
-      "sector": "Biotech",
-      "impactScore": 84,
-      "source": "The Hindu Science",
-      "date": "Thu, 24 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.thehindu.com/sci-tech/science/the-sign-language-heard-at-last-in-india/article71852338.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/science/ithc1q/article71852324.ece/alternates/LANDSCAPE_1200/julia-taubitz-akOQ2o4TDYE-unsplash.jpg",
-      "metrics": [
-        {
-          "label": "ISL Users (NADD)",
-          "value": "1.8 crore"
-        },
-        {
-          "label": "Dictionary Words",
-          "value": "10,000"
+          "label": "Transaction Count",
+          "value": "1,113 transactions"
         }
       ]
     },
     {
       "id": "1003de4bfd84",
-      "headline": "IT Ministry Publishes Consultation Paper Mooting VPN Registration and Interoperability",
-      "summary": "MeitY issues a wide-ranging online safety consultation paper targeting deepfakes, VPN usage, and messaging app interoperability.",
+      "headline": "IT Ministry Releases Sweeping Consultation Paper on Online Safety and VPNs",
+      "summary": "MeitY floats stringent regulations covering VPN registration, messaging interoperability, deepfakes, and robust child safety frameworks.",
       "paragraphs": [
-        "The Ministry of Electronics and Information Technology (MeitY) has released a comprehensive consultation paper addressing persistent digital harms, including child safety, deepfakes, cyberbullying, doxxing, spurious advertising, and antitrust issues surrounding messaging apps. Union Minister Ashwini Vaishnaw emphasized that digital platforms must act with greater velocity against illegal content.",
-        "The proposed interventions introduce rigorous regulatory oversight, including mandatory Virtual Private Network (VPN) registration and potential interoperability mandates for dominant messaging platforms like WhatsApp. The consultation framework seeks extensive public inputs to decentralize grievance redressal and empower state-level authorities."
+        "The Ministry of Electronics and Information Technology (MeitY) published an exhaustive consultation paper addressing deep-seated online harms, children's and women's safety, deepfakes, cyberbullying, doxxing, and click-baiting. Union Minister for Information Technology Ashwini Vaishnaw emphasized that digital platforms must act with greater speed.",
+        "The sweeping regulatory proposals specifically target antitrust issues surrounding messaging apps, mandatory Virtual Private Network (VPN) registrations, over-the-top streaming services, and the unauthorized commercial deployment of automated bots."
       ],
-      "whyItMatters": "Proposed regulations on VPNs and messaging platforms signal tightening compliance frameworks for technology giants operating in India.",
+      "whyItMatters": "Signals a profound tightening of India's regulatory posture toward VPN providers, big tech intermediaries, and encryption standards.",
       "sector": "AI & Cloud",
-      "impactScore": 83,
+      "impactScore": 82,
       "source": "The Hindu",
       "date": "Thu, 24 Dec 2026",
       "location": "New Delhi",
@@ -130,130 +128,16 @@
       "metrics": []
     },
     {
-      "id": "6811a0d8a8f7",
-      "headline": "Andhra Pradesh Launches Red Balloon's Near-Space Tech Projects",
-      "summary": "Chief Minister N Chandrababu Naidu launches ALTIS and VISTA near-space aerostat platforms designed for Earth surveillance and disaster management.",
+      "id": "6f89b8e85538",
+      "headline": "Nagpur Firm Launches NEXIVAULT to Combat Cloud and AI Data Leaks",
+      "summary": "Virtual Galaxy Infotech introduces a data-loss prevention tool equipped with 31 rules to shield Aadhaar, PAN, and UPI data in enterprise workflows.",
       "paragraphs": [
-        "Andhra Pradesh Chief Minister N Chandrababu Naidu launched two advanced near-space technology projects, designated ALTIS and VISTA, developed by Red Balloon Aerospace. The systems are engineered to operate at an altitude of approximately 20 kilometers above the Earth's surface to deliver high-altitude communication and observation services.",
-        "The primary platform, ALTIS, is a large aerostat specifically designed for comprehensive earth surveillance, emergency disaster management operations, and resilient regional communications infrastructure. The deployment highlights the state's growing commitment to fostering commercial aerospace and near-space innovations."
+        "Nagpur-based technology firm Virtual Galaxy Infotech Ltd has launched NEXIVAULT, an advanced data-loss prevention solution engineered to monitor and govern sensitive data flows across endpoints, web browsers, and corporate email channels.",
+        "Designed specifically for modern workplaces adopting cloud infrastructure, remote access, and generative AI tools, NEXIVAULT features 31 built-in detection algorithms covering Aadhaar numbers, Permanent Account Numbers, IFSC codes, UPI IDs, and financial payment card credentials."
       ],
-      "whyItMatters": "Near-space aerostats offer a cost-effective alternative to traditional low-Earth-orbit satellites for regional surveillance and emergency telecommunications.",
-      "sector": "Aerospace",
-      "impactScore": 82,
-      "source": "Business Standard Tech",
-      "date": "Fri, 25 Dec 2026",
-      "location": "Andhra Pradesh",
-      "url": "https://www.business-standard.com/technology/tech-news/andhra-pradesh-cm-launches-red-balloon-s-near-space-tech-projects-126122500350_1.html",
-      "image": "https://bsmedia.business-standard.com/_media/bs/img/article/default/1261225/full-126122500350.jpg",
-      "metrics": [
-        {
-          "label": "Operating Altitude",
-          "value": "~20 km"
-        }
-      ]
-    },
-    {
-      "id": "87eeb208c673",
-      "headline": "WhatsApp Rolls Out Post-Quantum Encryption to Future-Proof Private Chats",
-      "summary": "Meta introduces hybrid post-quantum cryptographic protection to WhatsApp to safeguard private messages against future quantum decryption threats.",
-      "paragraphs": [
-        "Meta-owned messaging platform WhatsApp has commenced the rollout of post-quantum cryptographic encryption to protect private user communications from potential future quantum computing attacks. The security update adds a robust new layer of protection on top of existing end-to-end encryption protocols.",
-        "Designed to neutralize 'harvest now, decrypt later' cyber threats—where malicious actors archive encrypted data streams today to unlock them with advanced hardware years later—the initial phase of hybrid post-quantum protection covers one-on-one individual chats across mobile devices and WhatsApp Web."
-      ],
-      "whyItMatters": "Adopting post-quantum cryptography sets a critical cybersecurity benchmark for consumer communication networks anticipating quantum computing milestones.",
-      "sector": "Quantum",
-      "impactScore": 81,
-      "source": "Livemint Tech",
-      "date": "Sun, 27 Dec 2026",
-      "location": "India",
-      "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/27/600x338/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png",
-      "metrics": []
-    },
-    {
-      "id": "5cff5f00f50c",
-      "headline": "Banks Face Conversational AI Pressure as 57% of Customers Consider Third-Party Agents",
-      "summary": "McKinsey report warns retail banks must integrate conversational AI platforms to prevent independent fintech agents from hijacking customer relationships.",
-      "paragraphs": [
-        "Retail banks are facing an urgent race to transform traditional mobile applications into conversational AI platforms, according to a newly released report by McKinsey. The study warns that 57% of consumers are willing to consider utilizing independent third-party financial AI agents if traditional lenders fail to provide comparable interfaces.",
-        "The technological shift threatens to disintermediate retail banks, as generative AI platforms increasingly take over product discovery, cross-bank comparisons, and financial decision-making, forcing lenders to compete on AI responsiveness rather than branch networks."
-      ],
-      "whyItMatters": "The rise of agentic commerce and AI financial advisors forces traditional banking institutions to overhaul digital interfaces or risk losing direct customer ownership.",
+      "whyItMatters": "Provides Indian enterprises with automated compliance guardrails against generative AI data exfiltration under rigorous privacy laws.",
       "sector": "AI & Cloud",
       "impactScore": 80,
-      "source": "Livemint Tech",
-      "date": "Sat, 26 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/banks-face-race-to-build-ai-powered-interfaces-as-57-of-customers-open-to-third-party-financial-agents-mckinsey-11798278940484.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech1_1734536428801_1734536438047.jpg",
-      "metrics": [
-        {
-          "label": "Open to 3rd-Party AI",
-          "value": "57%"
-        }
-      ]
-    },
-    {
-      "id": "13cf8850d777",
-      "headline": "India's Smartphone Market Forecast to Contract 4% in 2027",
-      "summary": "Counterpoint Research projects a 4% shipment decline in 2027 following a 17% drop, driven by persistent memory chip inflation.",
-      "paragraphs": [
-        "Following a steep 17% market contraction in 2026, India’s smartphone shipments are projected to decline by an additional 4% year-on-year in 2027, according to a forecast released by Counterpoint Research. Persistent memory cost increases and subsequent price hikes early in the year continue to severely strain consumer affordability across entry-level tiers.",
-        "The inflationary pressures are actively restructuring India’s pricing demographics. Devices priced under ₹10,000 are expected to become virtually negligible, while the market share of smartphones under ₹20,000 will be cut in half, dropping from 62% in 2025 to 31% in 2027. Consequently, the ₹20,000–₹30,000 band will emerge as the new mass-market segment."
-      ],
-      "whyItMatters": "Global semiconductor memory crunches are directly reshaping domestic consumer electronics purchasing power and forcing manufacturers up the value chain.",
-      "sector": "Semiconduct",
-      "impactScore": 79,
-      "source": "The Hindu",
-      "date": "Thu, 24 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/technology/indias-smartphone-market-forecast-to-decline-4-in-2027/article71852160.ece",
-      "image": "https://th-i.thgim.com/public/incoming/t2cdsg/article71852163.ece/alternates/LANDSCAPE_1200/2026-01-12T064210Z_5901846_RC2JOGAV1ZKS_RTRMADP_3_COUNTERPOINT-SMARTPHONE.JPG",
-      "metrics": [
-        {
-          "label": "2027 Forecast Decline",
-          "value": "4%"
-        },
-        {
-          "label": "2026 Shipment Decline",
-          "value": "17%"
-        }
-      ]
-    },
-    {
-      "id": "68fb6ef97475",
-      "headline": "PhonePe Posts First Net Profit of ₹201.2 Crore in H1 FY27",
-      "summary": "Digital payments titan PhonePe records its maiden H1 FY27 net profit driven by robust merchant payments and lending expansion.",
-      "paragraphs": [
-        "Fintech major PhonePe has posted its first-ever net profit of ₹201.2 crore for the first half of fiscal year 2027 (H1 FY27). The milestone reflects strong financial maturation driven by expanding merchant payment volumes and aggressive scaling of its digital lending portfolio.",
-        "The profitable half-year performance strengthens the company's financial fundamentals ahead of its widely anticipated public market listing and initial public offering (IPO)."
-      ],
-      "whyItMatters": "Reaching profitability in digital payments demonstrates the economic viability of India's UPI ecosystem for scaled fintech operators.",
-      "sector": "AI & Cloud",
-      "impactScore": 77,
-      "source": "YourStory",
-      "date": "Fri, 25 Dec 2026",
-      "location": "Bengaluru",
-      "url": "https://yourstory.com/2026/12/phonepe-first-profit-merchant-payments-lending",
-      "image": "https://images.yourstory.com/cs/2/6db16ae008d911e9bb473d9d98ed1e05/UntitledDesign64-1798178545645.jpg",
-      "metrics": [
-        {
-          "label": "H1 FY27 Net Profit",
-          "value": "₹201.2 crore"
-        }
-      ]
-    },
-    {
-      "id": "6f89b8e85538",
-      "headline": "Nagpur Tech Firm Launches NEXIVAULT for Enterprise Data Loss Prevention",
-      "summary": "Virtual Galaxy Infotech introduces NEXIVAULT to monitor cloud endpoints and mask sensitive data inputs in generative AI tools.",
-      "paragraphs": [
-        "Nagpur-based technology firm Virtual Galaxy Infotech Ltd has launched NEXIVAULT, an advanced data-loss prevention solution designed to track and control how sensitive corporate information moves across endpoints, browsers, and email channels. Rolled out in December 2026, the product expands the company's cybersecurity portfolio alongside its threat-monitoring platform, Cyber Sentinel.",
-        "Engineered for modern workplaces adopting cloud tools, remote access, and artificial intelligence, NEXIVAULT incorporates 31 built-in detection rules covering Aadhaar numbers, Permanent Account Numbers (PAN), IFSC codes, UPI IDs, and payment card details. It also features masking controls for confidential inputs typed into generative AI prompts and aligns workflows with India's 72-hour breach-notification timeline."
-      ],
-      "whyItMatters": "Enterprise-grade data loss prevention tools are increasingly critical for Indian firms complying with strict data localization and privacy mandates.",
-      "sector": "AI & Cloud",
-      "impactScore": 76,
       "source": "Livemint Tech",
       "date": "Sat, 26 Dec 2026",
       "location": "Nagpur",
@@ -262,103 +146,66 @@
       "metrics": [
         {
           "label": "Built-in Rules",
-          "value": "31"
+          "value": "31 rules"
         }
       ]
     },
     {
-      "id": "585b412528a1",
-      "headline": "Zoological Survey of India Identifies New Indo-Burmese Pangolin Species",
-      "summary": "Genetic analyses reveal the Indo-Burmese pangolin as a distinct phylogenetic species that diverged from Chinese variants 3.4 million years ago.",
+      "id": "87eeb208c673",
+      "headline": "WhatsApp Rolls Out Hybrid Post-Quantum Encryption to Secure Chats",
+      "summary": "Meta integrates quantum-resistant cryptographic layers into individual chats to protect private messaging against future decryption threats.",
       "paragraphs": [
-        "Scientists from the Zoological Survey of India (ZSI) have formally identified a new species of pangolin, designated *Manis indoburmanica* or the Indo-Burmese pangolin. The classification was confirmed through rigorous genetic analyses published in the international peer-reviewed journal Mammalian Biology.",
-        "The research indicates that the new species diverged from the Chinese pangolin (*Manis pentadactyla*) approximately 3.4 million years ago. This evolutionary split was likely driven by dramatic geoclimatic shifts across the Indo-Burma region, a globally recognized biodiversity hotspot."
+        "WhatsApp has initiated the rollout of post-quantum encryption across its messaging platform, augmenting its existing end-to-end encryption architecture with a sophisticated new protective layer.",
+        "Announced via a Meta engineering update, the initiative is designed to prevent malicious actors from harvesting encrypted network traffic today and subsequently decrypting the data years later using advanced quantum computers."
       ],
-      "whyItMatters": "Genomic identification of endemic species strengthens conservation frameworks across South and Southeast Asian biodiversity hotspots.",
-      "sector": "Biotech",
-      "impactScore": 75,
-      "source": "The Hindu Science",
-      "date": "Wed, 23 Dec 2026",
-      "location": "Kolkata",
-      "url": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
-      "image": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg",
-      "metrics": [
-        {
-          "label": "Divergence Time",
-          "value": "3.4 million years"
-        }
-      ]
-    },
-    {
-      "id": "f793baa96b0d",
-      "headline": "Envoura Commissions Industrial-Scale Polyester Textile Recycling Facility in Gujarat",
-      "summary": "Envoura operationalizes a Gujarat-based recycling plant capable of processing 25 tonnes of polyester textile waste daily.",
-      "paragraphs": [
-        "Envoura has commissioned an advanced, industrial-scale polyester textile-waste recycling facility in Gujarat capable of processing up to 25 tonnes of material daily. The initiative represents a significant step forward in industrial material recovery and sustainable manufacturing practices within India.",
-        "Building upon this operational milestone, the company aims to scale its portfolio of industrial ventures focused on circular-economy material recovery, addressing the massive ecological footprint generated by textile waste."
-      ],
-      "whyItMatters": "Scaling industrial textile recycling infrastructure is vital for mitigating environmental waste and advancing India's circular economy targets.",
-      "sector": "Energy",
-      "impactScore": 74,
-      "source": "YourStory",
-      "date": "Thu, 24 Dec 2026",
-      "location": "Gujarat",
-      "url": "https://yourstory.com/2026/12/how-envoura-is-building-a-recycling-business-beyond-textiles",
-      "image": "https://images.yourstory.com/cs/2/81f42290-b0f5-11ed-aa4d-75d0d1d6c429/1798113144090.jpeg",
-      "metrics": [
-        {
-          "label": "Daily Capacity",
-          "value": "25 tonnes"
-        }
-      ]
-    },
-    {
-      "id": "d94e3d9c3e7e",
-      "headline": "Nothing Announces Phone 4c Launch in India Targeting Sub-₹25K Segment",
-      "summary": "London-based tech brand Nothing expands its smartphone lineup with the upcoming December 28 launch of the Phone 4c.",
-      "paragraphs": [
-        "London-based technology brand Nothing has scheduled the India launch of its Phone 4c on December 28. Priced under ₹25,000, the new mid-segment offering expands the brand's Series 4 portfolio, which includes the Phone 4, 4a, 4a Pro, and 4b.",
-        "Co-founder Akis Evangelidis noted that rising component expenses—with memory costs surging nearly 6x and pushing device prices up 2x—compelled the brand to focus exclusively on mid-tier offerings through 2026, bypassing flagship releases to preserve consumer accessibility in India's price-sensitive market."
-      ],
-      "whyItMatters": "Severe memory chip inflation is forcing hardware manufacturers to recalibrate product roadmaps toward high-value mid-range segments in developing markets.",
-      "sector": "Semiconduct",
-      "impactScore": 73,
-      "source": "The Hindu",
-      "date": "Thu, 24 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-to-launch-phone-4c-for-under-25k-buyers-in-india-on-dec-28/article71852139.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/technology/gadgets/ijvjy3/article71852140.ece/alternates/LANDSCAPE_1200/HaSXfWpasAA6Hc_.jpeg",
+      "whyItMatters": "Future-proofs consumer messaging at scale against next-generation quantum computing decryption capabilities.",
+      "sector": "Quantum",
+      "impactScore": 79,
+      "source": "Livemint Tech",
+      "date": "Sun, 27 Dec 2026",
+      "location": "India",
+      "url": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/27/600x338/WhatsApp_Quantum_Safe_Messaging_1798377470432_0GLA_1798377470630_MYek_e1571960-5ad9-45aa-ac35-2d31e16ef64c_bUTn.png",
       "metrics": []
     },
     {
-      "id": "a5c1f1933277",
-      "headline": "Scientists Discover Ancient Turtle Fossil Species 'Gokakelys eos' in Karnataka",
-      "summary": "Paleontologists uncover a new ancient turtle species dating back 66 million years during geological field surveys in Belagavi district.",
+      "id": "ca4f631619e6",
+      "headline": "Government Announces 2027 Census Will Officially Document Indian Sign Language",
+      "summary": "Inclusion of ISL as a distinct mother tongue marks a historic milestone for an estimated 60 lakh to 1.8 crore deaf users nationwide.",
       "paragraphs": [
-        "An international team of researchers led by Jeffrey A. Wilson Mantilla of the University of Michigan Museum of Paleontology has discovered the fossil of a previously unknown ancient turtle species in Gokak, Karnataka. Named *Gokakelys eos*—or the Gokak Dawn Turtle—the discovery was detailed in the Journal of Vertebrate Paleontology.",
-        "Described by researchers as a lucky accident originating from a field survey at Upparhatti near Gokak, the fossilized remains provide vital insights into fauna that survived the extraordinary geological upheaval and mass extinction events approximately 66 million years ago."
+        "The Government of India has formally announced that the upcoming 2027 Census will document Indian Sign Language (ISL) as an independent mother tongue, marking a monumental policy step toward the societal inclusion of hearing-impaired citizens.",
+        "While academic estimates place the total number of active ISL users at approximately 60 lakh, the National Association of the Deaf asserts that the user base scales closer to 1.8 crore individuals across the country."
       ],
-      "whyItMatters": "Paleontological discoveries in peninsular India enrich our understanding of Cretaceous-Paleogene boundary survival and ancient continental ecosystems.",
-      "sector": "Biotech",
-      "impactScore": 72,
+      "whyItMatters": "Institutionalizes accessibility metrics and formalizes linguistic recognition for millions of hearing-impaired citizens.",
+      "sector": "AI & Cloud",
+      "impactScore": 77,
       "source": "The Hindu Science",
-      "date": "Wed, 23 Dec 2026",
-      "location": "Belagavi",
-      "url": "https://www.thehindu.com/news/national/karnataka/ancient-turtle-species-discovered-in-gokak-in-belagavi-in-lucky-accident/article71847841.ece",
-      "image": "https://th-i.thgim.com/public/incoming/y9lyrb/article71847938.ece/alternates/LANDSCAPE_1200/Turtle-fossil-fG24GU6B2K.3.jpg.jpg",
-      "metrics": []
+      "date": "Thu, 24 Dec 2026",
+      "location": "India",
+      "url": "https://www.thehindu.com/sci-tech/science/the-sign-language-heard-at-last-in-india/article71852338.ece",
+      "image": "https://th-i.thgim.com/public/sci-tech/science/ithc1q/article71852324.ece/alternates/LANDSCAPE_1200/julia-taubitz-akOQ2o4TDYE-unsplash.jpg",
+      "metrics": [
+        {
+          "label": "Academic User Estimate",
+          "value": "60 lakh"
+        },
+        {
+          "label": "NAD User Estimate",
+          "value": "1.8 crore"
+        }
+      ]
     },
     {
       "id": "2be631303b20",
-      "headline": "DNA Data Deficit Leaves Three-Quarters of Indian Earthworm Species Unmapped",
-      "summary": "Scientific Reports study reveals DNA sequences are public for fewer than a third of India's 497 documented earthworm species.",
+      "headline": "DNA Mapping Gap Leaves Three-Quarters of Indian Earthworm Species Unmapped",
+      "summary": "Scientific Reports study reveals genetic sequences are missing for over two-thirds of India's 497 documented earthworm species.",
       "paragraphs": [
-        "India accounts for 8.4% of global earthworm diversity with 497 known species, nearly three-quarters of which are endemic to the country. However, a recent study published in Scientific Reports reveals that public DNA sequence data is available for fewer than a third of these vital soil organisms.",
-        "Mapping earthworm biodiversity is crucial for agricultural science; understanding regional species distribution helps experts formulate tillage and crop residue management practices that alleviate soil water scarcity and nutrient deficiencies."
+        "India accounts for 8.4% of global earthworm diversity with 497 known species, nearly three-quarters of which are endemic to the country. However, a comprehensive study published in Scientific Reports indicates that public DNA sequence data is unavailable for more than two-thirds of these vital organisms.",
+        "Because earthworms maintain soil fertility and water retention by burrowing channels for roots and nutrients, bridging this genetic data gap is considered essential for optimizing agricultural tillage and managing residue."
       ],
-      "whyItMatters": "Genomic mapping of indigenous soil fauna is essential for optimizing regenerative agriculture and enhancing food security in agrarian economies.",
+      "whyItMatters": "Highlights critical biodiversity data gaps affecting precision agriculture, soil management, and climate resilience in farming.",
       "sector": "Biotech",
-      "impactScore": 71,
+      "impactScore": 75,
       "source": "The Hindu Science",
       "date": "Thu, 24 Dec 2026",
       "location": "India",
@@ -367,13 +214,181 @@
       "metrics": [
         {
           "label": "Known Species",
-          "value": "497"
+          "value": "497 species"
         },
         {
           "label": "Global Share",
           "value": "8.4%"
         }
       ]
+    },
+    {
+      "id": "a5c1f1933277",
+      "headline": "Researchers Discover Fossil of Ancient 'Gokakelys eos' Turtle in Karnataka",
+      "summary": "Paleontologists unearth a previously unknown turtle species in Belagavi that survived the extreme geological upheavals of 66 million years ago.",
+      "paragraphs": [
+        "An international team of researchers led by Jeffrey A. Wilson Mantilla of the University of Michigan Museum of Paleontology has discovered a previously unknown fossilized turtle species in Gokak, Karnataka.",
+        "Published in the Journal of Vertebrate Paleontology, the species has been named 'Gokakelys eos' or the Gokak Dawn Turtle. Researchers described the find as a lucky accident that emerged from a field site containing stacked, intact turtle shells."
+      ],
+      "whyItMatters": "Enriches the global paleontological record on vertebrate survival through Cretaceous-Paleogene extinction events.",
+      "sector": "Biotech",
+      "impactScore": 72,
+      "source": "The Hindu Science",
+      "date": "Wed, 23 Dec 2026",
+      "location": "Belagavi",
+      "url": "https://www.thehindu.com/news/national/karnataka/ancient-turtle-species-discovered-in-gokak-in-belagavi-in-lucky-accident/article71847841.ece",
+      "image": "https://th-i.thgim.com/public/incoming/y9lyrb/article71847938.ece/alternates/LANDSCAPE_1200/Turtle-fossil-fG24GU6B2K.3.jpg.jpg",
+      "metrics": [
+        {
+          "label": "Publication Date",
+          "value": "November 3"
+        }
+      ]
+    },
+    {
+      "id": "585b412528a1",
+      "headline": "Zoological Survey of India Identifies New Indo-Burmese Pangolin Species",
+      "summary": "Genetic analysis reveals Manis indoburmanica diverged from Chinese pangolins 3.4 million years ago amid regional geoclimatic shifts.",
+      "paragraphs": [
+        "Scientists at the Zoological Survey of India (ZSI) have formally identified a novel species of pangolin, designated as the Indo-Burmese pangolin (Manis indoburmanica), through rigorous genetic analysis.",
+        "Published in the international peer-reviewed journal Mammalian Biology, the study confirms that the new species diverged from the Chinese pangolin approximately 3.4 million years ago due to geoclimatic shifts in the biodiversity hotspot."
+      ],
+      "whyItMatters": "Expands biodiversity taxonomies and strengthens conservation frameworks for endangered fauna in South Asia.",
+      "sector": "Biotech",
+      "impactScore": 70,
+      "source": "The Hindu Science",
+      "date": "Wed, 23 Dec 2026",
+      "location": "India",
+      "url": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
+      "image": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg",
+      "metrics": [
+        {
+          "label": "Divergence Timeline",
+          "value": "~3.4 million years"
+        }
+      ]
+    },
+    {
+      "id": "d94e3d9c3e7e",
+      "headline": "Nothing Announces Phone 4c Launch in India to Target Sub-₹25K Segment",
+      "summary": "London-based tech brand expands its mid-tier portfolio on December 28 amid surging global memory chip costs.",
+      "paragraphs": [
+        "Nothing has confirmed the upcoming launch of its Phone 4c in India on December 28. The device is designed to capture market demand in the mid-segment category amid intense economic headwinds.",
+        "Co-founder Akis Evangelidis noted that soaring component expenses—with memory costs scaling up close to sixfold—forced the brand to pivot heavily toward affordable mid-tier additions rather than flagships."
+      ],
+      "whyItMatters": "Reflects how global semiconductor memory shortages are restructuring product roadmaps for consumer electronics brands in India.",
+      "sector": "Semiconduct",
+      "impactScore": 68,
+      "source": "The Hindu",
+      "date": "Thu, 24 Dec 2026",
+      "location": "India",
+      "url": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-to-launch-phone-4c-for-under-25k-buyers-in-india-on-dec-28/article71852139.ece",
+      "image": "https://th-i.thgim.com/public/sci-tech/technology/gadgets/ijvjy3/article71852140.ece/alternates/LANDSCAPE_1200/HaSXfWpasAA6Hc_.jpeg",
+      "metrics": [
+        {
+          "label": "Memory Cost Increase",
+          "value": "6x"
+        }
+      ]
+    },
+    {
+      "id": "5813808f50ee",
+      "headline": "Vivo Debuts V80 FE in India Featuring 7,000mAh Battery and ZEISS Optics",
+      "summary": "New mid-range smartphone arrives with a 120Hz AMOLED display and aggressive pricing starting at ₹52,999.",
+      "paragraphs": [
+        "Vivo has officially launched its V80 FE smartphone in the Indian market, carrying an entry price tag of ₹52,999. The device packs a massive 7,000mAh battery paired with 90W fast-charging capabilities.",
+        "Built with a 120Hz AMOLED display and three 50-megapixel ZEISS camera sensors, the smartphone is available through major retail channels and e-commerce platforms across the country."
+      ],
+      "whyItMatters": "Demonstrates shifting hardware priorities toward high-capacity battery integration in upper-mid-range Indian mobile segments.",
+      "sector": "Semiconduct",
+      "impactScore": 65,
+      "source": "Livemint Tech",
+      "date": "Sat, 26 Dec 2026",
+      "location": "India",
+      "url": "https://www.livemint.com/technology/vivo-v80-fe-price-specifications-from-7-000mah-battery-to-zeiss-cameras-all-specs-you-should-know-11798290047916.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/26/600x338/vivo_v80_fe_1798291264930_VZ5p_1798291265258_AwFz_41cc9a14-3c31-41b5-a120-99a8c8350c2c_CZhA.jpg",
+      "metrics": [
+        {
+          "label": "Base Price",
+          "value": "₹52,999"
+        },
+        {
+          "label": "Battery Capacity",
+          "value": "7,000mAh"
+        }
+      ]
+    },
+    {
+      "id": "13cf8850d777",
+      "headline": "Counterpoint Forecasts 4% Contraction in India Smartphone Shipments for 2027",
+      "summary": "Persistent memory cost inflation and price hikes will compress entry-level sales and elevate the ₹20,000–₹30,000 price band.",
+      "paragraphs": [
+        "Following a steep 17% decline in 2026, Counterpoint Research projects that India's smartphone shipments will contract by an additional 4% year-on-year in 2027 due to persistent memory cost increases.",
+        "The ongoing financial strain is triggering a structural realignment, where sub-₹10,000 devices become virtually negligible and the ₹20,000–₹30,000 bracket emerges as the primary mass-market segment."
+      ],
+      "whyItMatters": "Outlines structural affordability shifts driven by prolonged semiconductor memory pricing pressures in emerging markets.",
+      "sector": "Semiconduct",
+      "impactScore": 62,
+      "source": "The Hindu",
+      "date": "Thu, 24 Dec 2026",
+      "location": "India",
+      "url": "https://www.thehindu.com/sci-tech/technology/indias-smartphone-market-forecast-to-decline-4-in-2027/article71852160.ece",
+      "image": "https://th-i.thgim.com/public/incoming/t2cdsg/article71852163.ece/alternates/LANDSCAPE_1200/2026-01-12T064210Z_5901846_RC2JOGAV1ZKS_RTRMADP_3_COUNTERPOINT-SMARTPHONE.JPG",
+      "metrics": [
+        {
+          "label": "2027 Shipment Forecast",
+          "value": "-4% YoY"
+        },
+        {
+          "label": "2026 Shipment Decline",
+          "value": "-17%"
+        }
+      ]
+    },
+    {
+      "id": "b656947b4908",
+      "headline": "Vijay Sales Announces Up to 10% Discounts on Premium Apple iPhones",
+      "summary": "Major electronics retailer cuts prices on iPhone 18 Pro models alongside no-cost EMI incentives.",
+      "paragraphs": [
+        "Vijay Sales has rolled out significant retail discounts reaching up to 10% on select Apple iPhone 18 Pro and Pro Max configurations, with entry pricing listed at ₹1,53,390.",
+        "Customers can leverage additional bank offers and zero-cost EMI financing options across high-storage variants to ease consumer acquisition costs."
+      ],
+      "whyItMatters": "Highlights retail discounting strategies for flagship devices in India's evolving luxury mobile market.",
+      "sector": "Semiconduct",
+      "impactScore": 60,
+      "source": "Livemint Tech",
+      "date": "Sun, 27 Dec 2026",
+      "location": "India",
+      "url": "https://www.livemint.com/technology/discounts-on-apple-products-vijay-sales-offers-for-premium-iphones-and-macbooks-check-no-cost-emi-options-and-more-11798356644328.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/27/600x338/iphone20__1798357029877_5wH3_1798357030132_0Fwp_32f998f0-7588-4497-8073-f1bc4d2bbc83_2gPR.png",
+      "metrics": [
+        {
+          "label": "Starting Promo Price",
+          "value": "₹1,53,390"
+        },
+        {
+          "label": "Discount Rate",
+          "value": "Up to 10%"
+        }
+      ]
+    },
+    {
+      "id": "eae87ccd6f1e",
+      "headline": "Dutch Court Bans Sales of Meta Camera Glasses Over Privacy Violations",
+      "summary": "Amsterdam District Court rules that recording features pose structural privacy risks and prohibits training AI models on local footage.",
+      "paragraphs": [
+        "The Amsterdam District Court has ordered Meta to halt sales of its camera-equipped smart glasses in the Netherlands, citing serious risks of secret public filming and structural privacy infringements.",
+        "The ruling explicitly restricts Meta from utilizing audio-visual recordings of Dutch residents to train its underlying artificial intelligence models."
+      ],
+      "whyItMatters": "Sets a stringent European legal precedent for consumer hardware privacy compliance and generative AI training data limits.",
+      "sector": "AI & Cloud",
+      "impactScore": 58,
+      "source": "Livemint Tech",
+      "date": "Sat, 26 Dec 2026",
+      "location": "Netherlands",
+      "url": "https://www.livemint.com/technology/metas-259-25-768-smart-glasses-banned-in-the-netherlands-why-has-a-court-called-them-a-privacy-risk-11798299117746.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/26/600x338/Dutch_bans_meta_smart_glasses_1798304850927_GeQr_1798304851147_QNIB_5c73b4cb-9b5a-4c81-8902-8144db6a783a_J6Vs.png",
+      "metrics": []
     }
   ]
 }
