@@ -1,53 +1,96 @@
 {
   "meta": {
     "editionLabel": "Vol. IV · 30 Dec",
-    "updatedLabel": "Wed, 30 Dec 2026 · 05:58 AM IST",
-    "updatedAt": "2026-12-30T00:28:43.228844+00:00",
+    "updatedLabel": "Wed, 30 Dec 2026 · 06:02 PM IST",
+    "updatedAt": "2026-12-30T12:32:47.344818+00:00",
     "model": "gemini-3.5-flash-lite",
     "total": 16,
-    "withImages": 16
+    "withImages": 14
   },
   "stories": [
     {
-      "id": "408b0b3f2d9f",
-      "headline": "RBI-Regulated Entities Face Doubling of Cyber Incidents with ₹419 Crore Loss",
-      "summary": "Financial cybersecurity breaches escalate sharply across India as digital banking adoption deepens.",
+      "id": "b0ecb5a6c578",
+      "headline": "ISRO Charts Ambitious Course with 14 Planned Space Launches in 2027",
+      "summary": "Union Minister Jitendra Singh assures Parliament of ISRO's uncompromised national mission focus as India's space economy scales toward $45 billion.",
       "paragraphs": [
-        "Cybersecurity incidents reported by Reserve Bank of India-regulated entities doubled to 384 in 2026, while associated financial losses surged fivefold to ₹419 crore compared to the previous year, the Rajya Sabha was informed on Tuesday. Minister of State for Finance Pankaj Chaudhary attributed the dramatic escalation to evolving cyber threats coinciding with rapid digital technology adoption.",
-        "Historical data highlights a steep upward trajectory in institutional cyber risk. Entities reported 91 incidents involving ₹16.33 crore in losses during 2023, which climbed to 125 incidents and ₹124.08 crore in 2024 before compounding further through 2025 and 2026.",
-        "Industry experts note that this rapid expansion in attack frequency and severity underscores urgent requirements for hardened digital infrastructure, real-time threat detection, and tighter regulatory supervision across India's financial sector."
+        "The Indian Space Research Organisation (ISRO) is slated to execute 14 launches in 2027, maintaining a robust cadence for national missions amidst growing private sector participation. Union Minister Jitendra Singh informed the Lok Sabha on Wednesday that the agency remains fully positioned to direct its primary energy toward sovereign scientific objectives.",
+        "Addressing concerns regarding potential strains from commercial openings, the Minister highlighted that India's burgeoning space economy has reached approximately $9 billion with zero operational disruptions. Efficiency and revenue generation metrics continue on an upward trajectory, underpinned by a dramatic historical shift wherein over 90%—specifically 399 out of 434 total foreign satellites launched since ISRO's inception—have been deployed post-2014.",
+        "With ongoing commercial expansion, government projections anticipate the national space economy scaling up to $45 billion within the coming decade. This institutional resilience underscores India's dual-track approach of fostering commercial enterprise while safeguarding core public-sector aerospace capabilities."
       ],
-      "whyItMatters": "Surging financial cyber losses threaten systemic stability in India's rapidly digitizing economy, demanding immediate enforcement of robust security architectures.",
-      "sector": "AI & Cloud",
-      "impactScore": 96,
-      "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
+      "whyItMatters": "Demonstrates India's capacity to aggressively scale both commercial and sovereign space operations without compromising state-backed scientific programs.",
+      "sector": "Aerospace",
+      "impactScore": 97,
+      "source": "The Hindu Science",
+      "date": "Wed, 30 Dec 2026",
       "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/cybersecurity-incidents-in-2026-double-to-384-financial-entities-suffer-rs-419-cr-loss-11798554654352.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech3_1734536499109_1734536513984.jpg",
+      "url": "https://www.thehindu.com/news/national/isro-plans-14-launches-in-2027-minister-jitendra-singh/article71872358.ece",
+      "image": "https://th-i.thgim.com/public/incoming/bdr3fm/article71872360.ece/alternates/LANDSCAPE_1200/20261230127L.jpg",
       "metrics": [
         {
-          "label": "2026 Incidents",
-          "value": "384"
+          "label": "2027 Launches",
+          "value": "14"
         },
         {
-          "label": "Financial Losses",
-          "value": "₹419 crore"
+          "label": "Current Space Economy",
+          "value": "$9 billion"
         }
       ]
     },
     {
-      "id": "1201e7a744a3",
-      "headline": "RBI Sets 2029 Post-Quantum Cryptography Deadline for Financial Sector",
-      "summary": "Central bank expert committee mandates cryptographic upgrades to fortify digital payments against quantum threats.",
+      "id": "796b330f802f",
+      "headline": "Jio Financial Services Confirms Vendor Cyber Breach at Payments Bank Unit",
+      "summary": "Jio Payments Bank neutralizes a vendor-side security compromise within 32 minutes as Indian financial institutions confront surging digital infrastructure threats.",
       "paragraphs": [
-        "The Reserve Bank of India (RBI) released the report of its expert committee on the Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE), formally instructing commercial banks to adopt post-quantum cryptography by 2029 to guard against future quantum computing attacks.",
-        "Operating in parallel, India’s Controller of Certifying Authorities (CCA) issued an interim safety directive requiring all newly issued electronic signature certificates to utilize significantly longer cryptographic keys.",
-        "Both regulatory interventions target the mathematical foundations of digital encryption and digital signatures, establishing early defensive frameworks for India's financial infrastructure."
+        "Jio Financial Services disclosed on Wednesday that a cyber incident was identified on December 19 within a vendor system utilized by its subsidiary, Jio Payments Bank. The affected system was successfully isolated and shut down within 32 minutes of detection.",
+        "Following the containment, the firm initiated comprehensive corrective measures including a forensic investigation, root cause analysis, and remediation protocols. While executives emphasized that the breach carried no material impact, the episode highlights persistent vulnerabilities across shared digital architectures in India's financial sector.",
+        "The incident adds to an escalating tally of cybersecurity challenges facing regulated Indian lenders, intensifying regulatory scrutiny on vendor risk management and third-party software dependencies."
       ],
-      "whyItMatters": "Proactive cryptographic migration protects India's digital economy from catastrophic decryption risks posed by advancing quantum computers.",
+      "whyItMatters": "Exposes critical vulnerabilities in third-party vendor supply chains powering India's rapid digital financial infrastructure.",
+      "sector": "AI & Cloud",
+      "impactScore": 89,
+      "source": "The Hindu",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Mumbai",
+      "url": "https://www.thehindu.com/sci-tech/technology/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871925.ece",
+      "image": "https://th-i.thgim.com/public/incoming/81jy54/article71871934.ece/alternates/LANDSCAPE_1200/Jio-IPO-roadshoG11GKAG1C.4.jpg.jpg",
+      "metrics": [
+        {
+          "label": "Containment Time",
+          "value": "32 minutes"
+        }
+      ]
+    },
+    {
+      "id": "83de652fa5bc",
+      "headline": "MeitY Restricts Sensitive Data Uploads to Unapproved AI, Authorizes IndiaAI Models",
+      "summary": "Government departments gain secure local deployment rights for IndiaAI Mission models while facing strict prohibitions against using external platforms.",
+      "paragraphs": [
+        "The Ministry of Electronics and Information Technology (MeitY) announced in the Lok Sabha on Wednesday that government departments are authorized to deploy indigenous artificial intelligence models developed under the IndiaAI Mission. These tools are cleared for official drafting, summarisation, and translation tasks.",
+        "To ensure stringent data sovereignty, administrative bodies are directed to download open-weight models directly from the AIKosh platform and host them on government-owned infrastructure. The policy explicitly bars the uploading of sensitive official information to unapproved, third-party AI platforms.",
+        "This directive establishes a secure internal framework for public sector digital transformation, insulating critical state documentation from external cloud surveillance risks."
+      ],
+      "whyItMatters": "Secures national governance data by mandating sovereign domestic AI infrastructure for all official administrative tasks.",
+      "sector": "AI & Cloud",
+      "impactScore": 86,
+      "source": "Livemint Tech",
+      "date": "Wed, 30 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity-11798623855278.html",
+      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech3_1734536499109_1734536513984.jpg",
+      "metrics": []
+    },
+    {
+      "id": "1201e7a744a3",
+      "headline": "RBI Panel Sets 2029 Post-Quantum Cryptography Deadline to Protect Banking",
+      "summary": "Financial regulators mandate quantum-secure cryptographic transitions while tightening electronic signature key lengths to counter future computational threats.",
+      "paragraphs": [
+        "The Reserve Bank of India (RBI) released the expert committee report on the Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE), formally instructing commercial banks to adopt post-quantum cryptography by 2029. The directive aims to preempt systemic decryption risks posed by future quantum computers.",
+        "Running parallel to the RBI roadmap, India’s Controller of Certifying Authorities (CCA) ordered all newly issued electronic signature certificates to utilize significantly longer cryptographic keys as an immediate interim safety measure.",
+        "Both regulatory interventions target the fundamental mathematical frameworks securing digital transactions, ensuring that national financial networks remain resilient against advanced cryptographic attacks."
+      ],
+      "whyItMatters": "Prepares India's financial sector against existential cryptographic threats posed by emerging quantum computing capabilities.",
       "sector": "Quantum",
-      "impactScore": 91,
+      "impactScore": 85,
       "source": "The Hindu Science",
       "date": "Mon, 28 Dec 2026",
       "location": "Mumbai",
@@ -55,190 +98,181 @@
       "image": "https://th-i.thgim.com/public/news/lexi8x/article71824260.ece/alternates/LANDSCAPE_1200/iStock-2273647770.jpg",
       "metrics": [
         {
-          "label": "Deadline Year",
+          "label": "Migration Deadline",
           "value": "2029"
         }
       ]
     },
     {
-      "id": "0b6de51a4aad",
-      "headline": "Google Reports Cloud Security Intrusion and Gemini AI Code Theft",
-      "summary": "An unauthorized breach compromised testing environments and copied code from two Gemini artificial intelligence models.",
+      "id": "c38970cddf51",
+      "headline": "India Clears Starlink, Jio, and OneWeb for Satellite Broadband Operations",
+      "summary": "DoT grants unified satellite communication licences to major broadband contenders as commercial market entry awaits spectrum assignments.",
       "paragraphs": [
-        "Google revealed that an attacker broke into a cloud testing environment on December 24 and 25, 2026, obtaining copies of code from versions of two widely available artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon. The intrusion was executed by exploiting a vulnerability involving an employee credential.",
-        "In a public blog post, the company stated that operations are running normally and emphasized there were no indications of unauthorized access to customer, user, or training data, nor any breach of unreleased models.",
-        "The incident highlights growing security vulnerabilities in premier AI development environments as threat actors increasingly target proprietary foundation model codebases."
+        "The Indian government has issued Unified Licences with satellite authorizations to Elon Musk's Starlink, Reliance Jio, and Eutelsat-backed OneWeb. The regulatory clearance removes a major barrier for high-speed satellite internet delivery across the subcontinent.",
+        "Despite securing authorization from the Department of Telecommunications (DoT), the commercial launch timeline remains contingent on formal spectrum allocations and compliance with strict security and technical mandates imposed by authorities.",
+        "The impending entry of these satellite constellations is expected to reshape digital connectivity in remote and underserved regions of India."
       ],
-      "whyItMatters": "Breaches at leading AI labs underline critical supply chain and intellectual property vulnerabilities in foundational model development.",
-      "sector": "AI & Cloud",
-      "impactScore": 89,
-      "source": "The Hindu",
-      "date": "Wed, 30 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
-      "image": "https://th-i.thgim.com/public/incoming/l6073s/article71870447.ece/alternates/LANDSCAPE_1200/2025-11-13T120118Z_1467325632_RC2LU7ACSYAB_RTRMADP_3_GOOGLE-AI-HASSABIS.JPG",
-      "metrics": [
-        {
-          "label": "Intrusion Dates",
-          "value": "December 24 and 25"
-        }
-      ]
-    },
-    {
-      "id": "df7b6dee170e",
-      "headline": "Divergence Deepens Between India's Space Economy and Public Program",
-      "summary": "Experts analyze structural tensions as private enterprise expansion contrasts with institutional struggles at ISRO.",
-      "paragraphs": [
-        "Developments throughout 2026 underscored an acute structural divergence within India's aerospace sector: while the national space economy expanded via commercial initiatives, the public institution responsible for foundational capabilities, the Indian Space Research Organisation (ISRO), faced continuous hurdles in fulfilling its core commitments.",
-        "Historically deployed as an instrument for scientific and socioeconomic advancement, the Indian space program's recent trajectory highlights an urgent need to differentiate commercial space economy growth from sovereign scientific advancement.",
-        "The policy mismatch highlights pressing challenges for policymakers aiming to scale private enterprise without compromising core institutional space infrastructure."
-      ],
-      "whyItMatters": "Balancing commercial space ventures with public institutional capabilities is vital for maintaining India's long-term strategic autonomy in orbit.",
+      "whyItMatters": "Positions India as a major battleground for global low-earth-orbit satellite broadband providers seeking vast rural subscriber bases.",
       "sector": "Aerospace",
-      "impactScore": 88,
-      "source": "The Hindu Science",
-      "date": "Tue, 29 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/science/in-2026-india-space-economy-out-of-step-space-programme/article71862390.ece",
-      "image": "https://th-i.thgim.com/public/incoming/wpmqs8/article71636100.ece/alternates/LANDSCAPE_1200/20261028225L.jpg",
-      "metrics": []
-    },
-    {
-      "id": "f09c43cf715b",
-      "headline": "RBI Flags Accountability and Supervision Risks in Autonomous Banking AI",
-      "summary": "Central bank warns that machine-speed automated agents operating with limited human intervention introduce new systemic vulnerabilities.",
-      "paragraphs": [
-        "The Reserve Bank of India (RBI) highlighted rising governance risks surrounding autonomous artificial intelligence agents in its latest 'Report on Trend and Progress of Banking in India 2025-26'.",
-        "The central bank noted that AI deployment is shifting toward advanced autonomy where agents cross-examine systems, evaluate alternatives, and execute financial actions with minimal human supervision.",
-        "This evolution raises pressing regulatory questions regarding liability allocation for erroneous machine actions, vulnerability to algorithmic manipulation, and systemic oversight of machine-speed transactions."
-      ],
-      "whyItMatters": "Establishing regulatory accountability for autonomous AI is vital to prevent systemic failures in institutional banking frameworks.",
-      "sector": "AI & Cloud",
-      "impactScore": 87,
-      "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
-      "location": "Mumbai",
-      "url": "https://www.livemint.com/technology/rbi-flags-accountability-risks-as-autonomous-ai-agents-gain-ground-in-banking-11798530098304.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech1_1734536428801_1734536438047.jpg",
-      "metrics": []
-    },
-    {
-      "id": "74656dc2b021",
-      "headline": "SK Hynix Initiates Volume Production of Next-Generation HBM4E Memory Chips",
-      "summary": "Advanced high-bandwidth memory accelerates processing speeds and power efficiency for high-performance AI hardware.",
-      "paragraphs": [
-        "SK Hynix commenced volume production of its next-generation high-bandwidth memory (HBM4E) chips, intensifying competition in the semiconductor sector against rival memory manufacturers.",
-        "The newly engineered HBM4E architecture delivers substantial performance upgrades and power efficiency gains, allowing modern artificial intelligence processors to ingest and compute complex multi-layered workloads at accelerated speeds.",
-        "The production rollout marks a critical milestone in supplying high-throughput memory components essential for scaling next-generation data center infrastructure."
-      ],
-      "whyItMatters": "Next-generation memory manufacturing breakthroughs directly dictate the deployment speed and scaling limits of global AI infrastructure.",
-      "sector": "Semiconduct",
-      "impactScore": 86,
-      "source": "Economic Times Tech",
-      "date": "Mon, 28 Dec 2026",
-      "location": "Seoul",
-      "url": "https://economictimes.indiatimes.com/tech/technology/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/articleshow/137095479.cms",
-      "image": "https://img.etimg.com/photo/msid-137095479,imgsize-90894.cms",
-      "metrics": []
-    },
-    {
-      "id": "36c875b81b00",
-      "headline": "India and U.K. Regulators Scrutinize Meta Over WhatsApp AI Restrictions",
-      "summary": "Antitrust watchdogs examine whether Meta leverages its messaging dominance to give proprietary AI assistants an unfair edge.",
-      "paragraphs": [
-        "Meta’s decision to restrict external artificial intelligence chatbots from operating through WhatsApp has drawn intense antitrust scrutiny from regulators in both India and the United Kingdom. Regulators are examining whether the messaging giant uses its dominant communication platform to afford its own AI assistant an unfair competitive advantage over rival agents.",
-        "WhatsApp serves as a primary conduit for interpersonal communication as well as an increasingly vital marketplace where businesses connect with consumers via conversational AI assistants. Meta maintains that it retains the right to determine platform usage rules.",
-        "The outcome of this regulatory investigation could fundamentally shape how market competition functions as decentralized AI agents proliferate across global messaging networks."
-      ],
-      "whyItMatters": "Platform gatekeeper rules directly impact the market access of independent AI developers in key digital jurisdictions like India.",
-      "sector": "AI & Cloud",
-      "impactScore": 85,
-      "source": "The Hindu",
-      "date": "Tue, 29 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.thehindu.com/sci-tech/technology/why-are-indian-and-uk-regulators-taking-on-meta-over-whatsapps-ai-restrictions/article71867335.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/technology/bshnvk/article71867331.ece/alternates/LANDSCAPE_1200/AFP__20251201__86PU9KE__v1__HighRes__GermanyUsInternetWhatsapp.jpg",
-      "metrics": []
-    },
-    {
-      "id": "51b634f8f04f",
-      "headline": "India Pushes for WhatsApp Interoperability with Homegrown Messaging Apps",
-      "summary": "Government officials seek cross-platform communication mandates akin to European Union digital market regulations.",
-      "paragraphs": [
-        "The Indian government is pressing for mandatory interoperability between dominant messaging platforms like WhatsApp and indigenous alternatives such as Zoho's Arattai, aiming to dismantle communication silos and foster local market competition.",
-        "Union Electronics and Information Technology Minister Ashwini Vaishnaw advocated for cross-platform messaging rules, mirroring regulatory frameworks implemented in Europe where Meta has begun permitting communication across competing networks.",
-        "The proposed mandate could reshape India's digital communication landscape, lowering barriers for domestic apps attempting to retain active user bases against entrenched market leaders."
-      ],
-      "whyItMatters": "Cross-platform interoperability mandates empower domestic startups and challenge foreign tech monopolies in India's digital market.",
-      "sector": "AI & Cloud",
       "impactScore": 84,
       "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
+      "date": "Wed, 30 Dec 2026",
       "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/india-wants-whatsapp-users-to-chat-with-people-on-rival-apps-how-meta-has-introduced-interoperability-in-europe-11798554194113.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/29/600x338/WhatsApp_and_Arattai_Messaging_Bridge_1798554878032_OHk5_1798554888734_mT5F_e3be7237-f312-4438-9569-34e911298eaa_j5cB.png",
+      "url": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/a8953384-4d60-4664-9958-9b2bff995e45_1798621609885_eKgc_1798621616926_KaLo_4e5d7f56-0547-40fd-a816-d64c8adc936c_PIsl.png",
       "metrics": []
     },
     {
-      "id": "1f5a82d82efc",
-      "headline": "CERT-In Issues High-Severity Security Advisory on Active Apple Exploits",
-      "summary": "India's cyber agency urges immediate software patches for iPhones, iPads, and Macs facing active exploitation.",
+      "id": "3c391080c127",
+      "headline": "Bengaluru's Articulus Surgical Debuts Indigenous Pulsar Robotic System",
+      "summary": "Articulus Surgical unveils the modular Pulsar robotic platform at ASICON 2026, aiming to lower costs for Indian operating theatres.",
       "paragraphs": [
-        "India's Computer Emergency Response Team (CERT-In) issued a high-severity advisory warning that a critical vulnerability in Apple products, cataloged as CVE-2026-145459, is being actively exploited in the wild. The agency directed users across India to update devices immediately.",
-        "The advisory mandates software updates for iPhones and iPads running versions older than iOS and iPadOS 27.3.1, noting that devices updated only to the previous benchmark of version 27.3 remain vulnerable to active exploitation.",
-        "This marks CERT-In's second urgent advisory regarding Apple products within a single week, underscoring escalating threats to enterprise and consumer hardware."
+        "Bengaluru-based medical robotics firm Articulus Surgical introduced Pulsar, an indigenously engineered surgical robotic system, at the 86th Annual Conference of the Association of Surgeons of India (ASICON 2026) in Ahmedabad. Conceived, designed, and manufactured entirely in India, the system utilizes domestic intellectual property.",
+        "The modular and compact architecture of Pulsar is specifically tailored to integrate with existing hospital infrastructure, removing traditional cost and space barriers that limit robotic-assisted surgery adoption across Indian medical facilities."
       ],
-      "whyItMatters": "Timely mitigation of active zero-day vulnerabilities is essential to protect millions of consumer and enterprise devices across India.",
+      "whyItMatters": "Advances domestic deep-tech manufacturing in critical medical robotics, democratizing advanced surgical care for Indian hospitals.",
+      "sector": "Robotics",
+      "impactScore": 81,
+      "source": "Livemint Tech",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://www.livemint.com/technology/bengalurus-articulus-surgical-unveils-india-made-pulsar-surgical-robot-what-makes-it-different-inside-its-development-11798630189800.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/Bengaluru_1798632859262_7Rkh_1798632862663_XiOb_6e2d0642-d645-4946-b783-84afcfdd173f_Qj99.png",
+      "metrics": []
+    },
+    {
+      "id": "a42107c3c613",
+      "headline": "Parliamentary Panel Finds India Unprepared for Comprehensive Crypto Regulation",
+      "summary": "The Standing Committee on Finance urges prioritized investor protection and tax reviews while advising against hasty virtual digital asset laws.",
+      "paragraphs": [
+        "In a report presented to the Lok Sabha, the Standing Committee on Finance concluded that India is currently unprepared to introduce comprehensive regulations for cryptocurrencies and virtual digital assets (VDAs).",
+        "The Committee recommended that the government prioritize investor protection through existing legal frameworks, arrive at a consistent statutory definition for VDAs, and direct the tax department to review current transaction levies. India currently lacks consolidated VDA legislation despite taxing transaction gains."
+      ],
+      "whyItMatters": "Signals a cautious regulatory stance on digital assets, balancing tax enforcement with consumer safety in the absence of cohesive statutes.",
       "sector": "AI & Cloud",
-      "impactScore": 82,
+      "impactScore": 79,
       "source": "The Hindu",
-      "date": "Mon, 28 Dec 2026",
+      "date": "Tue, 29 Dec 2026",
       "location": "New Delhi",
-      "url": "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece",
-      "image": "https://th-i.thgim.com/public/incoming/33ij1h/article71866367.ece/alternates/LANDSCAPE_1200/iStock-1705316992.jpg",
+      "url": "https://www.thehindu.com/business/Economy/india-is-not-prepared-for-comprehensive-regulation-of-cryptos-finds-parliamentary-standing-committee/article71868849.ece",
+      "image": "https://th-i.thgim.com/public/business/g6coja/article71869146.ece/alternates/LANDSCAPE_1200/Crypto%20currencies.jpg",
+      "metrics": []
+    },
+    {
+      "id": "b200ef443629",
+      "headline": "Cyberattacks on Indian Banks and NBFCs Surge 112% Year-on-Year in 2026",
+      "summary": "Regulated financial entities face an unprecedented wave of digital intrusion attempts throughout the calendar year.",
+      "paragraphs": [
+        "India's banking and non-banking financial sectors confronted a dramatic 112 per cent surge in cybersecurity incidents involving Reserve Bank of India-regulated entities during 2026.",
+        "The steep rise in malicious attempts underscores the growing sophistication of cyber adversaries targeting Indian financial architectures and digital payment gateways."
+      ],
+      "whyItMatters": "Emphasizes the urgent imperative for hardened security postures and robust threat intelligence across India's financial institutions.",
+      "sector": "AI & Cloud",
+      "impactScore": 78,
+      "source": "Inc42",
+      "date": "Wed, 30 Dec 2026",
+      "location": "India",
+      "url": "https://inc42.com/buzz/cyberattacks-on-banks-nfbcs-surge-112-yoy-in-2026/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/bank-cyberattack-illustration-feature-1360x1020-1.jpg",
       "metrics": [
         {
-          "label": "Vulnerability ID",
-          "value": "CVE-2026-145459"
+          "label": "YoY Increase",
+          "value": "112%"
         }
       ]
     },
     {
-      "id": "adcdf3126eaf",
-      "headline": "Microsoft India President Predicts AI Adoption Surge for Small Businesses",
-      "summary": "Industry leaders forecast everyday AI integration mirroring the widespread economic impact of UPI.",
+      "id": "0afa66ba8858",
+      "headline": "India Tech Workforce Net Additions Dip 13.5% in 2026 as GCCs Drive Hiring",
+      "summary": "Quess Corp report shows IT services slowing net additions to 2.57 lakh while Global Capability Centres emerge as the primary growth engine.",
       "paragraphs": [
-        "Artificial intelligence is projected to penetrate India's small business sector in 2027 through practical, everyday workflows rather than complex enterprise deployments, according to Microsoft India and South Asia President Puneet Chandok.",
-        "Chandok noted that small enterprises stand to gain immensely from automated tools that simplify invoicing, multilingual customer communication, and financial data analysis, provided access barriers continue to fall.",
-        "Describing 2026 as a foundational transition period, industry leaders anticipate that grassroots AI integration will generate an economic footprint surpassing single enterprise transformations."
+        "Net additions to India's technology workforce declined by 13.5 per cent to 2.57 lakh positions in 2026, according to staffing firm Quess Corp's annual trends report. Traditional IT services firms contributed 1.2 lakh additions, marking a 14.3 per cent drop compared to the previous year.",
+        "Bucking the broader industry slowdown, Global Capability Centres (GCCs) expanded their hiring footprint, adding 87,000 personnel—a 6.1 per cent increase year-on-year. Meanwhile, tech team expansions by startups and domestic corporations fell by a third to 50,000 as employers shifted focus from headcount volume to specialized skill sets."
       ],
-      "whyItMatters": "Mass-market AI integration for MSMEs serves as a vital catalyst for grassroots economic productivity across India.",
+      "whyItMatters": "Reflects a structural maturation in India's tech employment market, shifting toward high-value GCC engineering hubs over traditional outsourcing volume.",
       "sector": "AI & Cloud",
-      "impactScore": 80,
+      "impactScore": 77,
       "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/ai-to-reach-indias-small-businesses-in-2027-the-way-upi-did-microsoft-india-president-11798543810215.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech4_1734536476058_1734536482186.png",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://www.livemint.com/technology/indias-tech-net-additions-fall-13-5-pc-to-2-57-lakh-in-2026-gccs-buck-trend-quess-corp-11798611214988.html",
+      "image": "",
       "metrics": [
         {
-          "label": "Outlook Year",
-          "value": "2027"
+          "label": "Total Net Additions",
+          "value": "2.57 lakh"
+        },
+        {
+          "label": "IT Services Additions",
+          "value": "1.2 lakh"
+        }
+      ]
+    },
+    {
+      "id": "97dcb70d6d66",
+      "headline": "Indian Startup Funding Climbs to Four-Year High of $11.1 Billion in 2026",
+      "summary": "Venture capital inflows into Indian startups recover to post an 8% annual growth rate over 2025 levels.",
+      "paragraphs": [
+        "Indian startup funding reached a four-year peak of $11.1 billion in 2026, marking an 8 percent recovery from the $10.2 billion recorded in 2025.",
+        "The capital injection points to renewed investor confidence across domestic tech verticals following extended macroeconomic consolidation periods."
+      ],
+      "whyItMatters": "Validates the macroeconomic recovery of India's venture ecosystem, securing crucial capital for domestic deep-tech and consumer tech scaling.",
+      "sector": "AI & Cloud",
+      "impactScore": 76,
+      "source": "Inc42",
+      "date": "Wed, 30 Dec 2026",
+      "location": "India",
+      "url": "https://inc42.com/buzz/indian-startup-funding-climbs-to-four-year-high-of-11-1-bn-in-2026/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/AFR-FUNDING_YIR-FTR-100.jpg",
+      "metrics": [
+        {
+          "label": "2026 Funding",
+          "value": "$11.1 Bn"
+        },
+        {
+          "label": "2025 Funding",
+          "value": "$10.2 Bn"
+        }
+      ]
+    },
+    {
+      "id": "fc038f8d38f6",
+      "headline": "Smartphone Average Selling Prices Double to ₹34,500 Over Five Years",
+      "summary": "Government informs Parliament that global component trends and global value chains drove up Indian smartphone price points since 2021.",
+      "paragraphs": [
+        "The average selling price (ASP) of smartphones in India more than doubled to ₹34,500 per unit in the third quarter of 2026, up sharply from ₹14,500 in 2021, according to data presented in Parliament.",
+        "Minister of State for Electronics and IT Jitin Prasada noted that the price escalation reflects broader global manufacturing shifts and rising component costs integrated through Global Value Chains (GVCs), rather than local anomalies."
+      ],
+      "whyItMatters": "Highlights the premiumization trend in the Indian consumer electronics market alongside global supply chain cost pressures.",
+      "sector": "Semiconduct",
+      "impactScore": 74,
+      "source": "Livemint Tech",
+      "date": "Wed, 30 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/average-selling-price-of-smartphones-up-at-rs-34-500-in-2026-from-rs-14-500-in-2021-govt-11798633113734.html",
+      "image": "",
+      "metrics": [
+        {
+          "label": "2026 ASP",
+          "value": "₹34,500"
+        },
+        {
+          "label": "2021 ASP",
+          "value": "₹14,500"
         }
       ]
     },
     {
       "id": "ca4f631619e6",
-      "headline": "Indian Sign Language to Be Documented as Distinct Mother Tongue in 2027 Census",
-      "summary": "Government inclusion milestone formally recognizes millions of hearing-impaired citizens across the nation.",
+      "headline": "Government to Document Indian Sign Language as Mother Tongue in 2027 Census",
+      "summary": "Official recognition of Indian Sign Language marks a milestone for inclusion, serving millions of citizens with hearing impairments.",
       "paragraphs": [
-        "The Government of India announced that the upcoming 2027 Census will formally document Indian Sign Language (ISL) as a distinct mother tongue, marking a major legislative step toward social inclusion for individuals with hearing impairments.",
-        "Academic estimates place the total number of ISL users at approximately 60 lakh, while the National Association of the Deaf estimates total deaf users at roughly 1.8 crore—comparable to regional linguistic populations such as Assamese speakers.",
-        "The policy recognition aligns with expanded lexicographical efforts, including the third edition of the ISL Dictionary, which now catalogs 10,000 words spanning general, medical, and technical terminology."
+        "The Government of India has confirmed that the upcoming 2027 Census will formally document Indian Sign Language (ISL) as a distinct mother tongue. Academic estimates place the total user base of ISL at approximately 60 lakh, while the National Association of the Deaf estimates up to 1.8 crore users.",
+        "The inclusion represents a significant policy step toward linguistic and social accessibility for hearing-impaired communities across the country."
       ],
-      "whyItMatters": "Formal census recognition of Indian Sign Language validates millions of citizens and drives nationwide accessibility standards.",
+      "whyItMatters": "Provides vital institutional recognition and demographic visibility for millions of speech and hearing-impaired citizens in India.",
       "sector": "Biotech",
-      "impactScore": 79,
+      "impactScore": 72,
       "source": "The Hindu Science",
       "date": "Mon, 28 Dec 2026",
       "location": "New Delhi",
@@ -246,132 +280,92 @@
       "image": "https://th-i.thgim.com/public/sci-tech/science/ithc1q/article71852324.ece/alternates/LANDSCAPE_1200/julia-taubitz-akOQ2o4TDYE-unsplash.jpg",
       "metrics": [
         {
-          "label": "ISL Users (NAD)",
+          "label": "Estimated ISL Users",
           "value": "1.8 crore"
-        },
-        {
-          "label": "Dictionary Words",
-          "value": "10,000"
         }
       ]
     },
     {
-      "id": "21aad807994a",
-      "headline": "NCBS Researchers Reveal Physical Confinement Slows Yeast Cell Growth",
-      "summary": "Bengaluru scientists demonstrate that mechanical stiffness alone regulates cell cycle dynamics without genetic triggers.",
+      "id": "8ec240d452c9",
+      "headline": "Nvidia Faces Squeezed AI Market Dominance as Enterprise Rivals Step Up",
+      "summary": "Growing customer competition and Washington political hurdles challenge Jensen Huang's firm as competitors ramp up alternative chip production.",
       "paragraphs": [
-        "Researchers from the National Centre for Biological Sciences (NCBS) in Bengaluru discovered that physically confining yeast cells within stiffer gels can significantly slow their growth and division through purely mechanical forces, bypassing traditional genetic pathways.",
-        "Led by assistant professor Tapomoy Bhattacharjee, the team published findings in Nature Communications showing that mechanical microenvironments dictate cellular timing, offering a more realistic model of cell behavior outside standard laboratory broth.",
-        "The insights bridge gaps in biophysics by proving that physical surroundings exert direct regulatory control over fundamental biological cycles."
+        "Nvidia is encountering increased competitive pressure from major enterprise customers willing to explore alternative computing hardware, loosening the chipmaker's historic grip on the AI infrastructure market.",
+        "As CEO Jensen Huang navigates political complexities in Washington ahead of the CES trade show, rivals like Alphabet's Google are positioned to capture market share by accelerating production of competing AI accelerators."
       ],
-      "whyItMatters": "Uncovering mechanical controls on cellular growth redefines fundamental principles in tissue engineering and cancer biology research.",
-      "sector": "Biotech",
-      "impactScore": 78,
-      "source": "The Hindu Science",
-      "date": "Mon, 28 Dec 2026",
-      "location": "Bengaluru",
-      "url": "https://www.thehindu.com/sci-tech/science/like-balloons-underwater-yeast-cells-take-longer-to-grow-in-stiffer-gels/article71783280.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/science/wqbktf/article71783285.ece/alternates/LANDSCAPE_1200/Schramsberg_Vineyards_July_2019-7609.jpg",
+      "whyItMatters": "Signals the decentralization of global AI hardware supply chains as major cloud giants diversify away from single-vendor dependence.",
+      "sector": "Semiconduct",
+      "impactScore": 68,
+      "source": "The Hindu",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Washington",
+      "url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece",
+      "image": "https://th-i.thgim.com/public/incoming/of7uh6/article71871193.ece/alternates/LANDSCAPE_1200/2026-12-22T182909Z_671879628_RC2MICAKQJ7F_RTRMADP_3_NVIDIA-RATINGS-SPGLOBAL.JPG",
       "metrics": []
     },
     {
-      "id": "04906c4ebc40",
-      "headline": "Nothing Launches Phone 4c in India Under ₹25,000 Milestone",
-      "summary": "The London-based tech brand introduces a new budget tier to expand access to its distinctive industrial design.",
+      "id": "34b49790d405",
+      "headline": "U.S. Regulator Expands Tesla Door Handle Probe to 3.7 Million Vehicles",
+      "summary": "NHTSA upgrades safety analysis to cover electronic handles lacking mechanical overrides across multiple Tesla model lines.",
       "paragraphs": [
-        "Nothing launched the Phone 4c in India targeting buyers in the sub-₹25,000 segment, establishing a new 'c' product series for the brand. Designed to counter rising smartphone costs, the device aims to democratize access to the company's minimalist aesthetic.",
-        "The smartphone features a 6.67-inch LCD display supporting a 120Hz refresh rate and a 240Hz touch sampling rate, housed within a thermoformed composite back panel and a metallic-coated frame.",
-        "The launch marks an aggressive push into India's highly competitive mid-range handset market by offering differentiated hardware configurations."
+        "The U.S. National Highway Traffic Safety Administration’s Office of Defects Investigation escalated its evaluation into Tesla electronic exterior door handles that risk trapping occupants, widening the inquiry to cover an estimated 3.7 million vehicles.",
+        "The expanded investigation encompasses Model S, X, 3, Y, and Cybertruck variants equipped with electronic releases and no external mechanical overrides, potentially paving the way for formal recall mandates."
       ],
-      "whyItMatters": "Aggressive mid-tier smartphone launches redefine pricing benchmarks and feature accessibility for price-sensitive Indian consumers.",
-      "sector": "Semiconduct",
-      "impactScore": 76,
+      "whyItMatters": "Sets a critical global precedent for regulatory safety compliance regarding electronic-only fail-safe mechanisms in modern electric vehicles.",
+      "sector": "Energy",
+      "impactScore": 65,
       "source": "The Hindu",
-      "date": "Mon, 28 Dec 2026",
-      "location": "India",
-      "url": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
-      "image": "https://th-i.thgim.com/public/sci-tech/technology/gadgets/o2hax5/article71864271.ece/alternates/LANDSCAPE_1200/Nothing%20Phone%204c%20Image%202.jpeg",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Washington",
+      "url": "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece",
+      "image": "https://th-i.thgim.com/public/incoming/p63op/article71871214.ece/alternates/LANDSCAPE_1200/2026-12-29T095406Z_1835878798_RC2JSFA09YVT_RTRMADP_3_TESLA-NHTSA-DOORS.JPG",
       "metrics": [
         {
-          "label": "Price Segment",
-          "value": "Under ₹25K"
-        },
-        {
-          "label": "Display Size",
-          "value": "6.67 inch"
+          "label": "Vehicles Covered",
+          "value": "3.7 million"
         }
       ]
     },
     {
-      "id": "f32beb6e0209",
-      "headline": "Samsung Reports Nearly 80% AI Feature Adoption in Indian Appliance Sales",
-      "summary": "Consumer demand shifts decisively toward intelligent visual displays and connected home ecosystems.",
+      "id": "18e510116f48",
+      "headline": "North Korea Stole Record $7 Billion in Cryptocurrency in 2026, Says Seoul",
+      "summary": "South Korean intelligence reports state Pyongyang systematically siphoned billions from overseas virtual asset platforms to bypass sanctions.",
       "paragraphs": [
-        "Samsung Southwest Asia President and CEO JB Park announced surging consumer demand for artificial intelligence capabilities across India, noting that AI features now drive the majority of visual display and digital appliance sales.",
-        "Speaking ahead of CES 2027, Park highlighted that adoption rates for embedded AI functionalities have reached nearly 80% across select product categories within the Indian market, confirming that intelligence features heavily shape purchasing decisions.",
-        "The accelerated uptake reflects a broader nationwide trend toward smart, connected household ecosystems and premium home electronics."
+        "State-backed actors from North Korea illicitly acquired a record $7 billion in cryptocurrency from overseas virtual asset firms, including Binance, according to a report released by Seoul's spy agency.",
+        "Intelligence findings indicate that Pyongyang continues to utilize sophisticated hacking campaigns as a primary financial mechanism to circumvent international trade sanctions and secure foreign currency reserves."
       ],
-      "whyItMatters": "High consumer adoption rates position India as a primary proving ground for commercialized consumer AI hardware.",
+      "whyItMatters": "Exposes persistent cross-border vulnerabilities in global cryptocurrency exchanges exploited by state-sponsored cyber syndicates.",
       "sector": "AI & Cloud",
-      "impactScore": 75,
-      "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/samsung-bets-big-on-ai-powered-homes-in-india-ceo-jb-park-charts-roadmap-ahead-of-ces-2027-11798539270912.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/29/600x338/JB_Park_1785227098635_1785227104597_f4036b18-3ad5-4a6d-b6ff-052f6bd0e686_1798539424606_uwF3_5bb65118-6a09-4539-a6e3-02f5900d2c8c_84EN.jpg",
+      "impactScore": 64,
+      "source": "Economic Times Tech",
+      "date": "Wed, 30 Dec 2026",
+      "location": "Seoul",
+      "url": "https://economictimes.indiatimes.com/tech/technology/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul/articleshow/137157642.cms",
+      "image": "https://img.etimg.com/photo/msid-137157642,imgsize-200984.cms",
       "metrics": [
         {
-          "label": "Adoption Rate",
-          "value": "Nearly 80%"
+          "label": "Stolen Funds",
+          "value": "$7 billion"
         }
       ]
     },
     {
       "id": "b0a242f69590",
-      "headline": "Common Insecticide Paradoxically Increases Pest Consumption of Crops",
-      "summary": "Scientific study reveals cotton bollworms utilize specific pyrethroid compounds as nutritional supplements via gut bacteria.",
+      "headline": "Gut Bacterium Enables Cotton Bollworms to Subvert Common Pesticides",
+      "summary": "Research reveals agricultural pests convert pyrethroid insecticides into nutrients via symbiotic microbes, worsening crop vulnerability.",
       "paragraphs": [
-        "Researchers at China Agricultural University in Beijing discovered that pyrethroid insecticides can paradoxically worsen the susceptibility of tomato and pepper plants to infestations of the cotton bollworm, Helicoverpa armigera. Rather than protecting crops, the chemical acted as a growth stimulant.",
-        "The anomalous behavior was traced to a specific bacterium within the caterpillar's gut that metabolized the insecticide instead of succumbing to its toxicity, turning a chemical deterrent into an effective nutritional source.",
-        "The discovery poses serious implications for agricultural pest management strategies and underscores the need to re-evaluate widespread chemical pesticide protocols."
+        "Scientists at the China Agricultural University in Beijing discovered that cotton bollworms—the voracious larval stage of the moth Helicoverpa armigera—can utilize common pyrethroid insecticides as a food source rather than suffering toxic damage.",
+        "The unexpected resilience is driven by specific gut bacteria residing within the pests, rendering standard agricultural chemical defenses ineffective on vital crops such as tomatoes, peppers, and cotton."
       ],
-      "whyItMatters": "Understanding microbial pesticide resistance pathways prevents counterproductive crop management practices across global agricultural sectors.",
+      "whyItMatters": "Uncovers evolutionary adaptations in agricultural pests that threaten global crop protection strategies and chemical pest management.",
       "sector": "Biotech",
-      "impactScore": 74,
+      "impactScore": 60,
       "source": "The Hindu Science",
       "date": "Tue, 29 Dec 2026",
       "location": "Beijing",
       "url": "https://www.thehindu.com/sci-tech/science/a-common-insecticide-makes-a-pest-eat-even-more-pepper-tomatoes/article71867287.ece",
       "image": "https://th-i.thgim.com/public/sci-tech/science/g1pteb/article71867283.ece/alternates/LANDSCAPE_1200/dibakar-roy--8-qIgNi67A-unsplash.jpg",
       "metrics": []
-    },
-    {
-      "id": "020054c73752",
-      "headline": "Realme Unveils AceCooling Active Thermal Accessory for Upcoming Flagship",
-      "summary": "Detachable cooling fan technology aims to sustain peak processor performance during intensive mobile gaming.",
-      "paragraphs": [
-        "Realme introduced AceCooling, an active thermal management technology featuring a detachable case with a built-in fan designed to suppress heat accumulation during intensive smartphone usage.",
-        "According to manufacturer benchmarks, the AceCooling Armour accessory can lower internal chipset temperatures by up to 8.5°C and surface temperatures by 6.4°C by directing airflow through specialized internal and external thermal channels.",
-        "The 32-gram accessory houses a 17mm fan operating at low acoustic noise levels, connecting directly via pogo pins on upcoming flagship devices like the Realme 17 Ultra."
-      ],
-      "whyItMatters": "Hardware-level thermal innovations are critical for maintaining sustained compute performance in mobile gaming and high-load AI tasks.",
-      "sector": "Semiconduct",
-      "impactScore": 71,
-      "source": "Livemint Tech",
-      "date": "Tue, 29 Dec 2026",
-      "location": "India",
-      "url": "https://www.livemint.com/technology/realme-17-ultra-design-leaked-ahead-of-india-launch-detachable-cooling-fan-and-rgb-lighting-revealed-11798531448259.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/29/600x338/zen0pm_1798531611285_HX4v_1798531615192_Tgu9_eec0bcd6-25fe-4d6f-a853-2eb3982a0115_p8iH.png",
-      "metrics": [
-        {
-          "label": "Temperature Drop (Chipset)",
-          "value": "Up to 8.5°C"
-        },
-        {
-          "label": "Accessory Weight",
-          "value": "32g"
-        }
-      ]
     }
   ]
 }
