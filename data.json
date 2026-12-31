@@ -1,23 +1,23 @@
 {
   "meta": {
     "editionLabel": "Vol. IV · 31 Dec",
-    "updatedLabel": "Thu, 31 Dec 2026 · 12:17 PM IST",
-    "updatedAt": "2026-12-31T06:47:13.821163+00:00",
+    "updatedLabel": "Thu, 31 Dec 2026 · 06:06 PM IST",
+    "updatedAt": "2026-12-31T12:36:34.508372+00:00",
     "model": "gemini-3.5-flash-lite",
     "total": 16,
-    "withImages": 15
+    "withImages": 16
   },
   "stories": [
     {
       "id": "b0ecb5a6c578",
-      "headline": "ISRO Charts Course for 14 Major Space Launches Throughout 2027",
-      "summary": "Union Minister Jitendra Singh assures Parliament that ISRO's operational capabilities remain robust amidst private sector expansion.",
+      "headline": "ISRO Targets 14 Launches in 2027 as Space Economy Hits $9 Billion",
+      "summary": "Union Minister Jitendra Singh reassured Parliament that India's space program remains robust with 14 upcoming missions planned for 2027.",
       "paragraphs": [
-        "The Indian Space Research Organisation (ISRO) has drawn up an ambitious manifest of 14 launches scheduled for 2027, according to a formal statement delivered in the Lok Sabha by Union Minister Jitendra Singh. The announcement was intended to address and dispel growing legislative apprehensions that the burgeoning participation of private sector enterprises might dilute or adversely impact the national space agency's core operational capabilities.",
-        "Highlighting the macro-economic expansion of the domestic space sector, the Minister noted that India's space economy has expanded to approximately $9 billion, functioning without structural disruptions. Official figures show that out of 434 foreign satellites launched since ISRO's inception, an overwhelming 90 percent—totaling 399 spacecraft—have been successfully deployed post-2014.",
-        "With work efficiency and enterprise revenue generation on a steep upward trajectory, policymakers project that India's space economy will scale to $45 billion over the coming decade. This growth underscores a dual mandate: expanding commercial output while safeguarding public-sector led national missions."
+        "The Indian Space Research Organisation plans to execute 14 launches in 2027, Union Minister Jitendra Singh informed the Lok Sabha on Wednesday. The Minister sought to dispel apprehensions that public agency capabilities are being impacted by private sector participation, noting that India's space economy has reached approximately $9 billion with uninterrupted operations.",
+        "Highlighting long-term growth metrics, Singh noted that out of 434 foreign satellites launched since ISRO's inception, over 90% or 399 were launched after 2014. The space economy's revenue generation and work efficiency have steadily climbed, with projections pointing toward a $45 billion valuation over the next decade.",
+        "The robust launch manifest underscores India's continuing dedication to national missions even as commercial space ventures scale up nationwide."
       ],
-      "whyItMatters": "Demonstrates India's balancing act between commercializing its $9 billion space economy and maintaining sovereign launch leadership.",
+      "whyItMatters": "Demonstrates India's state-backed space capacity scaling alongside commercial enterprise toward a $45 billion vision.",
       "sector": "Aerospace",
       "impactScore": 96,
       "source": "The Hindu Science",
@@ -31,72 +31,91 @@
           "value": "14"
         },
         {
-          "label": "Space Economy Size",
+          "label": "Space Economy",
           "value": "$9 billion"
         }
       ]
     },
     {
-      "id": "1201e7a744a3",
-      "headline": "Reserve Bank Sets 2029 Post-Quantum Cryptography Deadline for Banks",
-      "summary": "An expert committee report pushes Indian financial institutions toward post-quantum encryption standards to ward off advanced decryption threats.",
+      "id": "fd3ed701bcd6",
+      "headline": "Woolworths Suffers Aus$1 Billion Sales Hit Following Devastating Cyberattack",
+      "summary": "Australia's largest supermarket chain reported a staggering billion-dollar loss after a major cyberattack crippled its online operations and distribution network.",
       "paragraphs": [
-        "The Reserve Bank of India (RBI) has formally released the findings of its expert committee on the Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE), mandating that domestic commercial banks transition entirely to post-quantum cryptography by 2029. The directive aims to neutralize long-term decryption threats posed by future quantum computing architectures against the nation's core financial networks.",
-        "As an immediate interim security measure preceding the 2029 overhaul, India's Controller of Certifying Authorities (CCA) has issued mandatory directives requiring all newly issued electronic signature certificates to incorporate significantly longer cryptographic keys. These cryptographic safeguards protect both message confidentiality during digital transit and verify the unalterable identity of senders."
+        "Australian supermarket giant Woolworths announced in a statement to the Australian stock exchange that it suffered an Aus$1 billion (US$647 million) sales hit between December 8 and 30. The massive financial blow followed a cyberattack that forced the company to take down its online services after hackers breached a database containing millions of customer records.",
+        "As Australia's largest supermarket chain holding a 38% market share, the disruption severely impacted automated distribution systems, cascading down to farmers and suppliers and leaving empty shelves nationwide ahead of Christmas. The company stated that a number of critical systems are now operational and inventory management is progressively improving.",
+        "Online shopping services for the retail major are slated to remain offline until next year as security recovery efforts continue."
       ],
-      "whyItMatters": "Secures India's banking architecture against next-generation quantum decryption attacks threatening global financial stability.",
-      "sector": "Quantum",
-      "impactScore": 92,
-      "source": "The Hindu Science",
-      "date": "Mon, 28 Dec 2026",
-      "location": "Mumbai",
-      "url": "https://www.thehindu.com/sci-tech/science/the-new-math-behind-rbi-panels-2029-post-quantum-deadline/article71824255.ece",
-      "image": "https://th-i.thgim.com/public/news/lexi8x/article71824260.ece/alternates/LANDSCAPE_1200/iStock-2273647770.jpg",
+      "whyItMatters": "Highlights the extreme fragility of critical retail supply chains when subjected to advanced enterprise cyber breaches.",
+      "sector": "AI & Cloud",
+      "impactScore": 88,
+      "source": "The Hindu",
+      "date": "Thu, 31 Dec 2026",
+      "location": "Sydney",
+      "url": "https://www.thehindu.com/sci-tech/technology/australias-woolworths-reveals-massive-sales-hit-after-cyberattack/article71876068.ece",
+      "image": "https://th-i.thgim.com/public/incoming/wunrni/article71876083.ece/alternates/LANDSCAPE_1200/2026-12-31T004132Z_1971989992_RC2T8PA94XWR_RTRMADP_3_WOOLWORTHS-GROUP-CYBER.JPG",
       "metrics": [
         {
-          "label": "Deadline",
-          "value": "2029"
+          "label": "Sales Loss",
+          "value": "Aus$1 billion"
+        },
+        {
+          "label": "Market Share",
+          "value": "38%"
         }
       ]
     },
     {
-      "id": "dbabb76b410e",
-      "headline": "Fintech and AI Capture Nearly 40% of Indian Startup Funding in 2026",
-      "summary": "Fintech retains its venture capital funding crown in India, with artificial intelligence startups closing the gap rapidly.",
+      "id": "3aed41845771",
+      "headline": "Anthropic Foils Hacker Intrusion Attempts Amid Broader AI Espionage Campaign",
+      "summary": "Anthropic successfully blocked break-in attempts mirroring a recent code-theft incident at Alphabet's Google.",
       "paragraphs": [
-        "India's venture capital landscape through 2026 was heavily anchored by financial technology and artificial intelligence ventures, which collectively cornered nearly 40 percent of the total capital deployed across the ecosystem. While fintech startups successfully defended their traditional funding crown by securing $2.24 billion, artificial intelligence enterprises surged closely behind.",
-        "The converging investment trend highlights an enduring structural shift in Indian venture financing toward foundational tech sectors. As enterprise adoption of localized machine learning applications broadens, investors are increasingly favoring high-margin tech models over legacy consumer internet plays."
+        "Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google earlier in the week, indicating that coordinated efforts to steal sensitive AI-related data were significantly broader than initially understood. According to a person familiar with the matter, the company found no indication that source code, customer data, or model weights were compromised.",
+        "The attempted intrusions arrived concurrently with an incident where an attacker stole software code from two of Google's newly released AI models on December 24 and 25. Following the revelations, Anthropic CEO Dario Amodei acknowledged that his firm dodged the hacking campaign while warning that internal security requires constant vigilance."
       ],
-      "whyItMatters": "Signals the maturation of India's venture ecosystem as institutional capital pivots decisively toward deep-tech and fintech infrastructure.",
+      "whyItMatters": "Exposes escalating global espionage threats targeting foundational generative AI intellectual property.",
       "sector": "AI & Cloud",
-      "impactScore": 88,
-      "source": "Inc42",
-      "date": "Wed, 30 Dec 2026",
-      "location": "India",
-      "url": "https://inc42.com/startups/fintech-ai-corner-nearly-40-of-indias-startup-funding-in-2026/",
-      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/sector-wise-fuding-fr-100.jpg",
+      "impactScore": 85,
+      "source": "The Hindu",
+      "date": "Thu, 31 Dec 2026",
+      "location": "San Francisco",
+      "url": "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece",
+      "image": "https://th-i.thgim.com/public/incoming/c296cr/article71875713.ece/alternates/LANDSCAPE_1200/iStock-817486028%201.jpg",
+      "metrics": []
+    },
+    {
+      "id": "7c69303f4391",
+      "headline": "India Shelves Proposed Neutrino Observatory Project After 15 Years of Opposition",
+      "summary": "The controversial ₹1,583-crore India-based Neutrino Observatory project in Tamil Nadu has officially been shelved.",
+      "paragraphs": [
+        "Media reports confirming the shelving of the ₹1,583.05-crore India-based Neutrino Observatory project on the West Bodi hills near Pottipuram village bring finality to a process initiated 15 years ago. The facility was designed to house an Iron Calorimeter detector to study atmospheric neutrinos and develop advanced particle detectors for basic science and medical imaging.",
+        "Without the proposed laboratory, India misses an opportunity to establish its first dedicated neutrino detector facility, impacting domestic experimental research in particle and nuclear physics."
+      ],
+      "whyItMatters": "Marks a major setback for Indian basic sciences and foundational particle physics research infrastructure.",
+      "sector": "Energy",
+      "impactScore": 84,
+      "source": "The Hindu Science",
+      "date": "Thu, 31 Dec 2026",
+      "location": "Theni",
+      "url": "https://www.thehindu.com/sci-tech/science/the-idea-behind-the-proposed-observatory-was-to-study-the-properties-of-the-neutrino-using-cosmic-ray-produced-atmospheric-neutrinos-develop-skilled-human-resources-for-experimental-programmes-in-part/article71875680.ece",
+      "image": "https://th-i.thgim.com/public/incoming/gdfjno/article71875756.ece/alternates/LANDSCAPE_1200/9864_16-7-2018_17-11-24_1_NEUTRINO-4.JPG",
       "metrics": [
         {
-          "label": "Fintech Funding",
-          "value": "$2.24 billion"
-        },
-        {
-          "label": "Combined Funding Share",
-          "value": "40%"
+          "label": "Project Cost",
+          "value": "₹1,583.05-crore"
         }
       ]
     },
     {
       "id": "ca4f631619e6",
-      "headline": "Indian Sign Language to Be Documented as Mother Tongue in 2027 Census",
-      "summary": "The Government of India confirms that the upcoming census will officially recognize Indian Sign Language to improve accessibility.",
+      "headline": "India to Document Indian Sign Language as Distinct Mother Tongue in 2027 Census",
+      "summary": "The government's decision to recognize Indian Sign Language marks a milestone for millions of hearing-impaired citizens.",
       "paragraphs": [
-        "In a landmark administrative inclusion step, the Government of India has announced that the forthcoming 2027 Census will formally document Indian Sign Language (ISL) as a distinct mother tongue. Academic estimates place the total active user base of ISL at approximately 6 million, while the National Association of the Deaf estimates up to 18 million deaf users across the country.",
-        "The formal recognition arrives as the third edition of the ISL Dictionary expands its lexicon to 10,000 words, incorporating complex medical and technical terminology. Pediatricians and advocacy groups have long urged early structured sign language intervention following infant hearing impairment diagnoses."
+        "The Government of India has announced that the 2027 Census will officially document Indian Sign Language (ISL) as a distinct mother tongue, representing a major step toward inclusion for individuals with hearing impairments. Academic estimates place total ISL users at approximately 60 lakh.",
+        "Meanwhile, the National Association of the Deaf estimates roughly 1.8 crore deaf users rely on ISL, matching the population scale of other major regional languages in the country."
       ],
-      "whyItMatters": "Provides institutional recognition to millions of speech- and hearing-impaired citizens, integrating accessibility into national demographic data.",
-      "sector": "Biotech",
-      "impactScore": 84,
+      "whyItMatters": "Provides vital institutional recognition and inclusion metrics for millions of speech and hearing-impaired citizens.",
+      "sector": "AI & Cloud",
+      "impactScore": 82,
       "source": "The Hindu Science",
       "date": "Mon, 28 Dec 2026",
       "location": "New Delhi",
@@ -104,175 +123,29 @@
       "image": "https://th-i.thgim.com/public/sci-tech/science/ithc1q/article71852324.ece/alternates/LANDSCAPE_1200/julia-taubitz-akOQ2o4TDYE-unsplash.jpg",
       "metrics": [
         {
-          "label": "Academic ISL Users",
+          "label": "ISL Users (Academic)",
           "value": "60 lakh"
         },
         {
-          "label": "NAD Deaf Users Estimate",
+          "label": "Deaf Users (NAD)",
           "value": "1.8 crore"
         }
       ]
     },
     {
-      "id": "5ab740f69604",
-      "headline": "Bengaluru Retains Startup Funding Crown While Mumbai Dominates IPOs",
-      "summary": "Geographic division highlights Bengaluru as India's primary venture capital hub alongside Mumbai's public market dominance.",
-      "paragraphs": [
-        "Bengaluru successfully defended its standing as India’s preeminent startup funding hub through 2026, capturing nearly half of the total venture capital deployed nationwide during the annual cycle. The city's deep-tech, SaaS, and AI clusters continued to draw the lion's share of institutional capital.",
-        "Concurrently, Mumbai cemented its leadership as the country's primary engine for initial public offerings, hosting the vast majority of listings as mature startups transitioned from private venture capital rounds to public equity markets."
-      ],
-      "whyItMatters": "Maps the geographic bifurcation of India's tech economy between private venture generation in the south and public market exits in the financial capital.",
-      "sector": "AI & Cloud",
-      "impactScore": 81,
-      "source": "Inc42",
-      "date": "Thu, 31 Dec 2026",
-      "location": "Bengaluru",
-      "url": "https://inc42.com/buzz/bengaluru-retains-startup-funding-crown-in-2026-mumbai-leads-ipos/",
-      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/yir26-hub-snapshot_1-100.jpg",
-      "metrics": [
-        {
-          "label": "Funding Share",
-          "value": "Nearly half"
-        }
-      ]
-    },
-    {
-      "id": "fc038f8d38f6",
-      "headline": "Average Smartphone Selling Price in India Doubles to ₹34,500 Since 2021",
-      "summary": "Government data reveals that average smartphone prices in India surged due to global value chain dynamics.",
-      "paragraphs": [
-        "The average selling price (ASP) of smartphones in India more than doubled to ₹34,500 apiece during the third quarter of 2026, rising sharply from ₹14,500 recorded in 2021. Presenting the data in Parliament, Minister of State for Electronics and IT Jitin Prasada noted that the price appreciation represents a broader global phenomenon tied directly to Global Value Chains (GVCs).",
-        "Industry estimates cited by the ministry show that the ASP climbed from approximately ₹14,500 in 2021 to roughly ₹25,000 in 2025, representing a 44 percent jump before accelerating further through 2026."
-      ],
-      "whyItMatters": "Reflects the premiumization of India's mobile device market and shifting manufacturing economics under global value chains.",
-      "sector": "Semiconduct",
-      "impactScore": 79,
-      "source": "Livemint Tech",
-      "date": "Wed, 30 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/average-selling-price-of-smartphones-up-at-rs-34-500-in-2026-from-rs-14-500-in-2021-govt-11798633113734.html",
-      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech3_1734536499109_1734536513984.jpg",
-      "metrics": [
-        {
-          "label": "2026 ASP",
-          "value": "₹34,500"
-        },
-        {
-          "label": "2021 ASP",
-          "value": "₹14,500"
-        }
-      ]
-    },
-    {
-      "id": "65cab28580d4",
-      "headline": "Mandatory SIM Binding Enforcement Begins for Messaging Apps",
-      "summary": "Messaging platforms in India must link accounts to active SIM cards to combat cybercrime and ensure traceability.",
-      "paragraphs": [
-        "Messaging platforms operating in India, including WhatsApp and Telegram, are enforcing mandatory SIM binding for all new account registrations. The regulatory framework requires platforms to ensure that accounts are inextricably linked to the active SIM card registered to the user's mobile number.",
-        "Designed to phase in gradually for existing accounts, the security mandate aims to erect stronger defenses against widespread digital fraud and enhance accountability by allowing law enforcement better offender traceability."
-      ],
-      "whyItMatters": "Establishes a stringent regulatory standard for digital communications infrastructure to curb rampant online financial scams.",
-      "sector": "AI & Cloud",
-      "impactScore": 76,
-      "source": "Livemint Tech",
-      "date": "Wed, 30 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://www.livemint.com/technology/will-sim-binding-make-your-smartphone-safer-11798629005042.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/2-0-1425298377-iStock-522762953-0_1679747809484_1798629157329_3Kzn_750f17c3-943a-4e27-be31-bf5f89981d1f_PMXl.jpg",
-      "metrics": [
-        {
-          "label": "Implementation Start",
-          "value": "January 1"
-        }
-      ]
-    },
-    {
-      "id": "ca381794bb8b",
-      "headline": "Nexus-Backed MoveInSync Files Draft Papers for Initial Public Offering",
-      "summary": "Enterprise mobility platform MoveInSync files draft IPO papers featuring a mix of fresh shares and an offer for sale.",
-      "paragraphs": [
-        "Enterprise mobility and SaaS provider MoveInSync has formally filed draft red herring papers for its initial public offering. Backed by institutional investors Nexus Venture Partners and Bessemer Venture Partners, the proposed public float combines a fresh primary share issue alongside an offer for sale, enabling early backers to divest portions of their holdings.",
-        "The company intends to channel proceeds from the public offering toward debt repayment and strategic corporate acquisitions. MoveInSync currently delivers enterprise transportation mobility solutions to 459 corporate clients spanning 33 countries."
-      ],
-      "whyItMatters": "Highlights the maturation and public market readiness of India's enterprise software-as-a-service (SaaS) sector.",
-      "sector": "AI & Cloud",
-      "impactScore": 74,
-      "source": "Economic Times Tech",
-      "date": "Wed, 30 Dec 2026",
-      "location": "Bengaluru",
-      "url": "https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms",
-      "image": "https://img.etimg.com/photo/msid-137162284,imgsize-1945490.cms",
-      "metrics": [
-        {
-          "label": "Enterprise Clients",
-          "value": "459"
-        },
-        {
-          "label": "Countries Served",
-          "value": "33"
-        }
-      ]
-    },
-    {
-      "id": "62d8fec4dec5",
-      "headline": "Enforcement Directorate Flags ₹47,000 Crore Crypto Flows at CoinSwitch",
-      "summary": "Federal investigators scrutinize cross-border cryptocurrency transactions linked to Bitcipher Labs LLP, the parent entity of CoinSwitch.",
-      "paragraphs": [
-        "India's Enforcement Directorate (ED) has flagged cross-border cryptocurrency transactions valued at ₹47,000 crore linked to Bitcipher Labs LLP, the corporate parent of major crypto exchange CoinSwitch. The federal financial investigation agency is reviewing the cross-border digital asset flows for regulatory compliance.",
-        "The ongoing scrutiny underscores tightening regulatory oversight over virtual digital asset platforms operating within India's jurisdiction, particularly regarding capital controls and cross-border transaction tracking."
-      ],
-      "whyItMatters": "Intensifies regulatory oversight of virtual asset exchanges operating within India's cross-border financial corridors.",
-      "sector": "AI & Cloud",
-      "impactScore": 72,
-      "source": "Inc42",
-      "date": "Wed, 30 Dec 2026",
-      "location": "New Delhi",
-      "url": "https://inc42.com/buzz/coinswitchs-%e2%82%b947000-cr-cross-border-crypto-transactions-under-ed-radar/",
-      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/ftr-37-1.jpg",
-      "metrics": [
-        {
-          "label": "Flagged Volume",
-          "value": "₹47,000 Cr"
-        }
-      ]
-    },
-    {
-      "id": "1b2a28d0707a",
-      "headline": "Apple Grants Preliminary Approval to Samsung M17 OLED for iPhone 20 Pro",
-      "summary": "Samsung Display's advanced phosphorescence-sensitised fluorescence technology secures initial clearance for Apple's anniversary devices.",
-      "paragraphs": [
-        "Apple has granted preliminary approval to Samsung Display's next-generation M17 OLED material set for integration into future iPhone 20 Pro models. The display architecture replaces conventional green phosphorescent materials with a sophisticated phosphorescence-sensitised fluorescence (PSF) technology.",
-        "While initial clearance has been secured, the finished OLED panels await final mass-production sign-off, which Apple is expected to deliver between May and June ahead of scheduled launch timelines."
-      ],
-      "whyItMatters": "Advances mobile display technology standards through the commercialization of high-efficiency OLED material sets.",
-      "sector": "Semiconduct",
-      "impactScore": 70,
-      "source": "Livemint Tech",
-      "date": "Wed, 30 Dec 2026",
-      "location": "Seoul",
-      "url": "https://www.livemint.com/technology/apple-reportedly-approves-samsungs-next-gen-oled-technology-for-iphone-20-pro-whats-new-in-m17-display-11798646944933.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/iphone_20_pro_1798648164699_Ixg7_1798648169284_4NjB_a0bfd1a2-4df1-44cd-af0b-57c3ec0ff8b9_JdYx.jpg",
-      "metrics": [
-        {
-          "label": "Display Material",
-          "value": "M17"
-        }
-      ]
-    },
-    {
       "id": "5154bf65c351",
-      "headline": "Elon Musk Downplays SpaceX's Use of Anthropic Data to Train Grok AI",
-      "summary": "Tesla and SpaceX CEO dismisses reports of unauthorized AI model utilization as statistically insignificant compared to Grok's training corpus.",
+      "headline": "Elon Musk Downplays SpaceX's Unauthorized Use of Anthropic Data for Grok",
+      "summary": "Elon Musk dismissed reports that SpaceX used Anthropic AI coding examples to train its Grok assistant.",
       "paragraphs": [
-        "SpaceX and Tesla CEO Elon Musk has publicly downplayed reports detailing SpaceX's unauthorized use of artificial intelligence models developed by rival firm Anthropic to train its own assistant, Grok. According to a New York Times investigation, SpaceX utilized Anthropic's Claude models for over a year to refine Grok while circumventing operational blocks.",
-        "Responding via social media platform X, Musk characterized the data usage as a microscopic amount, contrasting it against the approximately 130 trillion tokens utilized to train Grok. While accusing the publication of publishing half-truths, Musk did not explicitly deny the utilization of Anthropic's coding examples."
+        "Elon Musk downplayed reports that SpaceX used artificial intelligence models from rival developer Anthropic for over a year to help improve its AI assistant Grok. Responding on X, Musk stated that a microscopic number of Anthropic coding examples was irrelevant compared to the roughly 130 trillion tokens used to train Grok.",
+        "While accusing media reports of publishing half-truths without denying the data usage, Musk defended the training scale of his enterprise's artificial intelligence systems."
       ],
-      "whyItMatters": "Exposes intense data acquisition practices and intellectual property friction among frontier generative AI developers.",
+      "whyItMatters": "Illustrates intense data acquisition practices and competitive friction across elite generative AI developers.",
       "sector": "AI & Cloud",
-      "impactScore": 68,
+      "impactScore": 80,
       "source": "The Hindu",
       "date": "Thu, 31 Dec 2026",
-      "location": "San Francisco",
+      "location": "Austin",
       "url": "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece",
       "image": "https://th-i.thgim.com/public/incoming/v218ih/article71875166.ece/alternates/LANDSCAPE_1200/2026-12-11T234106Z_612188576_RC2Y5PA9KQKL_RTRMADP_3_PEOPLE-ELON-MUSK.JPG",
       "metrics": [
@@ -283,125 +156,205 @@
       ]
     },
     {
-      "id": "2b70e669a4c9",
-      "headline": "Hackers Breach Google Cloud Testing Environment, Steal Gemini AI Code",
-      "summary": "Google confirms unauthorized access to a cloud testing environment resulting in the theft of code tied to Gemini AI models.",
+      "id": "7ceb5885d32d",
+      "headline": "NSA Publicly Identifies Cryptographic Algorithms Vulnerable to AI Discoveries",
+      "summary": "The U.S. National Security Agency urged organizations to ditch vulnerable elliptic curve algorithms facing new AI threats.",
       "paragraphs": [
-        "Alphabet Inc's Google has disclosed a cybersecurity intrusion in which attackers penetrated a cloud testing environment and extracted software code associated with its Gemini 4 Hydrogen and Gemini 4 Carbon artificial intelligence models. The incident represents one of the first publicly confirmed breaches targeting the core model assets of a major Silicon Valley AI developer.",
-        "Google security teams stated they found no evidence that underlying model weights, customer databases, or proprietary training datasets were accessed during the breach. However, cybersecurity experts have cautioned that the exposure of model-related code could facilitate downstream vulnerabilities."
+        "The U.S. National Security Agency publicly identified specific cryptographic algorithms vulnerable to new AI-assisted discoveries, pressing organizations to rapidly adopt robust encryption. The targeted protocols include a family of algorithms based on elliptic curve cryptography, which relies on mathematical properties to shield data from eavesdroppers.",
+        "This explicit warning follows an earlier advisory noting that AI research labs had discovered significant threats to standard digital encryption methods."
       ],
-      "whyItMatters": "Underscores critical cybersecurity vulnerabilities in foundational AI model development pipelines and cloud environments.",
+      "whyItMatters": "Accelerates global migration to post-quantum cryptography as artificial intelligence challenges standard security frameworks.",
       "sector": "AI & Cloud",
-      "impactScore": 65,
-      "source": "Livemint Tech",
-      "date": "Wed, 30 Dec 2026",
-      "location": "Mountain View",
-      "url": "https://www.livemint.com/technology/google-cyberattack-gemini-4-hydrogen-gemini-4-carbon-ai-code-stolen-in-hack-why-are-experts-alarmed-11798636429212.html",
-      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/AI_1798638620549_K1tt_1798638620690_eSz2_6caca99a-bae1-4421-a4f6-1db8963970b6_QJBr.png",
-      "metrics": [
-        {
-          "label": "Target Models",
-          "value": "Gemini 4 Hydrogen and Carbon"
-        }
-      ]
-    },
-    {
-      "id": "4075659e138c",
-      "headline": "Global Crypto Markets Endure Volatile 2026 Marked by Record Binance Heist",
-      "summary": "The cryptocurrency sector experienced a challenging year defined by a multi-billion dollar exchange hack and a 50% drop in Bitcoin's value.",
-      "paragraphs": [
-        "The global cryptocurrency market faced severe operational headwinds through 2026, characterized by a 50 percent valuation drop in Bitcoin and a massive $6.3 billion security breach at the world's largest exchange, Binance. The October 29 heist stands as the largest recorded cryptocurrency theft in history.",
-        "Compounding market pressures, emerging claims from artificial intelligence labs regarding algorithmic decryption capabilities triggered broader security reviews across global financial networks, coinciding with measurable dips in public search interest."
-      ],
-      "whyItMatters": "Highlights systemic vulnerabilities in digital asset custody and institutional exchange security architecture.",
-      "sector": "AI & Cloud",
-      "impactScore": 63,
+      "impactScore": 79,
       "source": "The Hindu",
-      "date": "Thu, 31 Dec 2026",
-      "location": "Global",
-      "url": "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece",
-      "image": "https://th-i.thgim.com/public/incoming/adkam0/article71830014.ece/alternates/LANDSCAPE_1200/2026-12-17T140007Z_1655805485_RC271PAXS3R4_RTRMADP_3_FINTECH-CRYPTO-CRIME.JPG",
-      "metrics": [
-        {
-          "label": "Binance Hack Loss",
-          "value": "$6.3 billion"
-        },
-        {
-          "label": "Bitcoin Value Drop",
-          "value": "50%"
-        }
-      ]
-    },
-    {
-      "id": "d368758f691b",
-      "headline": "U.S. Agencies Issue Urgent Directive to Accelerate Post-Quantum Encryption Shift",
-      "summary": "Federal cybersecurity bodies urge organizations to rapidly transition from legacy encryption to quantum-safe standards.",
-      "paragraphs": [
-        "The U.S. National Security Agency, alongside CISA and NIST, has issued an accelerated directive urging enterprises and government agencies to phase out vulnerable legacy encryption methods. The guidance follows recent advancements by artificial intelligence laboratories that have raised serious security concerns regarding conventional cryptographic algorithms.",
-        "The federal advisory explicitly identifies four categories of encryption methods that organizations must replace with post-quantum cryptography (PQC) standards to protect sensitive digital infrastructure against future decryption threats."
-      ],
-      "whyItMatters": "Accelerates global enterprise migration toward quantum-resistant security protocols in response to AI-driven cryptographic threats.",
-      "sector": "Quantum",
-      "impactScore": 61,
-      "source": "Livemint Tech",
       "date": "Thu, 31 Dec 2026",
       "location": "Washington",
-      "url": "https://www.livemint.com/technology/us-urges-faster-shift-to-quantum-safe-encryption-after-ai-advances-raise-security-concerns-11798685314298.html",
-      "image": "",
-      "metrics": [
-        {
-          "label": "Vulnerable Categories",
-          "value": "Four"
-        }
-      ]
+      "url": "https://www.thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece",
+      "image": "https://th-i.thgim.com/public/incoming/df000/article71875233.ece/alternates/LANDSCAPE_1200/iStock-2160144459.jpg",
+      "metrics": []
     },
     {
-      "id": "59619b62e08f",
-      "headline": "Oracle Arranges $16 Billion Financing to Purchase OpenAI Custom Chips",
-      "summary": "Oracle secures substantial debt financing to fund the acquisition of custom-designed AI data center semiconductors from OpenAI.",
+      "id": "df7b6dee170e",
+      "headline": "India's Space Economy Growth Outpaces Traditional Space Programme Commitments",
+      "summary": "Developments in 2026 highlighted a growing divergence between commercial space economy expansion and ISRO's institutional objectives.",
       "paragraphs": [
-        "Enterprise software giant Oracle has arranged to borrow nearly $16 billion to finance the procurement of custom-designed data center chips developed by OpenAI. The financial transaction marks the first major debt financing arrangement structured specifically for hardware acquisition by the artificial intelligence developer.",
-        "The capital deployment reflects the immense infrastructure expenditure required to build out high-performance computing clusters necessary for training and operating advanced frontier artificial intelligence models."
+        "The Indian government's push to expand national space capabilities through private enterprise in 2026 brought to light structural shifts. While commercial space ventures accelerated, public institution ISRO faced hurdles fulfilling historical commitments.",
+        "Observers noted that economic valuation growth no longer automatically tracks the operational advancement of state-led scientific missions, necessitating new policy frameworks."
       ],
-      "whyItMatters": "Illustrates the massive capital expenditure and specialized hardware supply chains underpinning global generative AI expansion.",
+      "whyItMatters": "Forces policymakers to decouple commercial revenue milestones from pure scientific exploration goals in India's space sector.",
+      "sector": "Aerospace",
+      "impactScore": 77,
+      "source": "The Hindu Science",
+      "date": "Tue, 29 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://www.thehindu.com/sci-tech/science/in-2026-india-space-economy-out-of-step-space-programme/article71862390.ece",
+      "image": "https://th-i.thgim.com/public/incoming/wpmqs8/article71636100.ece/alternates/LANDSCAPE_1200/20261028225L.jpg",
+      "metrics": []
+    },
+    {
+      "id": "0087a67e3154",
+      "headline": "Lenskart Brings Japanese Nanoscale Honeycomb Lens Technology to India",
+      "summary": "Lenskart launched OWNDAYS' Honeycomb lenses featuring specialized anti-glare coatings for night driving and screen use.",
+      "paragraphs": [
+        "Lenskart introduced OWNDAYS Japan's Honeycomb Lens Technology to the Indian market, incorporating a nanoscale coating designed to reduce scattered light and minimize glare. Utilizing Japanese nanotechnology and pinhole imaging principles, the optical lenses target enhanced clarity during night driving and digital screen consumption.",
+        "The uniform hexagonal pattern precision-engineered coating aims to improve visual comfort while preserving peripheral vision for wearers."
+      ],
+      "whyItMatters": "Brings advanced optical consumer nanotechnology directly into the rapidly expanding Indian eyewear retail segment.",
       "sector": "Semiconduct",
-      "impactScore": 59,
-      "source": "Economic Times Tech",
+      "impactScore": 75,
+      "source": "Livemint Tech",
+      "date": "Thu, 31 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/lenskarts-japanese-honeycomb-lens-technology-explained-how-the-rs-5-000-anti-glare-lenses-work-11798712523939.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/31/600x338/ODclearvision-feature-1_1798712788801_7GYR_1798712793356_fTPc_064016b2-aff1-43e0-93e3-cf181ccd3351_RDNR.jpg",
+      "metrics": []
+    },
+    {
+      "id": "80e1ab00a6f6",
+      "headline": "AI to Reshape India's Tech and GCC Landscape in 2027",
+      "summary": "Industry leaders predict Indian technology hubs and GCCs will pivot from experimentation to large-scale commercial deployments.",
+      "paragraphs": [
+        "Artificial intelligence is projected to reshape India's technology sector and Global Capability Centre landscape as enterprises transition from experimental trials toward large-scale deployment and tangible business outcomes. Industry leaders emphasized that the focus will center on building supporting digital infrastructure.",
+        "Experts note that India holds a unique opportunity to evolve from a standard technology workforce provider into a core owner of critical AI operations."
+      ],
+      "whyItMatters": "Signals the maturity phase of enterprise AI adoption across India's massive technology services ecosystem.",
+      "sector": "AI & Cloud",
+      "impactScore": 74,
+      "source": "Livemint Tech",
+      "date": "Thu, 31 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/ai-to-reshape-indias-tech-gcc-landscape-in-2027-as-focus-shifts-from-experimentation-to-business-outcomes-industry-leaders-11798699595827.html",
+      "image": "https://www.livemint.com/lm-img/img/2024/12/18/600x338/tech1_1734536428801_1734536438047.jpg",
+      "metrics": []
+    },
+    {
+      "id": "26e0cd524c3f",
+      "headline": "Xiaomi 18 Pro May Integrate Google AI Notification Summaries via Gemini Nano",
+      "summary": "Early software builds suggest Xiaomi's upcoming flagship could feature on-device Google notification summaries.",
+      "paragraphs": [
+        "The Xiaomi 18 Pro is slated to become the first non-Pixel smartphone equipped with Google's AI-powered notification summaries, according to early HyperOS 4 software builds. The functionality is expected to leverage Google's on-device Gemini Nano model to condense long message threads.",
+        "Though unconfirmed ahead of the phone's India launch, the integration indicates Google's strategy to expand its on-device intelligence beyond proprietary hardware."
+      ],
+      "whyItMatters": "Expands on-device generative AI capabilities into broader flagship smartphone lineups available to Indian consumers.",
+      "sector": "AI & Cloud",
+      "impactScore": 72,
+      "source": "Livemint Tech",
+      "date": "Thu, 31 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://www.livemint.com/technology/tech-news/xiaomi-18-pro-may-be-the-first-non-pixel-phone-with-google-ai-summaries-11798695018397.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/31/600x338/ktm112m_1798696362771_r73n_1798696365963_IsNu_139350fd-f483-408d-b158-e3acf59092c4_xNCY.png",
+      "metrics": []
+    },
+    {
+      "id": "1b2a28d0707a",
+      "headline": "Apple Grants Preliminary Approval to Samsung's M17 OLED Display for iPhone 20 Pro",
+      "summary": "Samsung Display secured initial clearance for advanced phosphorescent OLED materials destined for future anniversary iPhones.",
+      "paragraphs": [
+        "Apple reportedly granted preliminary approval to Samsung Display's next-generation M17 OLED material set for future iPhone 20 Pro models. The display technology replaces conventional green phosphorescent materials with phosphorescence-sensitised fluorescence to deliver wider colour gamuts.",
+        "Mass production final approval is expected from Apple by mid-2027 following comprehensive design evaluations."
+      ],
+      "whyItMatters": "Highlights cutting-edge display material engineering advancements driving premium global smartphone hardware development.",
+      "sector": "Semiconduct",
+      "impactScore": 70,
+      "source": "Livemint Tech",
       "date": "Wed, 30 Dec 2026",
-      "location": "Austin",
-      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-report/articleshow/137157195.cms",
-      "image": "https://img.etimg.com/photo/msid-137157195,imgsize-95472.cms",
+      "location": "Seoul",
+      "url": "https://www.livemint.com/technology/apple-reportedly-approves-samsungs-next-gen-oled-technology-for-iphone-20-pro-whats-new-in-m17-display-11798646944933.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/30/600x338/iphone_20_pro_1798648164699_Ixg7_1798648169284_4NjB_a0bfd1a2-4df1-44cd-af0b-57c3ec0ff8b9_JdYx.jpg",
+      "metrics": []
+    },
+    {
+      "id": "06053320874a",
+      "headline": "LAT Aerospace Demonstrates Sub-10-Metre Take-Off in New Aircraft Trials",
+      "summary": "Deepinder Goyal and Surobhi Das's aviation startup completed successful flight tests for a specialized sub-scale aircraft.",
+      "paragraphs": [
+        "Aviation startup LAT Aerospace completed a multi-flight test campaign for a new sub-scale aircraft design, successfully showcasing an ultra-short take-off distance of under ten meters. Backed by industry founders, the venture targets specialized regional mobility applications.",
+        "The successful trials mark an early technical milestone for the firm's aerospace engineering roadmap."
+      ],
+      "whyItMatters": "Demonstrates emerging domestic deep-tech innovation in specialized aircraft design and short-takeoff engineering.",
+      "sector": "Aerospace",
+      "impactScore": 68,
+      "source": "Inc42",
+      "date": "Thu, 31 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://inc42.com/buzz/deepinder-goyals-lat-aerospace-claims-under-10-metre-take-off-in-new-aircraft-tests/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/zomato-aerospace-ftr.jpg",
       "metrics": [
         {
-          "label": "Borrowing Amount",
-          "value": "$16 billion"
+          "label": "Take-Off Distance",
+          "value": "Under-10-Metre"
         }
       ]
     },
     {
-      "id": "a014c6998bfa",
-      "headline": "Snap Agrees to $350 Million Settlement and Enhanced Teen Safety Controls",
-      "summary": "Snapchat's parent company settles with U.S. state attorneys general while committing to stricter parental controls and platform protections.",
+      "id": "5a93d88944e0",
+      "headline": "Centre Promotes Homegrown AI Models for Government Documentation Tasks",
+      "summary": "The Indian government advised departments to utilize sovereign AI infrastructure to mitigate data risks from foreign models.",
       "paragraphs": [
-        "Snap Inc., the parent company of Snapchat, has agreed to a $350 million settlement with 39 state attorneys general across the United States. The agreement resolves legal claims that the social media platform was designed using practices intended to attract young users while misleading the public about platform safety risks.",
-        "Under the terms of the settlement, Snap will introduce robust protective measures for teenage accounts while providing parents with enhanced monitoring and safety controls on the messaging application."
+        "The Centre issued directives advising government departments to utilize homegrown artificial intelligence models hosted on secure domestic infrastructure. These sovereign systems are designated for drafting, summarizing, and translating official documents.",
+        "The move is designed to curb operational data security risks associated with relying extensively on foreign-hosted large language models."
       ],
-      "whyItMatters": "Sets legal precedents for social media accountability regarding youth mental health and algorithmic design practices.",
+      "whyItMatters": "Encourages sovereign artificial intelligence adoption to secure critical public sector data processing pipelines in India.",
       "sector": "AI & Cloud",
-      "impactScore": 58,
-      "source": "The Hindu",
-      "date": "Wed, 30 Dec 2026",
-      "location": "Los Angeles",
-      "url": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
-      "image": "https://th-i.thgim.com/public/incoming/f02h03/article71874076.ece/alternates/LANDSCAPE_1200/2026-11-06T145649Z_1662866704_RC2UKV9V8FTO_RTRMADP_3_BRITAIN-REGULATIONS-TECH-SNAPCHAT.JPG",
+      "impactScore": 65,
+      "source": "Inc42",
+      "date": "Thu, 31 Dec 2026",
+      "location": "New Delhi",
+      "url": "https://inc42.com/buzz/centre-flags-data-risks-from-foreign-ai-models-names-homegrown-alternatives/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/Defense-ai_AI-Shift-soc.jpg",
+      "metrics": []
+    },
+    {
+      "id": "d463498b3cf2",
+      "headline": "Tradomate Secures $2.5 Million Funding Led by Roots Ventures to Expand Analytics",
+      "summary": "Bengaluru-based market analytics startup Tradomate raised $2.5 million to scale its brokerage technology platform.",
+      "paragraphs": [
+        "Bengaluru market analytics startup Tradomate raised $2.5 million (approx. ₹23.4 crore) in a funding round led by Roots Ventures. The capital will support the company's expansion into comprehensive brokerage and financial technology services.",
+        "The firm builds specialized analytics tools aimed at retail and institutional market participants across India."
+      ],
+      "whyItMatters": "Reflects ongoing venture capital deployment into specialized Indian financial analytics and broking technology startups.",
+      "sector": "AI & Cloud",
+      "impactScore": 60,
+      "source": "Inc42",
+      "date": "Thu, 31 Dec 2026",
+      "location": "Bengaluru",
+      "url": "https://inc42.com/buzz/tradomate-raises-2-5-mn-to-build-broking-business/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/allianz-inc42-feature-1360x1020-2.jpg",
       "metrics": [
         {
-          "label": "Settlement Amount",
-          "value": "$350 million"
+          "label": "Funding Raised",
+          "value": "$2.5 Mn"
         },
         {
-          "label": "Participating States",
-          "value": "39"
+          "label": "INR Value",
+          "value": "₹23.4 Cr"
+        }
+      ]
+    },
+    {
+      "id": "bcb5800ea7e0",
+      "headline": "Drivers4Me Raises $2 Million in Pre-Series A Funding to Scale Platform",
+      "summary": "Kolkata-based driver booking startup Drivers4Me secured $2 million to expand its driver-on-demand platform.",
+      "paragraphs": [
+        "Kolkata-based driver booking platform Drivers4Me secured $2 million (around ₹18 crore) in a pre-Series A funding round co-led by institutional investors. The fresh capital will be deployed to scale operations and expand its driver booking infrastructure across key urban markets.",
+        "The platform bridges mobility gaps by connecting vehicle owners with verified professional drivers."
+      ],
+      "whyItMatters": "Highlights tier-2 urban mobility tech startups securing growth capital to organize fragmented driver services.",
+      "sector": "AI & Cloud",
+      "impactScore": 58,
+      "source": "Inc42",
+      "date": "Thu, 31 Dec 2026",
+      "location": "Kolkata",
+      "url": "https://inc42.com/buzz/exclusive-drivers4me-raises-2-mn-to-scale-driver-booking-platform/",
+      "image": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/Untitled-Design-24.png",
+      "metrics": [
+        {
+          "label": "Funding Raised",
+          "value": "$2 Mn"
+        },
+        {
+          "label": "INR Value",
+          "value": "₹18 Cr"
         }
       ]
     }
